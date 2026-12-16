@@ -500,31 +500,142 @@ private struct CropGridOverlay: View {
 struct BusyOverlay: View {
     let title: String
     let log: [String]
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var rotation: Double = 0
+    @State private var breathing = false
+    @State private var shimmer = false
+
+    private var latestMessage: String? {
+        log.last?.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.35).ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 10) {
-                    ProgressView()
-                    Text(title).font(.subheadline.weight(.medium))
+            Color.black.opacity(colorScheme == .dark ? 0.58 : 0.28)
+                .ignoresSafeArea()
+                .transition(.opacity)
+
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 14) {
+                    YoTweaksActivitySpinner(rotation: rotation, breathing: breathing)
+                        .frame(width: 52, height: 52)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(L("Working…"))
+                            .font(.caption.weight(.semibold))
+                            .textCase(.uppercase)
+                            .tracking(1.1)
+                            .foregroundStyle(YoTweaksTheme.primaryMetal(for: colorScheme))
+                        Text(title)
+                            .font(.headline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
                 }
+
+                YoTweaksShimmerBar(isAnimating: shimmer)
+                    .frame(height: 4)
+
+                if let latestMessage, !latestMessage.isEmpty {
+                    Text(latestMessage)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                }
+
                 if !log.isEmpty {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 3) {
-                            ForEach(Array(log.enumerated()), id: \.offset) { _, line in
-                                Text(line).font(.caption2.monospaced()).foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(Array(log.suffix(8).enumerated()), id: \.offset) { _, line in
+                                Text(line)
+                                    .font(.caption2.monospaced())
+                                    .foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                             }
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .frame(maxHeight: 150)
+                    .frame(maxHeight: 112)
+                    .padding(10)
+                    .background(.black.opacity(colorScheme == .dark ? 0.20 : 0.05), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
             }
-            .padding(18)
-            .frame(maxWidth: 300, alignment: .leading)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .padding(.horizontal, 16)
+            .padding(20)
+            .frame(maxWidth: 340, alignment: .leading)
+            .background {
+                YoTweaksTheme.heroGradient(for: colorScheme)
+                    .opacity(colorScheme == .dark ? 0.98 : 0.96)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.34), lineWidth: 1)
+            }
+            .shadow(color: .black.opacity(colorScheme == .dark ? 0.42 : 0.20), radius: 30, y: 14)
+            .padding(.horizontal, 24)
+            .transition(.scale(scale: 0.92).combined(with: .opacity))
+        }
+        .onAppear {
+            withAnimation(.linear(duration: 1.15).repeatForever(autoreverses: false)) {
+                rotation = 360
+            }
+            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
+                breathing = true
+            }
+            withAnimation(.easeInOut(duration: 1.35).repeatForever(autoreverses: false)) {
+                shimmer = true
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(title)
+        .animation(.easeInOut(duration: 0.2), value: log.count)
+    }
+}
+
+private struct YoTweaksActivitySpinner: View {
+    let rotation: Double
+    let breathing: Bool
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.18), lineWidth: 5)
+            Circle()
+                .trim(from: 0.08, to: 0.78)
+                .stroke(
+                    AngularGradient(colors: [YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.18), YoTweaksTheme.primaryMetal(for: colorScheme), YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.30)], center: .center),
+                    style: StrokeStyle(lineWidth: 5, lineCap: .round)
+                )
+                .rotationEffect(.degrees(rotation))
+            ProgressView()
+                .controlSize(.mini)
+                .tint(YoTweaksTheme.primaryMetal(for: colorScheme))
+            Image(systemName: "wand.and.stars")
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(YoTweaksTheme.primaryMetal(for: colorScheme))
+                .scaleEffect(breathing ? 1.04 : 0.90)
+        }
+    }
+}
+
+private struct YoTweaksShimmerBar: View {
+    let isAnimating: Bool
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule()
+                    .fill(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.16))
+                Capsule()
+                    .fill(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.85))
+                    .frame(width: geometry.size.width * 0.34)
+                    .offset(x: isAnimating ? geometry.size.width : -geometry.size.width * 0.36)
+                    .blur(radius: 0.2)
+            }
+            .clipShape(Capsule())
         }
     }
 }

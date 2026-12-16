@@ -390,3 +390,5 @@
 "Scanning…" = "スキャン中…";
 "Cleaning…" = "消去中…";
 "Freed %@." = "%@ を解放しました。";
+
+"Working…" = "Working…";

@@ -275,6 +275,7 @@ private struct CarrierFolderPicker: UIViewControllerRepresentable {
 
 private struct YoTweaksHero: View {
     @Environment(\.colorScheme) private var colorScheme
+    @State private var highlightOffset: CGFloat = -1.2
 
     var body: some View {
         HStack(spacing: 14) {
@@ -292,11 +293,30 @@ private struct YoTweaksHero: View {
             Spacer(minLength: 0)
         }
         .padding(18)
-        .background { YoTweaksTheme.heroGradient(for: colorScheme) }
+        .background {
+            YoTweaksTheme.heroGradient(for: colorScheme)
+                .overlay {
+                    LinearGradient(
+                        colors: [.clear, YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.16), .clear],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(width: 72)
+                    .rotationEffect(.degrees(18))
+                    .offset(x: highlightOffset * 420)
+                    .blendMode(.screen)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), lineWidth: 1)
+        }
+        .onAppear {
+            withAnimation(.easeInOut(duration: 3.2).repeatForever(autoreverses: false)) {
+                highlightOffset = 1.2
+            }
         }
     }
 }

@@ -750,3 +750,5 @@
 "Scanning…" = "掃描中…";
 "Cleaning…" = "清理中…";
 "Freed %@." = "已釋放 %@。";
+
+"Working…" = "Working…";
