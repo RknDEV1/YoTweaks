@@ -4,8 +4,9 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+		<string>pt-BR</string>
 	<key>CFBundleDisplayName</key>
-	<string>Samae</string>
+	<string>YoTweaks</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,13 +16,14 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
+		<string>pt-BR</string>
 		<string>ar</string>
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
 		<string>ja</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Samae</string>
+	<string>YoTweaks</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -60,7 +62,7 @@
 			<key>UTTypeDescription</key>
 			<string>Passcode Theme Archive</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.hitori.samae.passthm</string>
+			<string>com.rkndev1.yotweaks.passthm</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

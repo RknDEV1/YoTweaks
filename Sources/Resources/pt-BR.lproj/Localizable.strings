@@ -1,0 +1,756 @@
+// YoTweaks — Português (Brasil)
+// YoTweaks localization
+"%d files" = "%d arquivos";
+"A toolbox for your iPhone" = "Uma caixa de ferramentas para seu iPhone";
+"About" = "Sobre";
+"Access" = "Acesso";
+"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "O Acesso usa o escape de sandbox hotd0g: ele falsifica um marcador do FileProvider que o siriactionsd resolve, emitindo uma extensão de sandbox para os arquivos do Wallet, de preferências e de toques. Sem App Group, sem arquivo de pareamento, sem jailbreak.";
+"After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically." = "Depois de gravar, deslize para cima para forçar o encerramento do Wallet e abra-o novamente; caso contrário, a arte em cache não será atualizada. O original é salvo em backup automaticamente.";
+"Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show." = "O Apple Card e o Apple Cash são renderizados em tempo real com o Metal e não têm arte estática, portanto a substituição não será exibida.";
+"Apply" = "Aplicar";
+"Applying changes…" = "Aplicando alterações…";
+"Backup" = "Backup";
+"Backups" = "Backups";
+"Before you start" = "Antes de começar";
+"Call Recording Tones" = "Toques de gravação de chamadas";
+"Cancel" = "Cancelar";
+"Cards" = "Cartões";
+"Changes written. Restart the device (or respring) to apply." = "Alterações gravadas. Reinicie o dispositivo (ou faça um respring) para aplicá-las.";
+"Channel" = "Canal";
+"Compatibility" = "Compatibilidade";
+"Continue" = "Continuar";
+"Copied" = "Copiado";
+"Copy" = "Copiar";
+"Could not list cards: " = "Não foi possível listar os cartões: ";
+"Could not obtain a lease: " = "Não foi possível obter uma concessão: ";
+"Could not obtain access: " = "Não foi possível obter acesso: ";
+"Credits & Licenses" = "Créditos e licenças";
+"Delete" = "Apagar";
+"Diagnostics" = "Diagnóstico";
+"Every change backs up the original file first, and can be restored from the Backups tab." = "Antes de cada alteração, é feito um backup do arquivo original, que pode ser restaurado na aba Backups.";
+"Every change backs up the original file here first." = "Antes de cada alteração, o arquivo original é salvo aqui.";
+"Experimental" = "Experimental";
+"Failed: " = "Falha: ";
+"Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "Altere preferências ocultas do SpringBoard, como sempre mostrar a Dynamic Island em capturas de tela.";
+"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "Para aprendizado e pesquisa. A edição de arquivos do sistema não é oficial e pode fazer com que Wallet, SpringBoard ou a gravação de chamadas se comportem de forma inesperada. Os originais são salvos antes, mas use por sua conta e risco.";
+"Hidden SpringBoard preferences" = "Preferências ocultas do SpringBoard";
+"Lock tone files" = "Arquivos de toque de bloqueio";
+"Locking files…" = "Bloqueando arquivos…";
+"Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Marca os arquivos como imutáveis para que o sistema mantenha os toques atuais. O silenciamento e a restauração ficam bloqueados enquanto os arquivos estiverem bloqueados.";
+"No .pkpass found in the Passes directory" = "Nenhum arquivo .pkpass encontrado no diretório Passes";
+"No backups yet" = "Ainda não há backups";
+"No original tone backup is available." = "Não há backup dos toques originais disponível.";
+"No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "Sem arquivo de pareamento, computador ou jailbreak. Um certificado autoassinado com o entitlement da Siri é suficiente. Os recursos disponíveis variam conforme a versão do iOS, o dispositivo e a assinatura.";
+"None" = "Nenhum";
+"Not connected" = "Não conectado";
+"OK" = "OK";
+"Original" = "Original";
+"Original preferences restored. Restart the device to apply." = "Preferências originais restauradas. Reinicie o dispositivo para aplicar as alterações.";
+"Output" = "Saída";
+"Preview" = "Pré-visualização";
+"Puts the original pre-write artwork files back." = "Restaura os arquivos de arte originais anteriores à gravação.";
+"Read/write failed: " = "Falha na leitura/gravação: ";
+"Ready" = "Pronto";
+"Replace" = "Substituir";
+"Replace pass artwork" = "Substituir arte do passe";
+"Replace the artwork on your Wallet passes with your own image." = "Substitua a arte dos seus passes do Wallet por uma imagem própria.";
+"Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change and can be restored any time." = "Substitui os três tons de aviso de gravação de chamadas por silêncio. Os originais são salvos antes da primeira alteração e podem ser restaurados a qualquer momento.";
+"Restore" = "Restaurar";
+"Restore failed: " = "Falha ao restaurar: ";
+"Restore original preferences" = "Restaurar preferências originais";
+"Restore original tones" = "Restaurar toques originais";
+"Restore this card?" = "Restaurar este cartão?";
+"Restored %d files. Force-quit Wallet and reopen it to apply." = "%d arquivos restaurados. Force o encerramento do Wallet e abra-o novamente para aplicar.";
+"Restoring" = "Restaurando";
+"Restoring tones…" = "Restaurando toques…";
+"Restoring…" = "Restaurando…";
+"Retry" = "Tentar novamente";
+"Run diagnostics" = "Executar diagnósticos";
+"Running diagnostics…" = "Executando diagnósticos…";
+"Scanning Wallet…" = "Verificando o Wallet…";
+"Silence the call-recording disclosure tones, with a one-tap restore." = "Silencie os avisos sonoros de gravação de chamadas, com restauração em um toque.";
+"Silence the disclosure beeps" = "Silenciar os bipes de aviso";
+"Silence tones" = "Silenciar toques";
+"Silenced" = "Silenciado";
+"Silencing tones…" = "Silenciando toques…";
+"Some changes only take effect after you force-quit the affected app or restart the device." = "Algumas alterações só entram em vigor depois que você força o encerramento do app afetado ou reinicia o dispositivo.";
+"SpringBoard Tweaks" = "Ajustes do SpringBoard";
+"Status" = "Status";
+"Supported" = "Compatível";
+"Supported OS" = "Sistema operacional compatível";
+"System" = "Sistema";
+"Target" = "Destino";
+"The bundled silent tones are missing." = "Os toques silenciosos incluídos estão ausentes.";
+"The original recording tones were restored." = "Os toques originais de gravação foram restaurados.";
+"The recording tones are now silent." = "Os toques de gravação agora estão silenciados.";
+"The tone files are locked. Unlock them first." = "Os arquivos de toque estão bloqueados. Desbloqueie-os primeiro.";
+"These are unofficial changes to system files. Use only a device you own, and accept the risk yourself." = "Estas são alterações não oficiais em arquivos do sistema. Use apenas em um dispositivo que você possui e assuma os riscos.";
+"These write to the user preference domain under Library/Preferences. A reboot is usually needed before SpringBoard picks them up, and whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Essas alterações gravam no domínio de preferências do usuário em Library/Preferences. Geralmente é necessário reiniciar para que o SpringBoard as carregue, e a aplicação de uma chave depende da versão do iOS. O plist original é salvo antes da primeira alteração.";
+"This software is provided without warranty, under the GNU GPL v3." = "Este software é fornecido sem garantia, sob a GNU GPL v3.";
+"Tone files locked." = "Arquivos de toque bloqueados.";
+"Tone files unlocked." = "Arquivos de toque desbloqueados.";
+"Tools" = "Ferramentas";
+"Unknown" = "Desconhecido";
+"Unlocking files…" = "Desbloqueando arquivos…";
+"Version" = "Versão";
+"Wallet" = "Wallet";
+"Wallet Card Face" = "Face do cartão do Wallet";
+"Welcome" = "Boas-vindas";
+"Welcome to YoTweaks" = "Boas-vindas ao YoTweaks";
+"What it does" = "O que faz";
+"Write" = "Gravar";
+"Writing" = "Gravando";
+"Wrote %d files (sha256 %@…). Force-quit Wallet and reopen it to refresh the artwork." = "%d arquivos gravados (sha256 %@…). Force o encerramento do Wallet e abra-o novamente para atualizar a arte.";
+"is missing" = "está ausente";
+"verification failed: " = "falha na verificação: ";
+"Dynamic Island" = "Ilha Dinâmica";
+"Lock Screen" = "Tela Bloqueada";
+"Power" = "Energia";
+"Status Bar" = "Barra de Status";
+"Developer" = "Desenvolvedor";
+"Show Dynamic Island in screenshots" = "Mostrar a Ilha Dinâmica nas capturas de tela";
+"On a device with a Dynamic Island, screenshots keep showing it even with no Live Activity." = "Em um dispositivo com Ilha Dinâmica, ela continua aparecendo nas capturas de tela mesmo sem nenhuma Atividade ao Vivo.";
+"Hide the Dynamic Island UI" = "Ocultar a interface da Ilha Dinâmica";
+"Suppresses the software Dynamic Island while using the device. The physical cutout stays." = "Oculta a Dynamic Island do software durante o uso do dispositivo. O recorte físico permanece.";
+"Show authentication debug lines" = "Mostrar linhas de depuração da autenticação";
+"Draws the red/green engineering indicators during Lock Screen authentication." = "Exibe os indicadores de engenharia em vermelho e verde durante a autenticação na Tela Bloqueada.";
+"Hide the back-to-app breadcrumb" = "Ocultar o atalho para voltar ao app";
+"Removes the top-left “back to …” chip after following a link into another app." = "Remove o botão “voltar para…” no canto superior esquerdo após abrir um link em outro app.";
+"Show supervision text on Lock Screen" = "Mostrar texto de supervisão na Tela Bloqueada";
+"Shows the device-supervision line on the Lock Screen." = "Exibe a linha de supervisão do dispositivo na Tela Bloqueada.";
+"Don’t lock after a crash" = "Não bloquear após uma falha";
+"Keeps the device unlocked after a SpringBoard crash instead of returning to the Lock Screen." = "Mantém o dispositivo desbloqueado após uma falha do SpringBoard, em vez de voltar à Tela Bloqueada.";
+"Hide the charging banner" = "Ocultar o aviso de carregamento";
+"Hides the on-screen charging notice. Charging itself is unchanged." = "Oculta o aviso de carregamento na tela. O carregamento em si não é alterado.";
+"Stay awake while charging" = "Manter a tela ativa durante o carregamento";
+"Keeps the screen from auto-dimming and locking while connected to power." = "Impede que a tela escureça automaticamente e bloqueie enquanto o dispositivo estiver conectado à energia.";
+"Hide low power alerts" = "Ocultar avisos de bateria fraca";
+"Hides the low-battery prompts. It does not turn on Low Power Mode." = "Oculta os avisos de bateria fraca. Não ativa o Modo Pouca Energia.";
+"Show build number in the status bar" = "Mostrar o número da compilação na barra de status";
+"Replaces the status-bar clock area with the system build number." = "Substitui o relógio na barra de status pelo número da compilação do sistema.";
+"Freeze the Clock icon second hand" = "Congelar o ponteiro dos segundos do ícone Relógio";
+"Stops the live second hand on the Clock app icon." = "Para o ponteiro dos segundos animado no ícone do app Relógio.";
+"Metal performance HUD" = "HUD de desempenho do Metal";
+"Forces the Metal performance overlay on apps that render with Metal." = "Força a exibição da sobreposição de desempenho do Metal nos apps que renderizam com Metal.";
+"Accessory developer mode" = "Modo de desenvolvedor de acessórios";
+"Enables the accessory developer options." = "Ativa as opções de desenvolvedor de acessórios.";
+"No activity yet." = "Nenhuma atividade ainda.";
+"Session Log" = "Registro da sessão";
+"Clear" = "Limpar";
+"What each operation did" = "O que cada operação fez";
+
+/* v0.3 — respring + structured log */
+"Refresh SpringBoard" = "Atualizar SpringBoard";
+"Reload the home screen to apply system changes" = "Recarregue a tela inicial para aplicar as alterações do sistema";
+"Respring now" = "Recarregar agora";
+"Changes written. Respring or restart the device to apply them." = "Alterações salvas. Recarregue o SpringBoard ou reinicie o dispositivo para aplicá-las.";
+"Original preferences restored. Respring or restart the device to apply them." = "Preferências originais restauradas. Recarregue o SpringBoard ou reinicie o dispositivo para aplicá-las.";
+"These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Essas configurações são gravadas por meio do cfprefsd, no mesmo domínio que o SpringBoard lê. O SpringBoard geralmente as detecta após ser recarregado; o fato de uma chave ser respeitada depende da versão do iOS. O plist original é salvo em backup antes da primeira alteração.";
+"Info" = "Informações";
+"Success" = "Sucesso";
+"Warning" = "Aviso";
+"Error" = "Erro";
+"All Levels" = "Todos os níveis";
+"Search log" = "Pesquisar no registro";
+"Filter by level" = "Filtrar por nível";
+"No entries match this filter." = "Nenhuma entrada corresponde a este filtro.";
+"Share Log" = "Compartilhar registro";
+"YoTweaks is released under the GNU GPL v3. Source is available in the repository above." = "O YoTweaks é distribuído sob a licença GNU GPL v3. O código-fonte está disponível no repositório acima.";
+"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "O respring do NeoSpring é uma técnica baseada no WebKit. Não é um jailbreak e não modifica os binários do sistema.";
+"Silence recording tones" = "Silenciar os tons de gravação";
+"Original tones backed up" = "Tons originais salvos em backup";
+"Tones silenced" = "Tons silenciados";
+"Original tones" = "Tons originais";
+"Checking…" = "Verificando…";
+"Recording beeps are off" = "Os bipes de gravação estão desativados";
+"Default disclosure beeps play" = "Os bipes padrão de aviso são reproduzidos";
+"Reading current state…" = "Lendo o estado atual…";
+"Override carrier, time, battery and bars" = "Substituir operadora, hora, bateria e barras";
+"Carrier name" = "Nome da operadora";
+"Carrier text" = "Texto da operadora";
+"The primary cellular name shown in the status bar." = "O nome principal da operadora de celular exibido na barra de status.";
+"Clock text" = "Texto do relógio";
+"Battery percentage" = "Porcentagem da bateria";
+"Shown value" = "Valor exibido";
+"Cellular bars" = "Barras de sinal celular";
+"Bars" = "Barras";
+"Wi-Fi bars" = "Barras de Wi-Fi";
+"Restore original status bar" = "Restaurar barra de status original";
+"Writes /var/mobile/Library/SpringBoard/statusBarOverrides, which SpringBoard reads directly. Refresh SpringBoard after applying. The original is backed up before the first change." = "Grava em /var/mobile/Library/SpringBoard/statusBarOverrides, que o SpringBoard lê diretamente. Atualize o SpringBoard após aplicar. O original é salvo em backup antes da primeira alteração.";
+"Later" = "Mais tarde";
+"Status bar overrides written. Refresh SpringBoard to apply." = "Sobreposições da barra de status gravadas. Atualize o SpringBoard para aplicar.";
+"Status bar restored. Refresh SpringBoard to apply." = "Barra de status restaurada. Atualize o SpringBoard para aplicar.";
+"Carrier" = "Operadora";
+"Second SIM name" = "Nome do segundo SIM";
+"Second SIM bars" = "Barras do segundo SIM";
+"Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device." = "Substitua o nome da operadora exibido na barra de status. O segundo SIM só aparece em dispositivos com dual SIM.";
+"Carrier, battery and bars (dual-SIM)" = "Operadora, bateria e barras (dual SIM)";
+"Hidden preference toggles" = "Controles ocultos das preferências";
+"did not stick in cfprefsd" = "não foi mantido no cfprefsd";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "Esta versão foi assinada com um application-identifier que pertence a outro app, por isso o serviço auxiliar recusou a conexão. Assine novamente com um perfil wildcard ou com um cujo App ID corresponda a com.hitori.samae.";
+"iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "O iOS 27 só oferece suporte ao nome da operadora e às barras de sinal; não há equivalentes para bateria, relógio e Wi-Fi. Defina primeiro o nome da operadora.";
+"could not build StatusBarOverrides.archive" = "não foi possível criar StatusBarOverrides.archive";
+"verification failed: StatusBarOverrides.archive" = "falha na verificação: StatusBarOverrides.archive";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Refresh SpringBoard after applying." = "O iOS 27 lê StatusBarOverrides.archive: apenas o nome da operadora e as barras de sinal têm equivalentes. Bateria, relógio e Wi-Fi ficam ocultos aqui. Atualize o SpringBoard após aplicar.";
+"Carrier override written to StatusBarOverrides.archive. iOS 27 replaces the whole cellular entry, so the signal bars may read 0 until a reboot restores the stock entry. Refresh SpringBoard to apply." = "Substituição da operadora gravada em StatusBarOverrides.archive. O iOS 27 substitui toda a entrada de rede celular, então as barras de sinal podem exibir 0 até que uma reinicialização restaure a entrada original. Atualize o SpringBoard para aplicar.";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Applying replaces the whole cellular entry, so signal bars can read 0; a reboot restores the stock entry." = "O iOS 27 lê StatusBarOverrides.archive: apenas o nome da operadora e as barras de sinal têm equivalentes. Bateria, relógio e Wi-Fi ficam ocultos aqui. A aplicação substitui toda a entrada de rede celular, então as barras de sinal podem exibir 0; uma reinicialização restaura a entrada original.";
+"iOS 27 can only override the carrier name: turn on “Carrier name”, type a name, then apply." = "No iOS 27, só é possível substituir o nome da operadora: ative “Nome da operadora”, digite um nome e aplique.";
+"Carrier name written. Refresh SpringBoard to apply. After restoring, reboot immediately or SpringBoard may write the old name back." = "Nome da operadora gravado. Atualize o SpringBoard para aplicar. Após restaurar, reinicie imediatamente ou o SpringBoard poderá gravar novamente o nome antigo.";
+"Status bar restored. Refreshing SpringBoard now." = "Barra de status restaurada. Atualizando o SpringBoard agora.";
+"Enable at least one status bar override before applying." = "Ative pelo menos uma substituição da barra de status antes de aplicar.";
+"Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "Substituições da barra de status gravadas. Atualize o SpringBoard para aplicá-las. Ao restaurar depois, reinicie o dispositivo imediatamente sem fazer respring.";
+"Original status bar restored. Restart your device without refreshing SpringBoard." = "Barra de status original restaurada. Reinicie o dispositivo sem atualizar o SpringBoard.";
+"Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "Arquivo da barra de status removido. Reinicie o dispositivo imediatamente sem fazer respring — o respring faz o SpringBoard gravar novamente a substituição antiga a partir do systemstatusd.";
+"Changes written directly to disk. Reboot your device immediately without respringing — cfprefsd ignores disk writes on respring and may overwrite them." = "Alterações salvas. Force a reinicialização do dispositivo agora (Volume + → Volume − → mantenha o botão lateral pressionado). Não desligue o dispositivo normalmente nem atualize o SpringBoard.";
+"Changes written. Refresh SpringBoard to apply them." = "Alterações gravadas. Atualize o SpringBoard para aplicá-las.";
+"Original preferences restored on disk. Reboot your device immediately without respringing so cfprefsd loads the restored file." = "Preferências originais restauradas no disco. Force a reinicialização do dispositivo agora (Volume + → Volume − → mantenha o botão lateral pressionado). Não desligue o dispositivo normalmente nem atualize o SpringBoard.";
+"Original preferences restored. Refresh SpringBoard to apply." = "Preferências originais restauradas. Atualize o SpringBoard para aplicar.";
+"iOS 27 gates this key to internal builds; customer builds may ignore it." = "No iOS 27, esta chave é restrita a versões internas; versões para usuários podem ignorá-la.";
+"Change Card Face" = "Alterar a aparência do cartão";
+"Restore Original Card Face" = "Restaurar a aparência original do cartão";
+"Card Info" = "Informações do cartão";
+"Name" = "Nome";
+"Subtitle" = "Subtítulo";
+"Type" = "Tipo";
+"Backup History" = "Histórico de backups";
+"Card" = "Cartão";
+"Crop & Preview" = "Recortar e visualizar";
+"Drag to reposition and pinch to zoom." = "Arraste para reposicionar e pince para ampliar ou reduzir.";
+"Zoom" = "Zoom";
+"Reset Crop" = "Redefinir recorte";
+"Custom App Icons" = "Ícones personalizados de apps";
+"Replace icons & auto-hide originals" = "Substitua os ícones e oculte automaticamente os originais";
+"Add Custom Icon" = "Adicionar ícone personalizado";
+"Themed Icons" = "Ícones temáticos";
+"Restore All & Original Layout" = "Restaurar tudo e o layout original";
+"Restore all custom icons?" = "Restaurar todos os ícones personalizados?";
+"This removes all YoTweaks WebClips and restores your original Home Screen layout." = "Isso remove todos os WebClips do YoTweaks e restaura o layout original da Tela de Início.";
+"Target App" = "App de destino";
+"Choose from Home Screen" = "Escolher na Tela de Início";
+"Bundle ID (e.g. com.tencent.xin)" = "Bundle ID (ex.: com.tencent.xin)";
+"Display Name" = "Nome de exibição";
+"Icon Image" = "Imagem do ícone";
+"Choose Icon Image" = "Escolher imagem do ícone";
+"Change Icon Image" = "Alterar imagem do ícone";
+"Auto-hide original app & replace in place" = "Ocultar automaticamente o app original e substituí-lo no mesmo lugar";
+"Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh." = "Move o ícone do app original para a Biblioteca de Apps e coloca o ícone personalizado exatamente no mesmo lugar da Tela de Início após uma atualização do SpringBoard.";
+"New Custom Icon" = "Novo ícone personalizado";
+"Home Screen Apps" = "Apps da Tela de Início";
+"Search apps or Bundle ID" = "Buscar apps ou Bundle ID";
+"Enter a valid Bundle ID (for example com.tencent.xin)." = "Insira um Bundle ID válido (por exemplo, com.tencent.xin).";
+"Enter a display name for the icon." = "Insira um nome de exibição para o ícone.";
+"Applying custom icon…" = "Aplicando ícone personalizado…";
+"Custom icon applied. Refresh SpringBoard to see it on your Home Screen." = "Ícone personalizado aplicado. Atualize o SpringBoard para vê-lo na Tela de Início.";
+"Original app icon restored. Refresh SpringBoard to apply." = "Ícone original do app restaurado. Atualize o SpringBoard para aplicar.";
+"All custom icons removed and original layout restored. Refresh SpringBoard to apply." = "Todos os ícones personalizados foram removidos e o layout original foi restaurado. Atualize o SpringBoard para aplicar.";
+"Hide Icons" = "Ocultar ícones";
+"Hide VPN" = "Ocultar VPN";
+"Hide Location" = "Ocultar localização";
+"Hide Rotation Lock" = "Ocultar bloqueio de rotação";
+"Hide Alarm" = "Ocultar alarme";
+"Hide Silent Bell" = "Ocultar sino no silencioso";
+"Hide Focus" = "Ocultar Foco";
+
+"Cannot read PNG" = "Não foi possível ler o PNG";
+"Custom icons removed. Refresh SpringBoard to apply." = "Ícones personalizados removidos. Atualize o SpringBoard para aplicar.";
+"Done" = "Concluído";
+"Drafts loaded. Review Status Bar and SpringBoard Tweaks, then tap Apply in each tool." = "Rascunhos carregados. Revise os ajustes da barra de status e do SpringBoard e toque em Aplicar em cada ferramenta.";
+"Export settings" = "Exportar ajustes";
+"Import icon theme" = "Importar tema de ícones";
+"Import or export settings and presets" = "Importar ou exportar ajustes e predefinições";
+"Import settings" = "Importar ajustes";
+"Invalid or duplicate Bundle ID" = "Bundle ID inválido ou duplicado";
+"JSON includes status bar settings, presets and supported preference switches. It excludes images, certificates and system backups." = "O JSON inclui ajustes da barra de status, predefinições e opções de preferência compatíveis. Ele não inclui imagens, certificados nem backups do sistema.";
+"Load settings" = "Carregar ajustes";
+"Preset name" = "Nome da predefinição";
+"Preview unavailable" = "Pré-visualização indisponível";
+"Remove custom icons and keep current layout" = "Remover ícones personalizados e manter o layout atual";
+"Remove only custom icons and keep your current Home Screen layout?" = "Remover apenas os ícones personalizados e manter o layout atual da Tela de Início?";
+"Reset one item" = "Redefinir um item";
+"Restore the first layout backup? Later Home Screen changes will be lost." = "Restaurar o primeiro backup do layout? As alterações posteriores na Tela de Início serão perdidas.";
+"Save" = "Salvar";
+"Save current preset" = "Salvar predefinição atual";
+"Select PNG files" = "Selecionar arquivos PNG";
+"Select PNGs named by Bundle ID, for example com.apple.Maps.png. Review titles before applying." = "Selecione arquivos PNG nomeados pelo Bundle ID, por exemplo, com.apple.Maps.png. Revise os títulos antes de aplicar.";
+"Select a preset or reset an item, then tap Apply." = "Selecione uma predefinição ou redefina um item e toque em Aplicar.";
+"Status bar presets" = "Predefinições da barra de status";
+"This replaces drafts and saved presets. Review each tool and tap Apply before leaving the app." = "Isso substituirá os rascunhos e as predefinições salvas. Revise cada ferramenta e toque em Aplicar antes de sair do app.";
+"Title" = "Título";
+"Transfer settings" = "Transferir ajustes";
+"Use a unique name of up to 48 characters." = "Use um nome exclusivo com até 48 caracteres.";
+"Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss." = "Faça um backup do dispositivo antes de fazer alterações. Modificar arquivos do sistema pode causar falhas no SpringBoard, Modo de Recuperação ou perda de dados.";
+"These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss." = "Estas são alterações não oficiais em arquivos do sistema. Use-as apenas em um dispositivo que você possui; você assume todos os riscos. O desenvolvedor não se responsabiliza por loops de inicialização ou perda de dados.";
+"This software is provided as-is without warranty, under the GNU GPL v3." = "Este software é fornecido no estado em que se encontra, sem garantia, sob a GNU GPL v3.";
+"Network type" = "Tipo de rede";
+"Satellite" = "Satélite";
+"Hide Bluetooth" = "Ocultar Bluetooth";
+"Show seconds in system time (HH:mm:ss)" = "Mostrar segundos no horário do sistema (HH:mm:ss)";
+"Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying." = "Exibe os segundos nos horários do sistema e nos registros de data e hora dos apps (não afeta a barra de status).";
+"Date & Time" = "Data e Hora";
+"Camera" = "Câmera";
+"Live histogram" = "Histograma ao vivo";
+"Shows a real-time luminance/color histogram in the Camera viewfinder." = "Exibe um histograma de luminância e cores em tempo real no visor da Câmera.";
+"Telephoto zoom PIP" = "PIP do zoom teleobjetivo";
+"Shows a corner framing preview window when zoomed in." = "Exibe uma janela de pré-visualização do enquadramento no canto ao aumentar o zoom.";
+"Lock button as shutter" = "Botão de bloqueio como obturador";
+"Press the Side button to take a photo in Camera." = "Pressione o botão lateral para tirar uma foto na Câmera.";
+"Viewfinder pro indicators" = "Indicadores profissionais no visor";
+"Enables top-bar capture indicators in the Camera viewfinder." = "Ativa indicadores de captura na barra superior do visor da Câmera.";
+"Always show shutter speed" = "Sempre mostrar a velocidade do obturador";
+"Keeps the live exposure duration visible in the viewfinder." = "Mantém o tempo de exposição em tempo real visível no visor.";
+"Always show white balance" = "Sempre mostrar o balanço de branco";
+"Keeps the live white balance visible in the viewfinder." = "Mantém o balanço de branco em tempo real visível no visor.";
+"Dual front & rear video" = "Vídeo simultâneo frontal e traseiro";
+"Enables simultaneous front and rear video recording in Camera." = "Ativa a gravação simultânea de vídeo pelas câmeras frontal e traseira na Câmera.";
+"System Tweaks" = "Ajustes do sistema";
+"Hidden camera switches" = "Histograma ao vivo, PIP do zoom e indicadores profissionais";
+"App Badges" = "Emblemas dos apps";
+"Customize or clear Home Screen red badges" = "Personalize ou remova os emblemas vermelhos da Tela de Início";
+"Clear All App Badges" = "Remover todos os emblemas dos apps";
+"Clear all app badges?" = "Remover todos os emblemas dos apps?";
+"Clear All" = "Remover tudo";
+"Apps" = "Apps";
+"Number or text (empty to clear)" = "Número ou texto (deixe em branco para limpar)";
+"Loading app badges…" = "Carregando os emblemas dos apps…";
+"Updating badge…" = "Atualizando o emblema…";
+"Clearing all badges…" = "Limpando todos os emblemas…";
+"applicationState.db not found." = "Banco de dados de emblemas dos apps não encontrado.";
+"Badge updated. Refresh SpringBoard to apply (or force-restart if it doesn't update)." = "Emblema atualizado. Atualize o SpringBoard para aplicar (ou force a reinicialização se não atualizar).";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Todos os emblemas foram limpos. Atualize o SpringBoard para aplicar (ou force a reinicialização se não forem limpos).";
+"Clears all Home Screen red notification badges." = "Limpa todos os emblemas vermelhos de notificação da Tela de Início.";
+"Clear App Badge" = "Limpar emblema do app";
+"Clears the Home Screen red notification badge for a single app." = "Limpa o emblema vermelho de notificação de um único app na Tela de Início.";
+"App" = "App";
+"Clear badge for ${app}" = "Limpar emblema de ${app}";
+"Clear Badges & Respring" = "Limpar emblemas e reiniciar o SpringBoard";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Limpa todos os emblemas vermelhos da Tela de Início e atualiza o SpringBoard.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Limpa todos os emblemas ou o emblema de um único app e, em seguida, atualiza o SpringBoard.";
+"Leave empty to clear all apps." = "Deixe em branco para limpar os emblemas de todos os apps.";
+"Clear badge for ${app} and respring" = "Limpar o emblema de ${app} e reiniciar o SpringBoard";
+"Set Up Access" = "Configurar acesso";
+"Carrier Folder" = "Pasta da operadora";
+"Test Access" = "Testar acesso";
+"Pick any folder under On My iPhone" = "Escolha qualquer pasta em No Meu iPhone";
+"Check the exploit against system folders" = "Verificar o exploit em pastas do sistema";
+"Pick any folder under On My iPhone. YoTweaks only uses its FileProvider identifier; its contents are never read." = "Escolha qualquer pasta em No Meu iPhone. O YoTweaks usa apenas o identificador do FileProvider; o conteúdo nunca é lido.";
+"That folder is not a Files provider folder. Pick a folder under On My iPhone." = "Essa pasta não pertence a um provedor do app Arquivos. Escolha uma pasta em No Meu iPhone.";
+"Set up a carrier folder under On My iPhone in Tools → Access." = "Configure uma pasta da operadora em No Meu iPhone, em Ferramentas → Acesso.";
+"The carrier folder could not be saved: " = "Não foi possível salvar a pasta da operadora: ";
+
+
+/* PosterBoard (Wallpapers) */
+"Could not find the PosterBoard container. Set up access first." = "Não foi possível encontrar o contêiner do PosterBoard. Configure o acesso primeiro.";
+"%@ is not a valid .tendies archive." = "%@ não é um arquivo .tendies válido.";
+"%@ is an invalid .tendies archive: %@" = "%@ é um arquivo .tendies inválido: %@";
+"No wallpaper descriptors were found in %@." = "Nenhum descritor de papel de parede foi encontrado em %@.";
+"Apply Wallpapers" = "Aplicar papéis de parede";
+"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "Grava os pacotes de papéis de parede importados no PosterBoard. Depois, abra o PosterBoard e feche-o pelo Seletor de Apps para aplicar as alterações.";
+"Import .tendies" = "Importar .tendies";
+"Browse Wallpapers" = "Explorar papéis de parede";
+"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "Importe até cerca de 5 pacotes de papéis de parede por vez. Não é recomendável importar muitos de uma só vez.";
+"Imported" = "Importado";
+"Applying…" = "Aplicando…";
+"Open PosterBoard" = "Abrir PosterBoard";
+"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "%d descritor(es) aplicado(s). Abra o PosterBoard e feche-o pelo Seletor de Apps para concluir.";
+"Loading wallpapers…" = "Carregando papéis de parede…";
+"Couldn't load wallpapers" = "Não foi possível carregar os papéis de parede";
+"Search wallpapers" = "Buscar papéis de parede";
+"Import Failed" = "Falha na importação";
+"Add to Imported" = "Adicionar aos importados";
+"Wallpapers" = "Papéis de parede";
+"Apply PosterBoard .tendies packs" = "Aplicar pacotes .tendies do PosterBoard";
+"Try Again" = "Tentar novamente";
+"No results" = "Nenhum resultado";
+
+
+/* SpringBoard: AirDrop + Writing Direction */
+"AirDrop" = "AirDrop";
+"Writing Direction" = "Direção da escrita";
+"Keep AirDrop on Everyone" = "Manter o AirDrop em “Todos”";
+"Overrides the 10-minute limit so AirDrop stays on “Everyone” instead of reverting to Contacts Only." = "Ignora o limite de 10 minutos para manter o AirDrop em “Todos”, em vez de voltar para “Somente contatos”.";
+"Force right-to-left layout" = "Forçar layout da direita para a esquerda";
+"Forces the whole system UI into right-to-left writing direction, regardless of language. Force-restart after applying." = "Força toda a interface do sistema a usar a direção de escrita da direita para a esquerda, independentemente do idioma. Faça uma reinicialização forçada após aplicar.";
+"Force left-to-right layout" = "Forçar layout da esquerda para a direita";
+"Forces the whole system UI into left-to-right writing direction, regardless of language. Force-restart after applying." = "Força toda a interface do sistema a usar a direção de escrita da esquerda para a direita, independentemente do idioma. Faça uma reinicialização forçada após aplicar.";
+"iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks." = "O iOS 27 pode ignorar gravações no SpringBoard feitas por um app em sandbox — teste e verifique se a alteração é mantida.";
+
+
+/* SpringBoard: idle slider, Liquid Glass, Reduce Motion */
+"Minimum Lock Screen idle time" = "Tempo mínimo de inatividade da Tela Bloqueada";
+"Disable the glass dock" = "Desativar o dock de vidro";
+"Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "Desativa o fundo Liquid Glass do dock e usa o dock opaco clássico.";
+"Force Liquid Glass fallback" = "Forçar aparência alternativa do Liquid Glass";
+"Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "Força a aparência alternativa do Solarium (Liquid Glass), revertendo as superfícies de vidro mais recentes para o visual clássico.";
+"Liquid Glass" = "Liquid Glass";
+"Open Reduce Motion settings" = "Abrir ajustes de Reduzir Movimento";
+"If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "Se um ajuste não entrar em vigor após tocar em Aplicar: aplique-o, abra Reduzir Movimento, ative e desative a opção e reinicie o dispositivo.";
+
+
+/* Icon theme repo + folder import */
+"Invalid repository URL." = "URL do repositório inválida.";
+"Could not load the repository." = "Não foi possível carregar o repositório.";
+"Could not download the theme." = "Não foi possível baixar o tema.";
+"The theme archive could not be opened." = "Não foi possível abrir o arquivo do tema.";
+"No icons named by Bundle ID were found." = "Nenhum ícone com o nome de um Bundle ID foi encontrado.";
+"The folder could not be read." = "Não foi possível ler a pasta.";
+"Repository JSON URL" = "URL do JSON do repositório";
+"Load" = "Carregar";
+"Use default repo" = "Usar repositório padrão";
+"Paste any Cowabunga-format icon-themes.json URL, or use the built-in repo." = "Cole a URL de qualquer arquivo icon-themes.json no formato Cowabunga ou use o repositório integrado.";
+"Loading themes…" = "Carregando temas…";
+"Downloading" = "Baixando";
+"This theme has no valid download URL." = "Este tema não tem uma URL de download válida.";
+"Browse Theme Repo" = "Explorar repositório de temas";
+"Import Theme Folder" = "Importar pasta de tema";
+"Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying." = "Escolha um tema online, uma pasta de tema (com arquivos nomeados pelo Bundle ID, como com.apple.Maps-large.png) ou arquivos PNG individuais. Revise os títulos antes de aplicar.";
+
+
+/* Liquid Glass extra keys */
+"Disable glass specular highlights" = "Desativar os brilhos especulares do vidro";
+"Removes the Liquid Glass specular/shine highlights across system surfaces." = "Remove os brilhos especulares/reflexos do Liquid Glass nas superfícies do sistema.";
+"Disallow glass Lock Screen clock" = "Impedir o relógio de vidro na Tela Bloqueada";
+"Stops the Lock Screen time from using the Liquid Glass treatment." = "Impede que o horário da Tela Bloqueada use o efeito Liquid Glass.";
+"Icon visibility override" = "Substituição da visibilidade dos ícones";
+"Toggles the SBIconVisibility override. Test the effect on your build." = "Ativa ou desativa a substituição SBIconVisibility. Teste o efeito na sua versão.";
+
+
+/* Icon ownership filter */
+"None of the theme's icons match apps installed on this device." = "Nenhum ícone do tema corresponde aos apps instalados neste dispositivo.";
+"Applied %d icon(s); skipped %d not installed. " = "%d ícone(s) aplicado(s); %d ignorado(s) por não estar(em) instalado(s). ";
+
+
+/* Settings tab */
+"Glass tool icons" = "Ícones de ferramentas de vidro";
+"Use Liquid Glass icon badges instead of the colored ones." = "Use selos de ícone Liquid Glass em vez dos coloridos.";
+"Appearance" = "Aparência";
+"Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions." = "Os selos de vidro usam o Liquid Glass nativo no iOS 26 ou posterior, com uma alternativa translúcida nas versões anteriores.";
+"Settings" = "Ajustes";
+
+
+/* Icon force-restore */
+"No IconState backup to restore." = "Nenhum backup de IconState para restaurar.";
+"Icon layout restored from backup. Refresh SpringBoard or reboot to apply." = "Layout dos ícones restaurado do backup. Atualize o SpringBoard ou reinicie para aplicar.";
+"Restore icon layout from backup" = "Restaurar layout dos ícones do backup";
+
+
+/* Language picker */
+"Language" = "Idioma";
+"System Default" = "Padrão do sistema";
+"Choose the app language. Restart the app to apply." = "Escolha o idioma do app. Reinicie o app para aplicar.";
+"Restart required" = "É necessário reiniciar";
+"Change the language, then quit and reopen the app." = "Altere o idioma e, em seguida, feche e abra o app novamente.";
+
+
+/* Theme browser */
+"Saved" = "Salvo";
+"Online" = "Online";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "Cole qualquer URL de JSON de temas no formato Cowabunga ou use o repositório integrado.";
+"Browse Passcode Themes" = "Explorar temas de código de acesso";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "Salvar Tela de Início atual";
+"Home Screen Presets" = "Predefinições da Tela de Início";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "Salve toda a Tela de Início — incluindo o tema atual — e alterne de volta quando quiser.";
+"Save Home Screen" = "Salvar Tela de Início";
+"Save the current Home Screen layout and applied theme under a name." = "Salve o layout atual da Tela de Início e o tema aplicado com um nome.";
+"Home Screen" = "Tela de Início";
+"Saving Home Screen…" = "Salvando a Tela de Início…";
+"Restoring Home Screen…" = "Restaurando a Tela de Início…";
+"Home Screen saved." = "Tela de Início salva.";
+"Home Screen restored. Refresh SpringBoard to see it." = "Tela de Início restaurada. Atualize o SpringBoard para vê-la.";
+"Couldn’t save: " = "Não foi possível salvar: ";
+"Couldn’t restore: " = "Não foi possível restaurar: ";
+"Enter a name for this Home Screen." = "Digite um nome para esta Tela de Início.";
+"Could not read the current Home Screen state." = "Não foi possível ler o estado atual da Tela de Início.";
+"That Home Screen backup is missing." = "Esse backup da Tela de Início está ausente.";
+"That Home Screen backup is empty." = "Esse backup da Tela de Início está vazio.";
+"Loading" = "Carregando";
+
+/* view toggle */
+"View" = "Visualização";
+"Grid" = "Grade";
+"List" = "Lista";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "Tela";
+"Safari" = "Safari";
+"Clipboard" = "Área de Transferência";
+"Accessibility" = "Acessibilidade";
+"External display high refresh rate & VRR" = "Alta taxa de atualização e VRR em monitor externo";
+"Unlimited Safari tabs" = "Abas ilimitadas no Safari";
+"Safari automatic dark mode for web pages" = "Modo escuro automático do Safari para páginas da web";
+"Disable Universal Clipboard only" = "Desativar apenas a Área de Transferência Universal";
+"Announce all silent pastes" = "Anunciar todas as colagens silenciosas";
+"Play sound on paste" = "Reproduzir som ao colar";
+"Hide Back Tap confirmation banner" = "Ocultar banner de confirmação do Toque Atrás";
+"Music Haptics enhanced percussion" = "Percussão aprimorada da Resposta Tátil da Música";
+"Music Haptics enhanced vocals" = "Vocais aprimorados da Resposta Tátil da Música";
+"AssistiveTouch bubble mode" = "Modo bolha do AssistiveTouch";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "Desbloqueia alta taxa de atualização e taxa de atualização variável (VRR) em telas externas USB-C.";
+"Removes Safari’s 500-tab limit." = "Remove o limite de 500 abas do Safari.";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Ativa o modo escuro automático integrado do Safari para sites claros (iOS 27+).";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "Impede a sincronização da área de transferência entre dispositivos, mantendo o Handoff ativado.";
+"Forces the top paste banner even for silently allowed background reads." = "Exibe o banner de colagem na parte superior mesmo para leituras em segundo plano permitidas silenciosamente.";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "Reproduz um som de alerta do sistema sempre que um app lê ou cola conteúdo da área de transferência.";
+"Suppresses the top notification banner when triggering Back Tap." = "Suprime o banner de notificação na parte superior ao acionar o recurso Tocar Atrás.";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "Aumenta o retorno tátil de bateria e percussão no Music Haptics.";
+"Boosts vocal tactile feedback in Music Haptics." = "Aumenta o retorno tátil vocal no Music Haptics.";
+"Enables the floating bubble interaction style for AssistiveTouch." = "Ativa o estilo de interação com bolha flutuante no AssistiveTouch.";
+"No modifiable disclosure tone files were found." = "Nenhum arquivo de som de divulgação modificável foi encontrado.";
+
+/* Support links */
+"Support" = "Suporte";
+
+/* Icon Themes redesign */
+"Icon Themes" = "Temas de ícones";
+"Browse icon themes" = "Explorar temas de ícones";
+"Online themes and your saved ones, in one place" = "Temas online e os que você salvou, em um só lugar";
+"Import theme from a folder" = "Importar tema de uma pasta";
+"Set one app’s icon" = "Definir o ícone de um app";
+"Advanced: pick PNG files" = "Avançado: escolher arquivos PNG";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "Toque em um tema para aplicá-lo. Apenas os apps instalados receberão o tema, e o layout será salvo em backup antes.";
+
+/* Wallpapers redesign */
+"Animated previews, sorted by category and awards" = "Pré-visualizações animadas, organizadas por categoria e prêmios";
+"Get Wallpapers" = "Obter papéis de parede";
+"Nothing added yet. Browse or import a wallpaper to get started." = "Nada adicionado ainda. Explore ou importe um papel de parede para começar.";
+"Remove All" = "Remover tudo";
+"Ready to Apply" = "Pronto para aplicar";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "Não é recomendável aplicar mais de 5 pacotes de uma vez — aplique em grupos menores.";
+"Remove all added wallpapers?" = "Remover todos os papéis de parede adicionados?";
+"Animate previews" = "Animar prévias";
+"Reload" = "Recarregar";
+"Wallpaper Source…" = "Fonte do papel de parede…";
+"Wallpaper Source" = "Fonte do papel de parede";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Cole um feed JSON no formato Nugget-Wallpapers ou use o repositório integrado.";
+"Category" = "Categoria";
+"%d wallpapers" = "%d papéis de parede";
+"Sort" = "Ordenar";
+"Remove from Ready to Apply" = "Remover de Prontos para aplicar";
+"Add to Ready to Apply" = "Adicionar a Prontos para aplicar";
+"Apple" = "Apple";
+"Community" = "Comunidade";
+"%d ready to apply" = "%d prontos para aplicar";
+"More than 5 at once is not recommended" = "Não é recomendado aplicar mais de 5 de uma vez";
+"All" = "Todos";
+"Featured" = "Em destaque";
+"Name (A–Z)" = "Nome (A–Z)";
+"Newest first" = "Mais recentes primeiro";
+"Contest winners first" = "Vencedores do concurso primeiro";
+"Contest winners" = "Vencedores do concurso";
+"Everything else" = "Todo o resto";
+
+/* Glass + animation tweaks */
+"Animations" = "Animações";
+"Disallow glass buttons" = "Desativar botões de vidro";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "Impede que os botões do SpringBoard usem o material Liquid Glass.";
+"Disallow glass on the Lock Screen" = "Desativar vidro na tela bloqueada";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "Desativa o efeito Liquid Glass em toda a tela bloqueada.";
+"Disable icon fly-in animation" = "Desativar animação de entrada dos ícones";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "Ignora a animação de entrada dos ícones da Tela de Início após desbloquear ou fechar um app.";
+
+/* Skip apps + Configuration Profiles */
+"Skip Clock" = "Ignorar Relógio";
+"Skip Calendar" = "Ignorar Calendário";
+"Leave These Apps Alone" = "Não alterar estes apps";
+"Clock and Calendar animate their icons (seconds hand, today’s date). Theming them freezes that, so they are skipped by default." = "Relógio e Calendário animam seus ícones (ponteiro dos segundos, data de hoje). Aplicar temas a eles interrompe essas animações, então eles são ignorados por padrão.";
+"Configuration Profiles" = "Perfis de configuração";
+"Edit restriction & supervision switches" = "Editar opções de restrição e supervisão";
+"Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change." = "Edite as opções de restrição e supervisão armazenadas nos perfis de configuração do dispositivo. Os originais são salvos em backup antes da primeira alteração.";
+"Restrictions (UserSettings)" = "Restrições (UserSettings)";
+"Supervision (CloudConfigurationDetails)" = "Supervisão (CloudConfigurationDetails)";
+"Changes here take effect after you reboot the device." = "As alterações aqui entram em vigor após reiniciar o dispositivo.";
+"Loading…" = "Carregando…";
+"No editable switches were found." = "Nenhuma opção editável foi encontrada.";
+"%d switches" = "%d opções";
+"Search switches" = "Buscar opções";
+"Restore original" = "Restaurar original";
+"Restore original profile?" = "Restaurar perfil original?";
+"Writes the backed-up copy from before your first edit." = "Grava a cópia de backup feita antes da primeira edição.";
+"Reboot to apply." = "Reinicie para aplicar.";
+"Saved." = "Salvo.";
+"Saved. Reboot your device to apply the changes." = "Salvo. Reinicie o dispositivo para aplicar as alterações.";
+"%@ was not found on this device." = "%@ não foi encontrado neste dispositivo.";
+"%@ could not be read." = "Não foi possível ler %@.";
+
+/* Experimental iOS 27.3 tweaks */
+"These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "Estas chaves são do iOS 27.3. Elas estão desbloqueadas aqui para que todos possam testá-las, mas talvez não tenham efeito em versões anteriores.";
+"Force all apps to support limited resizing" = "Forçar todos os apps a permitir redimensionamento limitado";
+"Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "Permite redimensionar qualquer app para os novos tamanhos limitados de janela, inclusive apps que não optarem por isso.";
+"Force Butterfly" = "Forçar Butterfly";
+"Forces the internal “Butterfly” layout mode on." = "Ativa à força o modo de layout interno “Butterfly”.";
+"Show Home Screen search button" = "Mostrar botão de busca na Tela de Início";
+"Shows the Search button above the dock on the Home Screen." = "Mostra o botão Buscar acima do dock na Tela de Início.";
+"Horizontal Reachability" = "Alcançabilidade horizontal";
+"Enables horizontal Reachability on devices that support it." = "Ativa a Alcançabilidade horizontal em dispositivos compatíveis.";
+"Require fresh touch" = "Exigir novo toque";
+"Requires a new, fresh touch before certain gestures are recognized." = "Exige um novo toque antes de reconhecer determinados gestos.";
+"Support vertical bars" = "Compatibilidade com barras verticais";
+"Enables the vertical status-bar layout where supported." = "Ativa o layout vertical da barra de status quando compatível.";
+"Show hinge angle HUD" = "Mostrar HUD do ângulo da dobradiça";
+"Shows a developer overlay with the device hinge angle (foldable hardware)." = "Mostra uma sobreposição para desenvolvedores com o ângulo da dobradiça do dispositivo (hardware dobrável).";
+"Single-tap status bar opens Control Center" = "Abrir a Central de Controle com um toque na barra de status";
+"Opens Control Center with a single tap on the status bar instead of a swipe." = "Abre a Central de Controle com um único toque na barra de status, em vez de deslizar.";
+
+/* Dialer Theme */
+"Dialer Theme" = "Tema do discador";
+"Replace the Phone dialpad key artwork" = "Substituir as imagens das teclas do teclado numérico do Telefone";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "Não foi possível encontrar o cache do discador do app Telefone. Abra o app Telefone uma vez e tente novamente.";
+"No dialer key images were found to theme." = "Não foram encontradas imagens de teclas do discador para aplicar o tema.";
+"No dialer backup is available." = "Não há um backup do discador disponível.";
+"Discard changes" = "Descartar alterações";
+"Reload current keys" = "Recarregar teclas atuais";
+"Restore original dialer keys" = "Restaurar teclas originais do discador";
+"Restore original dialer keys?" = "Restaurar as teclas originais do discador?";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "Grava as imagens originais das teclas salvas no backup. Abra o app Telefone e alterne a aparência em seguida.";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "Toque em uma tecla para escolher uma imagem e, em seguida, toque em Aplicar. As imagens serão redimensionadas para o tamanho original da tecla.";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "Pronto. Abra o app Telefone e alterne a aparência (ou reinicie) até que as novas teclas apareçam. Não force o encerramento do app Telefone.";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "Alterar resolução";
+"Set a custom render resolution" = "Definir uma resolução de renderização personalizada";
+"Resolution" = "Resolução";
+"This device" = "Este dispositivo";
+"Current override" = "Substituição atual";
+"New resolution" = "Nova resolução";
+"Choose a preset" = "Escolher um predefinido";
+"Width" = "Largura";
+"Height" = "Altura";
+"Apply resolution" = "Aplicar resolução";
+"Apply this resolution?" = "Aplicar esta resolução?";
+"Restore original resolution" = "Restaurar resolução original";
+"Restore original resolution?" = "Restaurar resolução original?";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "Largura de 320–4096, altura de 480–4096. Valores em pixels no modo retrato (ex.: 1179 × 2556).";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "Alterar a resolução pode deixar a interface borrada ou inutilizável. Reinicie o SpringBoard ou o dispositivo para aplicar e use Restaurar se algo parecer errado.";
+"The original plist is backed up first. Respring or reboot to see the change." = "O plist original é salvo em backup primeiro. Reinicie o SpringBoard ou o dispositivo para ver a alteração.";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "Grava o plist original de volta (ou o remove, caso não existisse). Reinicie o SpringBoard ou o dispositivo para aplicar.";
+"Resolution set to " = "Resolução definida como ";
+"Respring or reboot to apply." = "Reinicie o SpringBoard ou o dispositivo para aplicar.";
+"Original resolution restored. Respring or reboot to apply." = "Resolução original restaurada. Reinicie o SpringBoard ou o dispositivo para aplicar.";
+"Presets" = "Predefinições";
+"Model or dimensions" = "Modelo ou dimensões";
+"Similar aspect ratio" = "Proporção semelhante";
+"Other iPhones" = "Outros iPhones";
+"iPads" = "iPads";
+"Custom dimensions" = "Dimensões personalizadas";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "A resolução está fora do intervalo seguro (320×480 a 4096×4096).";
+"The resolution override could not be verified after writing." = "Não foi possível verificar a substituição da resolução após a gravação.";
+"No resolution backup is available." = "Não há backup da resolução disponível.";
+"Use a passcode theme" = "Usar um tema de código de acesso";
+"Passcode Themes" = "Temas de código de acesso";
+"No saved passcode themes. Create one in Passcode Theme first." = "Nenhum tema de código de acesso salvo. Crie um primeiro em Tema de código de acesso.";
+
+"Dismiss" = "Dispensar";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "s";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "Tempo mínimo que a Tela Bloqueada permanece inativa antes de escurecer/bloquear. Armazenado em segundos; defina o valor em segundos abaixo.";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "Valor";
+"Disable app snapshots" = "Desativar pré-visualizações de apps";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "Impede que o SpringBoard faça capturas de pré-visualização dos apps no seletor de apps quando você sai de um app.";
+"Disable auto-dim" = "Desativar escurecimento automático";
+"Stops the screen from automatically dimming before it locks." = "Impede que a tela escureça automaticamente antes de bloquear.";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "Colar token da área de transferência";
+"Clear Imported Tokens" = "Apagar tokens importados";
+"Imported tokens cleared." = "Tokens importados apagados.";
+"Activation Helper" = "Assistente de ativação";
+"Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID." = "Cole um token de sandbox copiado do helper blobswap hotd0g para que o YoTweaks possa ser executado com qualquer Bundle ID, sem precisar do App ID exato do perfil.";
+"Active Token Paths" = "Caminhos de tokens ativos";
+"Sandbox Token (blobswap)" = "Token de sandbox (blobswap)";
+"Clipboard is empty." = "A área de transferência está vazia.";
+"Token imported and activated." = "Token importado e ativado.";
+"Invalid or expired sandbox token." = "Token de sandbox inválido ou expirado.";
+"Sandbox Token" = "Token de sandbox";
+"Run under any Bundle ID with a blobswap token" = "Execute com qualquer Bundle ID usando um token blobswap";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "Desativar sensor de proximidade";
+"Screen Time" = "Tempo de Uso";
+"Neutralize Screen Time Agent" = "Neutralizar agente do Tempo de Uso";
+"Screen Time Agent neutralized." = "Agente do Tempo de Uso neutralizado.";
+"Restore Screen Time Agent" = "Restaurar agente do Tempo de Uso";
+"Screen Time Agent restored." = "Agente do Tempo de Uso restaurado.";
+"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "Substitui o ScreenTimeAgent.plist por um arquivo vazio. É necessário reiniciar para que a alteração entre em vigor.";
+"watchOS Compatibility" = "Compatibilidade com watchOS";
+"Enable watchOS Compatibility" = "Ativar compatibilidade com watchOS";
+"watchOS compatibility keys written." = "Chaves de compatibilidade com watchOS gravadas.";
+"Restore NanoRegistry" = "Restaurar NanoRegistry";
+"NanoRegistry restored." = "NanoRegistry restaurado.";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "Grava as chaves de pareamento do NanoRegistry em com.apple.NanoRegistry.plist, criando o arquivo caso ele não exista. É necessário reiniciar.";
+"System Actions" = "Ações do sistema";
+"Screen Time & watchOS compatibility" = "Tempo de Uso e compatibilidade com watchOS";
+"The file could not be verified after writing." = "Não foi possível verificar o arquivo após a gravação.";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "Nota de rodapé da tela bloqueada";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "Define o texto exibido na parte inferior da tela bloqueada (LockScreenFootnote).";
+"Footnote text" = "Texto da nota de rodapé";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "Deixe em branco para remover a nota de rodapé. As alterações entram em vigor após reiniciar.";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "Gestos";
+"Enable gestures" = "Ativar gestos";
+"Writes the GesturesEnabled preference." = "Grava a preferência GesturesEnabled.";
+"Wake gesture haptic" = "Resposta tátil do gesto de ativação";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "Emite um toque tátil quando o gesto de levantar para ativar é acionado (CoreMotion).";
+"App Store debug gesture" = "Gesto de depuração da App Store";
+"Enables the hidden debug gesture in the App Store app." = "Ativa o gesto de depuração oculto no app App Store.";
+"iMessage diagnostics" = "Diagnóstico do iMessage";
+"Enables the iMessage diagnostics logging preference." = "Ativa a preferência de registro de diagnóstico do iMessage.";
+"IDS diagnostics" = "Diagnóstico do IDS";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "Ativa a preferência de registro de diagnóstico dos Identity Services (IDS).";
+"VC diagnostics" = "Diagnóstico do VC";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "Ativa a preferência de registro de diagnóstico do FaceTime/VideoConference.";
+"Visualize touches" = "Visualizar toques";
+"Shows on-screen touch points system-wide (backboardd)." = "Exibe os pontos de toque na tela em todo o sistema (backboardd).";
+"Hide Apple logo on launch" = "Ocultar o logotipo da Apple ao iniciar";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "Oculta o logotipo da Apple exibido durante a inicialização/abertura (backboardd).";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "Sempre renderizar o preenchimento da abertura pela GPU";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "Força o preenchimento da abertura do sistema (Dynamic Island) a ser sempre renderizado pela GPU.";
+"Never render aperture fill on GPU" = "Nunca renderizar o preenchimento da abertura pela GPU";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "Força o preenchimento da abertura do sistema (Dynamic Island) a nunca ser renderizado pela GPU.";
+"Show aperture on cloned displays" = "Mostrar a abertura em telas clonadas";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "Mantém a abertura do sistema (Dynamic Island) visível quando a tela é espelhada/clonada.";
+"Show signal RSSI" = "Mostrar RSSI do sinal";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "Substitui as barras de sinal pelo valor numérico do RSSI (dBm) na barra de status.";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "Não foi possível remover o WebClip. Reinicie o dispositivo e tente restaurar novamente.";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "Controla SBDisableProximity. Começa sem valor definido (nada gravado) — toque no botão para escolher verdadeiro ou falso, ou volte a deixar sem valor para removê-lo.";
+
+/* Cleaner */
+"App Caches" = "Caches dos apps";
+"Free cached data per app" = "Liberar dados em cache de cada app";
+"Logs" = "Registros";
+"Scan Logs" = "Verificar registros";
+"Clean Logs" = "Limpar registros";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Limpa /var/mobile/Library/Logs (registros de falhas, diagnósticos e do sistema). É seguro removê-los.";
+"Cleaner" = "Limpeza";
+"Free app caches and logs" = "Liberar caches e registros dos apps";
+"No app caches found. Tap Scan." = "Nenhum cache de app encontrado. Toque em Verificar.";
+"Clean all (%@)" = "Limpar tudo (%@)";
+"%d apps" = "%d apps";
+"Scan" = "Verificar";
+"Scanning…" = "Verificando…";
+"Cleaning…" = "Limpando…";
+"Freed %@." = "%@: liberados.";
+"A modern toolbox for your iPhone" = "Uma caixa de ferramentas moderna para seu iPhone";
+"Your iPhone, your rules." = "Seu iPhone, suas regras.";
+"Source code and required legal notices are included in the repository." = "O código-fonte e os avisos legais necessários estão incluídos no repositório.";

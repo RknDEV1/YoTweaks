@@ -9,40 +9,17 @@ import UniformTypeIdentifiers
 import UIKit
 
 struct ToolsView: View {
+    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var model: AppModel
-    @EnvironmentObject private var updates: UpdateModel
     @State private var showCarrierPicker = false
 
     var body: some View {
         List {
-            if let update = updates.available {
-                Section {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 10) {
-                            Image(systemName: "arrow.down.circle.fill")
-                                .font(.title2).foregroundStyle(.tint)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(String(format: L("Update available: %@"), update.version))
-                                    .font(.headline)
-                                Text(String(format: L("You have %@. Tap to view the release."), Brand.version))
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 0)
-                        }
-                        HStack {
-                            Link(destination: update.url) {
-                                Label(L("Get update"), systemImage: "arrow.up.right.square")
-                            }
-                            .buttonStyle(.borderedProminent)
-                            Spacer()
-                            Button(L("Dismiss")) { updates.dismiss() }
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .padding(.vertical, 4)
-                }
+            Section {
+                YoTweaksHero()
+                    .listRowInsets(EdgeInsets(top: 10, leading: 0, bottom: 12, trailing: 0))
+                    .listRowBackground(Color.clear)
             }
-
             Section {
                 Button {
                     showCarrierPicker = true
@@ -61,14 +38,14 @@ struct ToolsView: View {
                 Button {
                     model.testAccess()
                 } label: {
-                    ToolRow(icon: "stethoscope", tint: .blue,
+                    ToolRow(icon: "stethoscope", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Test Access"),
                             detail: L("Check the exploit against system folders"))
                 }
                 NavigationLink {
                     SandboxTokenView()
                 } label: {
-                    ToolRow(icon: "key.horizontal.fill", tint: .teal,
+                    ToolRow(icon: "key.horizontal.fill", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Sandbox Token"),
                             detail: L("Run under any Bundle ID with a blobswap token"))
                 }
@@ -76,7 +53,7 @@ struct ToolsView: View {
                 Label(L("Access"), systemImage: "lock.open")
             } footer: {
                 if !model.hasCarrier {
-                    Text(L("Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read."))
+                    Text(L("Pick any folder under On My iPhone. YoTweaks only uses its FileProvider identifier; its contents are never read."))
                         .font(.footnote)
                 }
             }
@@ -85,7 +62,7 @@ struct ToolsView: View {
                 NavigationLink {
                     WalletCardTool()
                 } label: {
-                    ToolRow(icon: "creditcard", tint: .green,
+                    ToolRow(icon: "creditcard", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Wallet Card Face"),
                             detail: L("Replace pass artwork"))
                 }
@@ -95,91 +72,91 @@ struct ToolsView: View {
                 NavigationLink {
                     LockScreenTool(refreshSpringBoard: { model.respring() })
                 } label: {
-                    ToolRow(icon: "circle.grid.3x3.fill", tint: .purple,
+                    ToolRow(icon: "circle.grid.3x3.fill", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: "Passcode Theme",
                             detail: "Customize system passcode key artwork")
                 }
                 NavigationLink {
                     DialerThemeTool()
                 } label: {
-                    ToolRow(icon: "circle.grid.cross.fill", tint: .green,
+                    ToolRow(icon: "circle.grid.cross.fill", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Dialer Theme"),
                             detail: L("Replace the Phone dialpad key artwork"))
                 }
                 NavigationLink {
                     ResolutionTool()
                 } label: {
-                    ToolRow(icon: "rectangle.ratio.3.to.4", tint: .indigo,
+                    ToolRow(icon: "rectangle.ratio.3.to.4", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Change Resolution"),
                             detail: L("Set a custom render resolution"))
                 }
                 NavigationLink {
                     PosterTool()
                 } label: {
-                    ToolRow(icon: "photo.on.rectangle.angled", tint: .cyan,
+                    ToolRow(icon: "photo.on.rectangle.angled", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Wallpapers"),
                             detail: L("Apply PosterBoard .tendies packs"))
                 }
                 NavigationLink {
                     IconThemeTool()
                 } label: {
-                    ToolRow(icon: "app.badge.checkmark", tint: .pink,
+                    ToolRow(icon: "app.badge.checkmark", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Custom App Icons"),
                             detail: L("Replace icons & auto-hide originals"))
                 }
                 NavigationLink {
                     BadgeTool()
                 } label: {
-                    ToolRow(icon: "app.badge", tint: .red,
+                    ToolRow(icon: "app.badge", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("App Badges"),
                             detail: L("Customize or clear Home Screen red badges"))
                 }
                 NavigationLink {
                     StatusBarTool()
                 } label: {
-                    ToolRow(icon: "cellularbars", tint: .blue,
+                    ToolRow(icon: "cellularbars", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Status Bar"),
                             detail: L("Carrier, battery and bars (dual-SIM)"))
                 }
                 NavigationLink {
                     SpringBoardTool(domains: [.camera], titleKey: "Camera")
                 } label: {
-                    ToolRow(icon: "camera.aperture", tint: .teal,
+                    ToolRow(icon: "camera.aperture", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Camera"),
                             detail: L("Hidden camera switches"))
                 }
                 NavigationLink {
                     SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd], titleKey: "System Tweaks")
                 } label: {
-                    ToolRow(icon: "switch.2", tint: .indigo,
+                    ToolRow(icon: "switch.2", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("System Tweaks"),
                             detail: L("Hidden preference toggles"))
                 }
                 NavigationLink {
                     SystemActionsView()
                 } label: {
-                    ToolRow(icon: "wrench.and.screwdriver.fill", tint: .brown,
+                    ToolRow(icon: "wrench.and.screwdriver.fill", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("System Actions"),
                             detail: L("Screen Time & watchOS compatibility"))
                 }
                 NavigationLink {
                     CleanerView()
                 } label: {
-                    ToolRow(icon: "sparkles", tint: .mint,
+                    ToolRow(icon: "sparkles", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Cleaner"),
                             detail: L("Free app caches and logs"))
                 }
                 NavigationLink {
                     CallToneTool()
                 } label: {
-                    ToolRow(icon: "phone.badge.waveform", tint: .orange,
+                    ToolRow(icon: "phone.badge.waveform", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Call Recording Tones"),
                             detail: L("Silence the disclosure beeps"))
                 }
                 NavigationLink {
                     ProfilesTool()
                 } label: {
-                    ToolRow(icon: "checklist", tint: .gray,
+                    ToolRow(icon: "checklist", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Configuration Profiles"),
                             detail: L("Edit restriction & supervision switches"))
                 }
@@ -189,26 +166,28 @@ struct ToolsView: View {
                 Button {
                     model.respring()
                 } label: {
-                    ToolRow(icon: "arrow.triangle.2.circlepath", tint: .purple,
+                    ToolRow(icon: "arrow.triangle.2.circlepath", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Refresh SpringBoard"),
                             detail: L("Reload the home screen to apply system changes"))
                 }
                 NavigationLink {
                     SettingsTransfer()
                 } label: {
-                    ToolRow(icon: "arrow.left.arrow.right", tint: .teal,
+                    ToolRow(icon: "arrow.left.arrow.right", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Transfer settings"),
                             detail: L("Import or export settings and presets"))
                 }
                 NavigationLink {
                     LogView()
                 } label: {
-                    ToolRow(icon: "text.alignleft", tint: .gray,
+                    ToolRow(icon: "text.alignleft", tint: YoTweaksTheme.accent(for: colorScheme),
                             title: L("Session Log"),
                             detail: L("What each operation did"))
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(YoTweaksBackdrop())
         .navigationTitle(Brand.name)
         .alert(L("Access"), isPresented: Binding(
             get: { model.accessTestResult != nil || model.carrierError != nil },
@@ -289,6 +268,35 @@ private struct CarrierFolderPicker: UIViewControllerRepresentable {
             guard !completed, let url = urls.first else { return }
             completed = true
             onPick(url)
+        }
+    }
+}
+
+
+private struct YoTweaksHero: View {
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        HStack(spacing: 14) {
+            BrandMark(size: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .shadow(color: YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), radius: 12, y: 6)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(Brand.name)
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(YoTweaksTheme.heroForeground(for: colorScheme))
+                Text(L("Your iPhone, your rules."))
+                    .font(.subheadline)
+                    .foregroundStyle(YoTweaksTheme.heroSecondary(for: colorScheme))
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(18)
+        .background { YoTweaksTheme.heroGradient(for: colorScheme) }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), lineWidth: 1)
         }
     }
 }

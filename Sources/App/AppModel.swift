@@ -12,12 +12,12 @@ final class LineCollector: @unchecked Sendable {
     private var lines: [String] = []
     private let tag: String
 
-    init(tag: String = "facet") { self.tag = tag }
+    init(tag: String = "yotweaks") { self.tag = tag }
 
     func add(_ line: String) {
         lock.lock(); lines.append(line); lock.unlock()
-        NSLog("[Samae] %@", line)
-        SamaeLog.shared.append("[\(tag)] \(line)")
+        NSLog("[YoTweaks] %@", line)
+        YoTweaksLog.shared.append("[\(tag)] \(line)")
     }
 
     var snapshot: [String] {
@@ -46,7 +46,7 @@ final class AppModel: ObservableObject {
     /// Present the WebKit-based NeoSpring respring (ported from GestaltX).
     func respring() {
         guard !isRespringing else { return }
-        SamaeLog.shared.append("[springboard] respring requested (NeoSpring)")
+        YoTweaksLog.shared.append("[springboard] respring requested (NeoSpring)")
         isRespringing = true
     }
 
@@ -61,23 +61,23 @@ final class AppModel: ObservableObject {
     func bootstrap() async {
         guard cards.isEmpty else { return }
         Hotd0g.installLogger()
-        SamaeLog.shared.append("[app] Facet \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
-        SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
+        YoTweaksLog.shared.append("[app] YoTweaks \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
+        YoTweaksLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
         carrierPath = Hotd0g.restoreCarrier()
         needsCarrier = carrierPath == nil
-        SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
+        YoTweaksLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
         if let carrierPath = carrierPath {
-            SamaeLog.shared.append("[access] carrier folder: \(carrierPath)")
+            YoTweaksLog.shared.append("[access] carrier folder: \(carrierPath)")
         } else {
-            SamaeLog.shared.append("[access] no carrier folder yet; choose one under On My iPhone")
+            YoTweaksLog.shared.append("[access] no carrier folder yet; choose one under On My iPhone")
         }
         if Hotd0g.bundleMismatch() {
-            SamaeLog.shared.append("[app] the signature application-identifier belongs to another app; siriactionsd will refuse XPC (4097)")
-            alertMessage = L("This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae.")
+            YoTweaksLog.shared.append("[app] the signature application-identifier belongs to another app; siriactionsd will refuse XPC (4097)")
+            alertMessage = L("This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.rkndev1.yotweaks.")
         }
         await rescan(showSpinner: cards.isEmpty)
         await runSelfTestIfNeeded()
-        await runFacetSelfTestIfNeeded()
+        await runYoTweaksSelfTestIfNeeded()
         if ProcessInfo.processInfo.environment["FACET_RESPRING"] != nil {
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             respring()
@@ -91,12 +91,12 @@ final class AppModel: ObservableObject {
             carrierPath = try Hotd0g.saveCarrier(url)
             needsCarrier = false
             carrierError = nil
-            SamaeLog.shared.append("[access] carrier folder: \(carrierPath ?? "?")")
-            SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
+            YoTweaksLog.shared.append("[access] carrier folder: \(carrierPath ?? "?")")
+            YoTweaksLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
         } catch {
             needsCarrier = true
             carrierError = L("The carrier folder could not be saved: ") + error.localizedDescription
-            SamaeLog.shared.append("[access] carrier failed: \(error.localizedDescription)")
+            YoTweaksLog.shared.append("[access] carrier failed: \(error.localizedDescription)")
         }
     }
 
@@ -121,22 +121,22 @@ final class AppModel: ObservableObject {
                 }
             }
             let text = lines.joined(separator: "\n")
-            NSLog("[Samae] access-test\n%@", text)
+            NSLog("[YoTweaks] access-test\n%@", text)
             await MainActor.run { self.accessTestResult = text }
         }
     }
 
     /// 命令行自检：-e '{"FACET_SELFTEST":"statusbar"}'。
     /// statusbar / tone / all 打印对应通道诊断。
-    private func runFacetSelfTestIfNeeded() async {
+    private func runYoTweaksSelfTestIfNeeded() async {
         let env = ProcessInfo.processInfo.environment
         guard let mode = env["FACET_SELFTEST"], !mode.isEmpty else { return }
-        NSLog("[Samae] selftest mode=%@", mode)
+        NSLog("[YoTweaks] selftest mode=%@", mode)
 
         if mode == "statusbar" || mode == "all" {
             let diag: String = await Task.detached { StatusBarStore.shared.diagnostics() }.value
-            NSLog("[Samae] statusBar diagnostics:\n%@", diag)
-            SamaeLog.shared.append("[selftest] statusbar:\n\(diag)")
+            NSLog("[YoTweaks] statusBar diagnostics:\n%@", diag)
+            YoTweaksLog.shared.append("[selftest] statusbar:\n\(diag)")
         }
         if mode == "statuswrite" {
             var cfg = StatusBarConfig()
@@ -146,14 +146,14 @@ final class AppModel: ObservableObject {
             cfg.battery = 42
             let result: String = await Task.detached(priority: .userInitiated) {
                 do {
-                    try StatusBarStore.shared.apply(cfg) { NSLog("[Samae] %@", $0) }
+                    try StatusBarStore.shared.apply(cfg) { NSLog("[YoTweaks] %@", $0) }
                     return "ok"
                 } catch {
                     return "failed: \(error.localizedDescription)"
                 }
             }.value
-            NSLog("[Samae] statuswrite %@", result)
-            SamaeLog.shared.append("[selftest] statuswrite \(result)")
+            NSLog("[YoTweaks] statuswrite %@", result)
+            YoTweaksLog.shared.append("[selftest] statuswrite \(result)")
         }
         if mode == "statusread" {
             let desc: String = await Task.detached(priority: .userInitiated) {
@@ -177,13 +177,13 @@ final class AppModel: ObservableObject {
                 }
                 return parts.joined(separator: " | ")
             }.value
-            NSLog("[Samae] statusread %@", desc)
-            SamaeLog.shared.append("[selftest] statusread \(desc)")
+            NSLog("[YoTweaks] statusread %@", desc)
+            YoTweaksLog.shared.append("[selftest] statusread \(desc)")
         }
         if mode == "statusrestore" {
             let result: String = await Task.detached(priority: .userInitiated) {
                 do {
-                    try StatusBarStore.shared.restore { NSLog("[Samae] %@", $0) }
+                    try StatusBarStore.shared.restore { NSLog("[YoTweaks] %@", $0) }
                     let cfg = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
                         .appendingPathComponent("Samae/statusBar-config.json")
                     try? FileManager.default.removeItem(at: cfg)
@@ -192,8 +192,8 @@ final class AppModel: ObservableObject {
                     return "failed: \(error.localizedDescription)"
                 }
             }.value
-            NSLog("[Samae] statusrestore %@", result)
-            SamaeLog.shared.append("[selftest] statusrestore \(result)")
+            NSLog("[YoTweaks] statusrestore %@", result)
+            YoTweaksLog.shared.append("[selftest] statusrestore \(result)")
         }
         if mode == "statusbars" {
             let bars = Int(env["FACET_BARS"] ?? "4") ?? 4
@@ -212,8 +212,8 @@ final class AppModel: ObservableObject {
                     return "failed: \(error.localizedDescription)"
                 }
             }.value
-            NSLog("[Samae] statusbars %@", result)
-            SamaeLog.shared.append("[selftest] statusbars \(result)")
+            NSLog("[YoTweaks] statusbars %@", result)
+            YoTweaksLog.shared.append("[selftest] statusbars \(result)")
         }
         if mode == "statuscopy" {
             let result: String = await Task.detached(priority: .userInitiated) {
@@ -227,16 +227,16 @@ final class AppModel: ObservableObject {
                     return "failed: \(error.localizedDescription)"
                 }
             }.value
-            NSLog("[Samae] statuscopy %@", result)
-            SamaeLog.shared.append("[selftest] statuscopy \(result)")
+            NSLog("[YoTweaks] statuscopy %@", result)
+            YoTweaksLog.shared.append("[selftest] statuscopy \(result)")
         }
         if mode == "tone" || mode == "all" {
             let diag: String = await Task.detached { ToneStore.shared.diagnostics() }.value
-            NSLog("[Samae] tone diagnostics:\n%@", diag)
+            NSLog("[YoTweaks] tone diagnostics:\n%@", diag)
         }
         if mode == "all" {
             let diag: String = await Task.detached { CardStore.shared.diagnostics() }.value
-            NSLog("[Samae] card diagnostics:\n%@", diag)
+            NSLog("[YoTweaks] card diagnostics:\n%@", diag)
         }
     }
 
@@ -245,9 +245,9 @@ final class AppModel: ObservableObject {
     private func runSelfTestIfNeeded() async {
         let env = ProcessInfo.processInfo.environment
         guard let mode = env["CARDFACE_SELFTEST"], !mode.isEmpty else { return }
-        NSLog("[CardFace] selftest mode=%@", mode)
+        NSLog("[YoTweaks] selftest mode=%@", mode)
         guard let root = CardStore.shared.cardsRoot else {
-            NSLog("[CardFace] selftest: no cards root")
+            NSLog("[YoTweaks] selftest: no cards root")
             return
         }
         let wanted = env["CARDFACE_CARD"] ?? ""
@@ -257,33 +257,33 @@ final class AppModel: ObservableObject {
         }
         if card == nil { card = cards.first }
         guard let target = card else {
-            NSLog("[CardFace] selftest: no cards")
+            NSLog("[YoTweaks] selftest: no cards")
             return
         }
         let dir = root + "/" + target.id + ".pkpass"
         let names = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []).sorted()
-        NSLog("[CardFace] selftest card=%@ org=%@ files=%@", target.id, target.organization,
+        NSLog("[YoTweaks] selftest card=%@ org=%@ files=%@", target.id, target.organization,
               names.joined(separator: ","))
 
         if mode == "restore" {
             if let backup = backups.first(where: { $0.cardID == target.id }) {
                 await restore(backup)
-                NSLog("[CardFace] selftest restored %@", backup.id)
+                NSLog("[YoTweaks] selftest restored %@", backup.id)
             } else {
-                NSLog("[CardFace] selftest: no backup for %@", target.id)
+                NSLog("[YoTweaks] selftest: no backup for %@", target.id)
             }
             return
         }
 
         let image = Skins.testImage(label: "SELFTEST \(target.id.prefix(8))")
         guard let png = Skins.png(from: Skins.normalize(image), size: Skins.cardSize) else {
-            NSLog("[CardFace] selftest: png failed")
+            NSLog("[YoTweaks] selftest: png failed")
             return
         }
         await apply(pngData: png, to: target)
-        NSLog("[CardFace] selftest done alert=%@", alertMessage ?? "-")
+        NSLog("[YoTweaks] selftest done alert=%@", alertMessage ?? "-")
         let files = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []).sorted()
-        NSLog("[CardFace] selftest after files=%@", files.joined(separator: ","))
+        NSLog("[YoTweaks] selftest after files=%@", files.joined(separator: ","))
     }
 
     func rescan(showSpinner: Bool = true) async {
@@ -297,10 +297,10 @@ final class AppModel: ObservableObject {
         case .success(let cards):
             self.cards = cards
             self.errorText = nil
-            SamaeLog.shared.append("[wallet] scan: \(cards.count) cards via \(store.accessMethod)")
+            YoTweaksLog.shared.append("[wallet] scan: \(cards.count) cards via \(store.accessMethod)")
         case .failure(let error):
             self.errorText = error.localizedDescription
-            SamaeLog.shared.append("[wallet] scan failed: \(error.localizedDescription)")
+            YoTweaksLog.shared.append("[wallet] scan failed: \(error.localizedDescription)")
         }
         backups = await Task.detached { store.backups() }.value
     }

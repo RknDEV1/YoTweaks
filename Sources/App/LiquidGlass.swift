@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct FacetGlassContainer<Content: View>: View {
+struct YoTweaksGlassContainer<Content: View>: View {
     var spacing: CGFloat = 12
     @ViewBuilder var content: () -> Content
 

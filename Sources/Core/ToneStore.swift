@@ -126,7 +126,7 @@ final class ToneStore {
     }
 
     func silence(log: (String) -> Void) throws {
-        SamaeLog.shared.append("[tones] silence requested")
+        YoTweaksLog.shared.append("[tones] silence requested")
         if isLocked() { throw ToneStoreError.locked }
         try backupIfNeeded(log)
         var silencedCount = 0
@@ -152,7 +152,7 @@ final class ToneStore {
     }
 
     func restore(log: (String) -> Void) throws {
-        SamaeLog.shared.append("[tones] restore requested")
+        YoTweaksLog.shared.append("[tones] restore requested")
         if isLocked() { throw ToneStoreError.locked }
         // Check every available original before starting a potentially partial restore.
         var originals: [(ToneFileSpec, Data)] = []

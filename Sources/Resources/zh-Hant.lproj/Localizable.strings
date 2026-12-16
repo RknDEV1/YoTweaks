@@ -1,4 +1,4 @@
-// Facet localization
+// YoTweaks localization
 "%d files" = "%d 個檔案";
 "A toolbox for your iPhone" = "iPhone 多功能工具";
 "About" = "關於";
@@ -32,7 +32,6 @@
 "Failed: " = "失敗：";
 "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "切換 SpringBoard 的隱藏偏好，例如讓截圖總是帶動態島。";
 "For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "僅供學習研究。改寫系統檔案屬於非官方行為，可能讓錢包、SpringBoard 或通話錄音出現異常。所有原始檔案都會先備份，但仍請自擔風險。";
-"GitHub Repository" = "GitHub 儲存庫";
 "Hidden SpringBoard preferences" = "SpringBoard 隱藏偏好";
 "Lock tone files" = "鎖定提示音檔案";
 "Locking files…" = "正在鎖定…";
@@ -96,7 +95,7 @@
 "Wallet" = "錢包";
 "Wallet Card Face" = "錢包卡面";
 "Welcome" = "歡迎";
-"Welcome to Facet" = "歡迎使用 Facet";
+"Welcome to YoTweaks" = "歡迎使用 YoTweaks";
 "What it does" = "能做什麼";
 "Write" = "寫入";
 "Writing" = "寫入";
@@ -155,7 +154,7 @@
 "Filter by level" = "依等級篩選";
 "No entries match this filter." = "沒有符合篩選的日誌。";
 "Share Log" = "分享日誌";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "Facet 以 GNU GPL v3 發布，原始碼見上方儲存庫。";
+"YoTweaks is released under the GNU GPL v3. Source is available in the repository above." = "YoTweaks 以 GNU GPL v3 發布，原始碼見上方儲存庫。";
 "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring 重新整理是基於 WebKit 的技巧，不是越獄，也不會修改系統二進位檔。";
 "Silence recording tones" = "靜音錄音提示音";
 "Original tones backed up" = "已備份原始提示音";
@@ -224,7 +223,7 @@
 "Themed Icons" = "已自訂圖示";
 "Restore All & Original Layout" = "還原全部圖示與原始版面";
 "Restore all custom icons?" = "還原全部自訂圖示？";
-"This removes all Facet WebClips and restores your original Home Screen layout." = "將移除所有 Facet 建立的 WebClip 並恢復原始主畫面版面。";
+"This removes all YoTweaks WebClips and restores your original Home Screen layout." = "將移除所有 YoTweaks 建立的 WebClip 並恢復原始主畫面版面。";
 "Target App" = "目標 App";
 "Choose from Home Screen" = "從主畫面 App 中選擇";
 "Bundle ID (e.g. com.tencent.xin)" = "Bundle ID（如 com.tencent.xin）";
@@ -332,7 +331,7 @@
 "Test Access" = "測試存取";
 "Pick any folder under On My iPhone" = "在「我的 iPhone」下任選一個資料夾";
 "Check the exploit against system folders" = "檢查能否存取系統資料夾";
-"Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read." = "在「我的 iPhone」下任選一個資料夾。Facet 只使用它的 FileProvider 識別碼，不會讀取裡面的內容。";
+"Pick any folder under On My iPhone. YoTweaks only uses its FileProvider identifier; its contents are never read." = "在「我的 iPhone」下任選一個資料夾。YoTweaks 只使用它的 FileProvider 識別碼，不會讀取裡面的內容。";
 "That folder is not a Files provider folder. Pick a folder under On My iPhone." = "這個資料夾不是「檔案」提供者的資料夾，請在「我的 iPhone」下選擇。";
 "Set up a carrier folder under On My iPhone in Tools → Access." = "請在「工具 → 通道」中於「我的 iPhone」下選擇一個載體資料夾。";
 "The carrier folder could not be saved: " = "載體資料夾儲存失敗：";
@@ -501,10 +500,6 @@
 
 /* Support links */
 "Support" = "支援";
-"Donate via PayPal" = "透過 PayPal 贊助";
-"Report an issue on GitHub" = "在 GitHub 回報問題";
-"Join the Discord" = "加入 Discord";
-"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "贊助完全自願，我們始終心懷感激。用 GitHub 回報錯誤，或在 Discord 取得協助與更新。";
 
 /* Icon Themes redesign */
 "Icon Themes" = "圖示主題";
@@ -645,14 +640,7 @@
 "Passcode Themes" = "密碼主題";
 "No saved passcode themes. Create one in Passcode Theme first." = "沒有已儲存的密碼主題。請先在「密碼主題」中建立。";
 
-/* Update notification */
-"Update available: %@" = "有可用更新：%@";
-"You have %@. Tap to view the release." = "你的版本為 %@。點按查看發佈。";
-"Get update" = "取得更新";
 "Dismiss" = "忽略";
-"Check for updates" = "檢查更新";
-"You’re up to date." = "已是最新版本。";
-"Current version: %@" = "目前版本：%@";
 
 /* Solarium / explicit-bool tweaks */
 
@@ -676,7 +664,7 @@
 "Clear Imported Tokens" = "清除匯入的權杖";
 "Imported tokens cleared." = "已清除匯入的權杖。";
 "Activation Helper" = "啟用小幫手";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "貼上從 blobswap hotd0g 小幫手複製的沙盒權杖，讓 Samae 無需精確的描述檔 App ID 即可在任意 Bundle ID 下執行。";
+"Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID." = "貼上從 blobswap hotd0g 小幫手複製的沙盒權杖，讓 YoTweaks 無需精確的描述檔 App ID 即可在任意 Bundle ID 下執行。";
 "Active Token Paths" = "已啟用的權杖路徑";
 "Sandbox Token (blobswap)" = "沙盒權杖（blobswap）";
 "Clipboard is empty." = "剪貼簿是空的。";

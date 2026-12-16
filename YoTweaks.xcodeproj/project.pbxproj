@@ -7,13 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		01EC8D0AF2E6D9F26A567CE9 /* CardFaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B3A6D9EA14ED0F34CF7089 /* CardFaceApp.swift */; };
-		020AE4E5CA2E0B781D0E6220 /* SamaeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61971BA946158FB06D33E83A /* SamaeWidgets.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* YoTweaksTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5061728394A5B6C /* YoTweaksTheme.swift */; };
+		01EC8D0AF2E6D9F26A567CE9 /* YoTweaksApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B3A6D9EA14ED0F34CF7089 /* YoTweaksApp.swift */; };
+		020AE4E5CA2E0B781D0E6220 /* YoTweaksWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61971BA946158FB06D33E83A /* YoTweaksWidgets.swift */; };
 		02731C2454E24BB71A25672E /* AirBeepStopSilence.caf in Resources */ = {isa = PBXBuildFile; fileRef = 31FD7E3BF90FCA4FBB6860C3 /* AirBeepStopSilence.caf */; };
 		03137EFBF57890D0D3A2E203 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9E07DF089B3469987E6671 /* SettingsView.swift */; };
 		0813F57952C47238C5E8934B /* bookmark.m in Sources */ = {isa = PBXBuildFile; fileRef = 6149D0061233104D02A3359C /* bookmark.m */; };
 		0A0C0179014076BB30B24E21 /* DialerThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E02903EF16C055F14D4E0B9 /* DialerThemeStore.swift */; };
-		0EE1BBA6017F7C111F21A7ED /* SamaeLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */; };
+		0EE1BBA6017F7C111F21A7ED /* YoTweaksLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD29CE94E8B2923F5CF2239A /* YoTweaksLog.swift */; };
 		0F227BD8ED1B48785A65C662 /* Hotd0g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3DCAD5EFFBA7C264D1F73F /* Hotd0g.swift */; };
 		17DBFA9CE62057B5FE6EEC68 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 5D51E69469FEFC973FA6ECD6 /* ZIPFoundation */; };
 		19DE88489FDA125DA5CFA766 /* TemporaryExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82D74D6D7544F575B360C80F /* TemporaryExport.swift */; };
@@ -41,7 +42,7 @@
 		5E2B8104688E8FD58C0A4D4C /* IconBatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74CAAF419DF40AA0B88DAF8D /* IconBatchView.swift */; };
 		63A3D510413734FB7F8452DF /* PortableSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DBB0DCEB1DBB6E9C50617F9 /* PortableSettings.swift */; };
 		67B85DF61B8C7EE8CB3FE72E /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D054E72A8BA23F58B9C88E9 /* Hotd0gShim.m */; };
-		686752BEC30783DAB88809B7 /* SamaeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9007D22C660F0307EA895822 /* SamaeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		686752BEC30783DAB88809B7 /* YoTweaksWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9007D22C660F0307EA895822 /* YoTweaksWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6BFB30A0963EF0BEE53E2CFE /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F8E921BFE4796F2CCA65A /* ToolsView.swift */; };
 		7E5E68EEAFCEC00CEFBBFD85 /* LockScreenTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79958A1FEF5C44BBBC9960EE /* LockScreenTool.swift */; };
 		7FD07418BFE358724092744F /* SystemActionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC876EC0DE2F58385BD8E38 /* SystemActionsView.swift */; };
@@ -65,7 +66,6 @@
 		C00FF27907C3ACC745DAC3A6 /* Hotd0g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3DCAD5EFFBA7C264D1F73F /* Hotd0g.swift */; };
 		C1AF39F4D04E4B9841D919F2 /* DialerThemeTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14BC8FE407AD79AE6E69FF6 /* DialerThemeTool.swift */; };
 		C2B8D9D16DA5EC96CD5B6B34 /* ResolutionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06BCAEAE2F4A31389213DF1B /* ResolutionStore.swift */; };
-		C5C84CC5D225E89DA93B3939 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE27273F24EF1AFFE97CE704 /* UpdateChecker.swift */; };
 		CBDF84345CF31E4D576D3A46 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CAC0ACC21437505ACAADC2D /* RootView.swift */; };
 		CCB320919A683F9FBD4026C4 /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D054E72A8BA23F58B9C88E9 /* Hotd0gShim.m */; };
 		CE9591EC959A3E355887AD03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E224F42FBE8611A148E3CEB /* Assets.xcassets */; };
@@ -94,7 +94,7 @@
 			containerPortal = 02117C62EA86A90FE88DF176 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = F92008BD9A502CAD192782C9;
-			remoteInfo = SamaeWidgets;
+			remoteInfo = YoTweaksWidgets;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -105,7 +105,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				686752BEC30783DAB88809B7 /* SamaeWidgets.appex in Embed Foundation Extensions */,
+				686752BEC30783DAB88809B7 /* YoTweaksWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -113,6 +113,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B1C2D3E4F5061728394A5B6C /* YoTweaksTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoTweaksTheme.swift; sourceTree = "<group>"; };
+		C1D2E3F40516273849AB5C6D /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		02090DC2FBA20D627DB144F4 /* SandboxTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SandboxTokenView.swift; sourceTree = "<group>"; };
 		0404C39E563FB695C458FA99 /* BadgeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeStore.swift; sourceTree = "<group>"; };
 		06BCAEAE2F4A31389213DF1B /* ResolutionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolutionStore.swift; sourceTree = "<group>"; };
@@ -137,7 +139,7 @@
 		377E6AB222E88234EC3CD00A /* PasscodeThemeErrorText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasscodeThemeErrorText.swift; sourceTree = "<group>"; };
 		3C159041E4C8AB69A6D7FF38 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		3C228F75E87A40E233CF30A1 /* Displays.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Displays.json; sourceTree = "<group>"; };
-		41197D525E345C3DBFE908E1 /* Samae.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Samae.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		41197D525E345C3DBFE908E1 /* YoTweaks.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = YoTweaks.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		462F8E921BFE4796F2CCA65A /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		475AE430F1522D8286BCD2AF /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		4EB48019A23007D64BEA31E9 /* StatusBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StatusBar.h; sourceTree = "<group>"; };
@@ -149,7 +151,7 @@
 		5DDDCD028C5A3E58CA695B05 /* IconThemeTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconThemeTool.swift; sourceTree = "<group>"; };
 		6149D0061233104D02A3359C /* bookmark.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = bookmark.m; sourceTree = "<group>"; };
 		6182C82948A301036AAE5324 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
-		61971BA946158FB06D33E83A /* SamaeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamaeWidgets.swift; sourceTree = "<group>"; };
+		61971BA946158FB06D33E83A /* YoTweaksWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoTweaksWidgets.swift; sourceTree = "<group>"; };
 		68245A619C7201EFBA7B6CE4 /* AnimatedImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedImageView.swift; sourceTree = "<group>"; };
 		6BD9140B24A45B08BC949381 /* IconLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconLayout.swift; sourceTree = "<group>"; };
 		71CFB0334C6CEAD928D2D84A /* StatusBarTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarTool.swift; sourceTree = "<group>"; };
@@ -168,27 +170,26 @@
 		8D054E72A8BA23F58B9C88E9 /* Hotd0gShim.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Hotd0gShim.m; sourceTree = "<group>"; };
 		8DBB0DCEB1DBB6E9C50617F9 /* PortableSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortableSettings.swift; sourceTree = "<group>"; };
 		8E7DD57A093CF16AF4F4F3B6 /* AirBeepStartSilence.caf */ = {isa = PBXFileReference; path = AirBeepStartSilence.caf; sourceTree = "<group>"; };
-		9007D22C660F0307EA895822 /* SamaeWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SamaeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9007D22C660F0307EA895822 /* YoTweaksWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = YoTweaksWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneStore.swift; sourceTree = "<group>"; };
 		A14BC8FE407AD79AE6E69FF6 /* DialerThemeTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialerThemeTool.swift; sourceTree = "<group>"; };
 		A22250123169289B04E66773 /* StatusBarArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarArchive.swift; sourceTree = "<group>"; };
 		A9085DC5CAEB23F3049A3502 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		AB9E07DF089B3469987E6671 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		ADDEB108DB584DB0674ACAF8 /* LockScreenDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenDesign.swift; sourceTree = "<group>"; };
-		AE27273F24EF1AFFE97CE704 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		B2D088A56E88A7F72380AB7F /* PlistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlistStore.swift; sourceTree = "<group>"; };
-		BBE0CDD99625E909D4F3E035 /* CardFace-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CardFace-Bridging-Header.h"; sourceTree = "<group>"; };
+		BBE0CDD99625E909D4F3E035 /* YoTweaks-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "YoTweaks-Bridging-Header.h"; sourceTree = "<group>"; };
 		BC86B84CF142D47855427A03 /* PosterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosterStore.swift; sourceTree = "<group>"; };
 		BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeypadThemeStore.swift; sourceTree = "<group>"; };
 		C2C1C80947C8E32C422C94F1 /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
 		C5B494EA884A93A4B9F73562 /* WalletCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCard.swift; sourceTree = "<group>"; };
 		CA4BB701D0C62860A0B32AB3 /* StorageMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageMigration.swift; sourceTree = "<group>"; };
-		CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamaeLog.swift; sourceTree = "<group>"; };
+		CD29CE94E8B2923F5CF2239A /* YoTweaksLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoTweaksLog.swift; sourceTree = "<group>"; };
 		D2E244F532513C452E019AC3 /* BackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupsView.swift; sourceTree = "<group>"; };
 		D662767CB3C68210DE88D745 /* CardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStore.swift; sourceTree = "<group>"; };
 		DC4478EF74B5193EE3008DA2 /* WalletCardTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCardTool.swift; sourceTree = "<group>"; };
 		E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemActionsStore.swift; sourceTree = "<group>"; };
-		E4B3A6D9EA14ED0F34CF7089 /* CardFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFaceApp.swift; sourceTree = "<group>"; };
+		E4B3A6D9EA14ED0F34CF7089 /* YoTweaksApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoTweaksApp.swift; sourceTree = "<group>"; };
 		EB9627677A582ECF07F56399 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		EE4026D698D7EF3A2BB6F1B5 /* ResolutionTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolutionTool.swift; sourceTree = "<group>"; };
 		EFC876EC0DE2F58385BD8E38 /* SystemActionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemActionsView.swift; sourceTree = "<group>"; };
@@ -214,8 +215,8 @@
 		1364AC7C1AB1E882B35F93A9 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				41197D525E345C3DBFE908E1 /* Samae.app */,
-				9007D22C660F0307EA895822 /* SamaeWidgets.appex */,
+				41197D525E345C3DBFE908E1 /* YoTweaks.app */,
+				9007D22C660F0307EA895822 /* YoTweaksWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -257,7 +258,6 @@
 				E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */,
 				227F9C71365FC80975B23D43 /* TendiesCatalog.swift */,
 				96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */,
-				AE27273F24EF1AFFE97CE704 /* UpdateChecker.swift */,
 				C5B494EA884A93A4B9F73562 /* WalletCard.swift */,
 			);
 			path = Core;
@@ -299,7 +299,7 @@
 			children = (
 				79FA7C216CFBA11229CAF2BC /* bookmark.h */,
 				6149D0061233104D02A3359C /* bookmark.m */,
-				BBE0CDD99625E909D4F3E035 /* CardFace-Bridging-Header.h */,
+				BBE0CDD99625E909D4F3E035 /* YoTweaks-Bridging-Header.h */,
 				FEE6A27F60EE1A52F6985D63 /* Hotd0gShim.h */,
 				8D054E72A8BA23F58B9C88E9 /* Hotd0gShim.m */,
 				4EB48019A23007D64BEA31E9 /* StatusBar.h */,
@@ -319,7 +319,7 @@
 				83A8366182C2C40FA0CBC654 /* BadgeTool.swift */,
 				0DC974B4E07A11771F2ADF37 /* Brand.swift */,
 				59A1197B9DDFCE11AEC8498E /* CallToneTool.swift */,
-				E4B3A6D9EA14ED0F34CF7089 /* CardFaceApp.swift */,
+				E4B3A6D9EA14ED0F34CF7089 /* YoTweaksApp.swift */,
 				24E9277D31C02F47AA4F472D /* CleanerView.swift */,
 				A14BC8FE407AD79AE6E69FF6 /* DialerThemeTool.swift */,
 				74CAAF419DF40AA0B88DAF8D /* IconBatchView.swift */,
@@ -332,7 +332,7 @@
 				7A2DBCB5C088CD9C1CF101C5 /* ProfilesTool.swift */,
 				EE4026D698D7EF3A2BB6F1B5 /* ResolutionTool.swift */,
 				2CAC0ACC21437505ACAADC2D /* RootView.swift */,
-				CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */,
+				CD29CE94E8B2923F5CF2239A /* YoTweaksLog.swift */,
 				02090DC2FBA20D627DB144F4 /* SandboxTokenView.swift */,
 				5C26C015B54189A0F3BA3C58 /* SettingsTransfer.swift */,
 				AB9E07DF089B3469987E6671 /* SettingsView.swift */,
@@ -342,6 +342,7 @@
 				EFC876EC0DE2F58385BD8E38 /* SystemActionsView.swift */,
 				82D74D6D7544F575B360C80F /* TemporaryExport.swift */,
 				462F8E921BFE4796F2CCA65A /* ToolsView.swift */,
+				B1C2D3E4F5061728394A5B6C /* YoTweaksTheme.swift */,
 				DC4478EF74B5193EE3008DA2 /* WalletCardTool.swift */,
 				475AE430F1522D8286BCD2AF /* WelcomeView.swift */,
 			);
@@ -351,7 +352,7 @@
 		F5E211E544A221341DD475D0 /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
-				61971BA946158FB06D33E83A /* SamaeWidgets.swift */,
+				61971BA946158FB06D33E83A /* YoTweaksWidgets.swift */,
 				3273E8AC378FFC263DB5C2AC /* Resources */,
 			);
 			path = Widgets;
@@ -370,9 +371,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		DE8AEEF0371A698636A6E1B2 /* Samae */ = {
+		DE8AEEF0371A698636A6E1B2 /* YoTweaks */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B2937A26C7533F64B6501FAA /* Build configuration list for PBXNativeTarget "Samae" */;
+			buildConfigurationList = B2937A26C7533F64B6501FAA /* Build configuration list for PBXNativeTarget "YoTweaks" */;
 			buildPhases = (
 				B31D55D96655D85967D1D4D1 /* Sources */,
 				C6DFA5048D73757414088872 /* Resources */,
@@ -384,17 +385,17 @@
 			dependencies = (
 				797DD0C93675B433FF06F133 /* PBXTargetDependency */,
 			);
-			name = Samae;
+			name = YoTweaks;
 			packageProductDependencies = (
 				5D51E69469FEFC973FA6ECD6 /* ZIPFoundation */,
 			);
-			productName = Samae;
-			productReference = 41197D525E345C3DBFE908E1 /* Samae.app */;
+			productName = YoTweaks;
+			productReference = 41197D525E345C3DBFE908E1 /* YoTweaks.app */;
 			productType = "com.apple.product-type.application";
 		};
-		F92008BD9A502CAD192782C9 /* SamaeWidgets */ = {
+		F92008BD9A502CAD192782C9 /* YoTweaksWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 85C3FB97F65557EE5E86205A /* Build configuration list for PBXNativeTarget "SamaeWidgets" */;
+			buildConfigurationList = 85C3FB97F65557EE5E86205A /* Build configuration list for PBXNativeTarget "YoTweaksWidgets" */;
 			buildPhases = (
 				65B39C92897AF2CD79E0E22F /* Sources */,
 				C5AB86544BB7CC4636559B2E /* Resources */,
@@ -403,11 +404,11 @@
 			);
 			dependencies = (
 			);
-			name = SamaeWidgets;
+			name = YoTweaksWidgets;
 			packageProductDependencies = (
 			);
-			productName = SamaeWidgets;
-			productReference = 9007D22C660F0307EA895822 /* SamaeWidgets.appex */;
+			productName = YoTweaksWidgets;
+			productReference = 9007D22C660F0307EA895822 /* YoTweaksWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -429,7 +430,7 @@
 					};
 				};
 			};
-			buildConfigurationList = CE19CD0FE15D53E9772A7A31 /* Build configuration list for PBXProject "Samae" */;
+			buildConfigurationList = CE19CD0FE15D53E9772A7A31 /* Build configuration list for PBXProject "YoTweaks" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -450,8 +451,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				DE8AEEF0371A698636A6E1B2 /* Samae */,
-				F92008BD9A502CAD192782C9 /* SamaeWidgets */,
+				DE8AEEF0371A698636A6E1B2 /* YoTweaks */,
+				F92008BD9A502CAD192782C9 /* YoTweaksWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -489,7 +490,7 @@
 				83C779C3C31C227691081327 /* BadgeStore.swift in Sources */,
 				0F227BD8ED1B48785A65C662 /* Hotd0g.swift in Sources */,
 				CCB320919A683F9FBD4026C4 /* Hotd0gShim.m in Sources */,
-				020AE4E5CA2E0B781D0E6220 /* SamaeWidgets.swift in Sources */,
+				020AE4E5CA2E0B781D0E6220 /* YoTweaksWidgets.swift in Sources */,
 				0813F57952C47238C5E8934B /* bookmark.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -508,7 +509,7 @@
 				9A3BC7FCF04D99116F3907A7 /* BinaryPlist.swift in Sources */,
 				EE9024542CC0AB808B51A828 /* Brand.swift in Sources */,
 				19E96BEB395170A8760447A5 /* CallToneTool.swift in Sources */,
-				01EC8D0AF2E6D9F26A567CE9 /* CardFaceApp.swift in Sources */,
+				01EC8D0AF2E6D9F26A567CE9 /* YoTweaksApp.swift in Sources */,
 				DA115A9D9EF714364E4E7434 /* CardStore.swift in Sources */,
 				E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */,
 				8647693DB1E766FE180ED095 /* CleanerView.swift in Sources */,
@@ -537,7 +538,7 @@
 				C2B8D9D16DA5EC96CD5B6B34 /* ResolutionStore.swift in Sources */,
 				ED200EC3823D8C13B5B2A3DA /* ResolutionTool.swift in Sources */,
 				CBDF84345CF31E4D576D3A46 /* RootView.swift in Sources */,
-				0EE1BBA6017F7C111F21A7ED /* SamaeLog.swift in Sources */,
+				0EE1BBA6017F7C111F21A7ED /* YoTweaksLog.swift in Sources */,
 				D04239A801B364CAFABC6636 /* SandboxTokenView.swift in Sources */,
 				D93898CBDE23F159B54519EC /* SettingsTransfer.swift in Sources */,
 				03137EFBF57890D0D3A2E203 /* SettingsView.swift in Sources */,
@@ -557,7 +558,7 @@
 				301ACD2D97E2C2FAA8556A7E /* TendiesCatalog.swift in Sources */,
 				963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */,
 				6BFB30A0963EF0BEE53E2CFE /* ToolsView.swift in Sources */,
-				C5C84CC5D225E89DA93B3939 /* UpdateChecker.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* YoTweaksTheme.swift in Sources */,
 				EEA101067484FC5E3B5C0155 /* WalletCard.swift in Sources */,
 				3735FBB2001BBFB53F605500 /* WalletCardTool.swift in Sources */,
 				A3597FA881B1C14A40796138 /* WelcomeView.swift in Sources */,
@@ -570,7 +571,7 @@
 /* Begin PBXTargetDependency section */
 		797DD0C93675B433FF06F133 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F92008BD9A502CAD192782C9 /* SamaeWidgets */;
+			target = F92008BD9A502CAD192782C9 /* YoTweaksWidgets */;
 			targetProxy = A6610DBB17B41A5841F7D60C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -594,6 +595,7 @@
 				6182C82948A301036AAE5324 /* ja */,
 				A9085DC5CAEB23F3049A3502 /* zh-Hans */,
 				5AEF5094682895CF9732693F /* zh-Hant */,
+				C1D2E3F40516273849AB5C6D /* pt-BR */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -677,7 +679,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_ENTITLEMENTS = Samae.entitlements;
+				CODE_SIGN_ENTITLEMENTS = YoTweaks.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
@@ -686,10 +688,10 @@
 					"@executable_path/Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae;
-				PRODUCT_NAME = Samae;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rkndev1.yotweaks;
+				PRODUCT_NAME = YoTweaks;
 				SDKROOT = iphoneos;
-				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/CardFace-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/YoTweaks-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -761,7 +763,7 @@
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_ENTITLEMENTS = Sources/Widgets/SamaeWidgets.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Sources/Widgets/YoTweaksWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Widgets/Info.plist;
@@ -772,8 +774,8 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae.Widgets;
-				PRODUCT_NAME = SamaeWidgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rkndev1.yotweaks.Widgets;
+				PRODUCT_NAME = YoTweaksWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET_EXTENSION;
@@ -789,7 +791,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_ENTITLEMENTS = Samae.entitlements;
+				CODE_SIGN_ENTITLEMENTS = YoTweaks.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
@@ -798,10 +800,10 @@
 					"@executable_path/Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae;
-				PRODUCT_NAME = Samae;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rkndev1.yotweaks;
+				PRODUCT_NAME = YoTweaks;
 				SDKROOT = iphoneos;
-				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/CardFace-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/YoTweaks-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -811,7 +813,7 @@
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_ENTITLEMENTS = Sources/Widgets/SamaeWidgets.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Sources/Widgets/YoTweaksWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Widgets/Info.plist;
@@ -822,8 +824,8 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae.Widgets;
-				PRODUCT_NAME = SamaeWidgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rkndev1.yotweaks.Widgets;
+				PRODUCT_NAME = YoTweaksWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET_EXTENSION;
@@ -835,7 +837,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		85C3FB97F65557EE5E86205A /* Build configuration list for PBXNativeTarget "SamaeWidgets" */ = {
+		85C3FB97F65557EE5E86205A /* Build configuration list for PBXNativeTarget "YoTweaksWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C0F232482959D3B7BD044F06 /* Debug */,
@@ -844,7 +846,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		B2937A26C7533F64B6501FAA /* Build configuration list for PBXNativeTarget "Samae" */ = {
+		B2937A26C7533F64B6501FAA /* Build configuration list for PBXNativeTarget "YoTweaks" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				756AA1B49777B8065AEC09BD /* Debug */,
@@ -853,7 +855,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		CE19CD0FE15D53E9772A7A31 /* Build configuration list for PBXProject "Samae" */ = {
+		CE19CD0FE15D53E9772A7A31 /* Build configuration list for PBXProject "YoTweaks" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4F283A9E3748E6AC99717B16 /* Debug */,

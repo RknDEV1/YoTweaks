@@ -187,7 +187,7 @@ private struct ProfileEditor: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try ProfileStore.apply(target, changes: delta) { SamaeLog.shared.append("[profile] \($0)") }
+                do { try ProfileStore.apply(target, changes: delta) { YoTweaksLog.shared.append("[profile] \($0)") }
                     return .success(()) }
                 catch { return .failure(error) }
             }.value
@@ -209,7 +209,7 @@ private struct ProfileEditor: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try ProfileStore.restore(target) { SamaeLog.shared.append("[profile] \($0)") }
+                do { try ProfileStore.restore(target) { YoTweaksLog.shared.append("[profile] \($0)") }
                     return .success(()) }
                 catch { return .failure(error) }
             }.value
@@ -352,7 +352,7 @@ private struct FootnoteEditor: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try ProfileStore.setLockScreenFootnote(value) { SamaeLog.shared.append("[profile] \($0)") }
+                do { try ProfileStore.setLockScreenFootnote(value) { YoTweaksLog.shared.append("[profile] \($0)") }
                     return .success(()) }
                 catch { return .failure(error) }
             }.value
@@ -373,7 +373,7 @@ private struct FootnoteEditor: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try ProfileStore.restoreFootnote() { SamaeLog.shared.append("[profile] \($0)") }
+                do { try ProfileStore.restoreFootnote() { YoTweaksLog.shared.append("[profile] \($0)") }
                     return .success(()) }
                 catch { return .failure(error) }
             }.value

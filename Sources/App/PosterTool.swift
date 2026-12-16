@@ -149,7 +149,7 @@ struct PosterTool: View {
         let files = imports.files
         Task.detached(priority: .userInitiated) {
             let result: Result<PosterStore.Report, Error> = {
-                do { return .success(try PosterStore.apply(at: files) { SamaeLog.shared.append("[poster] \($0)") }) }
+                do { return .success(try PosterStore.apply(at: files) { YoTweaksLog.shared.append("[poster] \($0)") }) }
                 catch { return .failure(error) }
             }()
             await MainActor.run {

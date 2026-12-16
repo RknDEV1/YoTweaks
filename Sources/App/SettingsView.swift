@@ -7,12 +7,10 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @EnvironmentObject private var updates: UpdateModel
+    @Environment(\.colorScheme) private var colorScheme
     @AppStorage(IconStyleSetting.key) private var useGlassIcons = false
     @AppStorage("Samae.language") private var language = ""   // "" = follow system
     @State private var showRestart = false
-    @State private var checkingUpdate = false
-    @State private var upToDate = false
 
     /// Code → native display name. "" means follow the system language.
     private let languages: [(code: String, name: String)] = [
@@ -22,6 +20,7 @@ struct SettingsView: View {
         ("zh-Hans", "简体中文"),
         ("zh-Hant", "繁體中文"),
         ("ja", "日本語"),
+        ("pt-BR", "Português (Brasil)"),
     ]
 
     var body: some View {
@@ -60,47 +59,6 @@ struct SettingsView: View {
                     .font(.footnote)
             }
 
-            Section {
-                Link(destination: Brand.paypal) {
-                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
-                }
-                Link(destination: Brand.issues) {
-                    Label(L("Report an issue on GitHub"), systemImage: "exclamationmark.bubble")
-                }
-                Link(destination: Brand.discord) {
-                    Label(L("Join the Discord"), systemImage: "bubble.left.and.bubble.right")
-                }
-            } header: {
-                Label(L("Support"), systemImage: "hands.sparkles")
-            } footer: {
-                Text(L("Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates."))
-                    .font(.footnote)
-            }
-
-            Section {
-                Button {
-                    Task {
-                        checkingUpdate = true
-                        await updates.checkIfDue(force: true)
-                        checkingUpdate = false
-                        upToDate = updates.available == nil
-                    }
-                } label: {
-                    HStack {
-                        Label(L("Check for updates"), systemImage: "arrow.triangle.2.circlepath")
-                        Spacer()
-                        if checkingUpdate { ProgressView() }
-                    }
-                }
-                .disabled(checkingUpdate)
-                if let update = updates.available {
-                    Link(destination: update.url) {
-                        Label(String(format: L("Update available: %@"), update.version), systemImage: "arrow.down.circle")
-                    }
-                }
-            } footer: {
-                Text(String(format: L("Current version: %@"), Brand.version))
-            }
 
             Section {
                 NavigationLink {
@@ -110,10 +68,9 @@ struct SettingsView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(YoTweaksBackdrop())
         .navigationTitle(L("Settings"))
-        .alert(L("You’re up to date."), isPresented: $upToDate) {
-            Button(L("OK"), role: .cancel) {}
-        }
         .alert(L("Restart required"), isPresented: $showRestart) {
             Button(L("OK"), role: .cancel) {}
         } message: {

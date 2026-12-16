@@ -7,6 +7,7 @@
 import SwiftUI
 
 struct WelcomeView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let onContinue: () -> Void
 
     var body: some View {
@@ -16,7 +17,7 @@ struct WelcomeView: View {
                     HStack(spacing: 14) {
                         BrandMark(size: 52)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(L("Welcome to Facet")).font(.title3.bold())
+                            Text(L("Welcome to YoTweaks")).font(.title3.bold())
                             Text(L("A toolbox for your iPhone")).font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
@@ -42,11 +43,13 @@ struct WelcomeView: View {
                 Section(L("Before you start")) {
                     Text(L("Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss."))
                     Text(L("Some changes only take effect after you force-quit the affected app or restart the device."))
-                    Text(L("These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss."))
+                    Text(L("These are unofficial changes to system files. Use only on a device you own, and you assume all risk. YoTweaks is not responsible for bootloops or data loss."))
                     Text(L("This software is provided as-is without warranty, under the GNU GPL v3."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(YoTweaksBackdrop())
             .navigationTitle(L("Welcome"))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {

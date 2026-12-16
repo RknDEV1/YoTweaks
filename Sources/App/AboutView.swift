@@ -6,157 +6,42 @@
 import SwiftUI
 
 struct AboutView: View {
+    @Environment(\.colorScheme) private var colorScheme
     var body: some View {
         List {
             Section {
                 VStack(spacing: 10) {
                     BrandMark(size: 96)
-                        .shadow(color: .black.opacity(0.15), radius: 10, y: 5)
-                    Text(Brand.name)
-                        .font(.largeTitle.weight(.bold))
-                    Text(L("A toolbox for your iPhone"))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .shadow(color: YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), radius: 16, y: 8)
+                    Text(Brand.name).font(.largeTitle.weight(.bold))
+                    Text(L("A modern toolbox for your iPhone"))
+                        .font(.subheadline).foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-                .padding(.vertical, 14)
-                Link(destination: Brand.paypal) {
-                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
-                }
-                Link(destination: Brand.github) {
-                    Label {
-                        Text(L("GitHub Repository"))
-                    } icon: {
-                        Image("GitHubMark")
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundStyle(Color(uiColor: .label))
-                    }
-                }
-                Link(destination: Brand.issues) {
-                    Label(L("Report an issue on GitHub"), systemImage: "exclamationmark.bubble")
-                }
-                Link(destination: Brand.discord) {
-                    Label(L("Join the Discord"), systemImage: "bubble.left.and.bubble.right")
-                }
+                .frame(maxWidth: .infinity).multilineTextAlignment(.center).padding(.vertical, 14)
             }
-
             Section {
                 LabeledContent(L("Supported OS"), value: Brand.osRange)
                 LabeledContent("iOS", value: UIDevice.current.systemVersion)
+                LabeledContent(L("Version"), value: "\(Brand.version) (\(Brand.build))")
             }
-
             Section {
-                NavigationLink {
-                    DiagnosticsView()
-                } label: {
+                NavigationLink { DiagnosticsView() } label: {
                     Label(L("Diagnostics"), systemImage: "stethoscope")
                 }
-                NavigationLink {
-                    CreditsView()
-                } label: {
-                    Label(L("Credits & Licenses"), systemImage: "text.book.closed")
-                }
             }
-
             Section {
                 Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
                     .font(.footnote).foregroundStyle(.secondary)
+                Text(L("This software is provided without warranty, under the GNU GPL v3."))
+                    .font(.footnote).foregroundStyle(.secondary)
             } footer: {
-                footer
+                Text(L("Source code and required legal notices are included in the repository."))
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(YoTweaksBackdrop())
         .navigationTitle(L("About"))
-    }
-
-    private var footer: some View {
-        let year = Calendar.current.component(.year, from: .now)
-        return VStack(spacing: 8) {
-            Text("Version: \(Brand.version) (\(Brand.build))")
-                .foregroundStyle(.secondary)
-            Text("Samae is developed and modified by Mikasa-san")
-                .foregroundStyle(.secondary.opacity(0.7))
-            Text("© \(String(year)) \(Brand.developer). All rights reserved.")
-                .foregroundStyle(.secondary.opacity(0.5))
-        }
-        .font(.caption)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-    }
-}
-
-// MARK: - Credits (separate page, like GestaltX)
-
-struct CreditsView: View {
-    private struct Credit: Identifiable {
-        let id = UUID()
-        let name: String
-        let author: String
-        let license: String
-        let url: String
-    }
-
-    private let credits: [Credit] = [
-        .init(name: "Facet", author: "huami1314", license: "GPL-3.0",
-              url: "https://github.com/huami1314/Facet"),
-        .init(name: "hotd0g", author: "Simon Münch (lostfnm)", license: "GPL-3.0",
-              url: "https://github.com/lostfnm/hotd0g"),
-        .init(name: "blobswap", author: "roooot (ruter)", license: "GPL-3.0",
-              url: "https://github.com/rooootdev/blobswap"),
-        .init(name: "WCLab", author: "huami1314", license: "GPL-3.0",
-              url: "https://github.com/huami1314/WCLab"),
-        .init(name: "NeoSpring", author: "rooootdev · neonmodder123 · skadz108", license: "GPL-3.0",
-              url: "https://github.com/rooootdev/neospring"),
-        .init(name: "Ketamine", author: "Nouvborne", license: "GPL-3.0",
-              url: "https://github.com/Nouvborne/Ketamine"),
-        .init(name: "AirCard-iOS", author: "Johnny Franks", license: "MIT",
-              url: "https://github.com/Mak5er/AirCard-iOS"),
-        .init(name: "AirBeep", author: "LinkPass888", license: "GPL-3.0",
-              url: "https://github.com/LinkPass888/AirBeep"),
-        .init(name: "Nugget", author: "leminlimez", license: "GPL-3.0",
-              url: "https://github.com/leminlimez/Nugget"),
-        .init(name: "GoldenNugget", author: "GoldensHQ", license: "AGPL-3.0",
-              url: "https://github.com/GoldensHQ/GoldenNugget"),
-        .init(name: "AirliftSilence", author: "YiHoooong", license: "MIT",
-              url: "https://github.com/YiHoooong/AirliftSilence"),
-    ]
-
-    var body: some View {
-        List {
-            Section(L("License")) {
-                Text("GNU GPL v3")
-                Text(L("Facet is released under the GNU GPL v3. Source is available in the repository above."))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section(L("Credits")) {
-                ForEach(credits) { credit in
-                    Link(destination: URL(string: credit.url)!) {
-                        HStack(alignment: .firstTextBaseline) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(credit.name).foregroundStyle(.primary)
-                                Text(credit.author).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 8)
-                            Text(credit.license).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                }
-            }
-
-            Section {
-                Text(L("NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries."))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .navigationTitle(L("Credits & Licenses"))
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -173,48 +58,29 @@ struct DiagnosticsView: View {
     var body: some View {
         List {
             Section {
-                Button {
-                    Task { await run() }
-                } label: {
+                Button { Task { await run() } } label: {
                     HStack {
                         Label(L("Run diagnostics"), systemImage: "play.circle")
-                        Spacer()
-                        if running { ProgressView() }
+                        Spacer(); if running { ProgressView() }
                     }
-                }
-                .disabled(running)
+                }.disabled(running)
             }
             if !text.isEmpty {
                 Section {
-                    Text(text)
-                        .font(.caption2.monospaced())
-                        .textSelection(.enabled)
-                    Button {
-                        UIPasteboard.general.string = text
-                        copied = true
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
-                    } label: {
+                    Text(text).font(.caption2.monospaced()).textSelection(.enabled)
+                    Button { UIPasteboard.general.string = text; copied = true; DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false } } label: {
                         Label(copied ? L("Copied") : L("Copy"), systemImage: copied ? "checkmark" : "doc.on.doc")
                     }
                 }
             }
-        }
-        .navigationTitle(L("Diagnostics"))
-        .navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle(L("Diagnostics")).navigationBarTitleDisplayMode(.inline)
     }
 
     private func run() async {
         running = true
-        await model.runDiagnostics()
-        await springboard.runDiagnostics()
-        await statusBar.runDiagnostics()
+        await model.runDiagnostics(); await springboard.runDiagnostics(); await statusBar.runDiagnostics()
         let tone = await Task.detached { ToneStore.shared.diagnostics() }.value
-        text = [
-            "# Wallet", model.diagnostics,
-            "\n# SpringBoard", springboard.diagnostics,
-            "\n# Status Bar", statusBar.diagnostics,
-            "\n# Call Tones", tone,
-        ].joined(separator: "\n")
+        text = ["# Wallet", model.diagnostics, "\n# SpringBoard", springboard.diagnostics, "\n# Status Bar", statusBar.diagnostics, "\n# Call Tones", tone].joined(separator: "\n")
         running = false
     }
 }

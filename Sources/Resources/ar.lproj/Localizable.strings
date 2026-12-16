@@ -1,4 +1,4 @@
-// Samae — Arabic (العربية)
+// YoTweaks — Arabic (العربية)
 "%d files" = "%d ملفات";
 "A toolbox for your iPhone" = "صندوق أدوات لآيفونك";
 "About" = "حول";
@@ -32,7 +32,6 @@
 "Failed: " = "فشل: ";
 "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "بدّل تفضيلات SpringBoard المخفية، مثل إظهار Dynamic Island دائمًا في لقطات الشاشة.";
 "For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "للتعلّم والبحث. تعديل ملفات النظام غير رسمي وقد يجعل المحفظة أو SpringBoard أو تسجيل المكالمات يتصرّف بشكل غير متوقّع. تُنسخ الأصول احتياطيًا أولًا، لكن الاستخدام على مسؤوليتك.";
-"GitHub Repository" = "مستودع GitHub";
 "Hidden SpringBoard preferences" = "تفضيلات SpringBoard المخفية";
 "Lock tone files" = "قفل ملفات النغمات";
 "Locking files…" = "جارٍ قفل الملفات…";
@@ -96,7 +95,7 @@
 "Wallet" = "المحفظة";
 "Wallet Card Face" = "وجه بطاقة المحفظة";
 "Welcome" = "مرحبًا";
-"Welcome to Facet" = "مرحبًا بك في Facet";
+"Welcome to YoTweaks" = "مرحبًا بك في YoTweaks";
 "What it does" = "ماذا يفعل";
 "Write" = "كتابة";
 "Writing" = "جارٍ الكتابة";
@@ -153,7 +152,7 @@
 "Filter by level" = "تصفية حسب المستوى";
 "No entries match this filter." = "لا إدخالات تطابق هذه التصفية.";
 "Share Log" = "مشاركة السجلّ";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "يصدر Facet بموجب رخصة GNU GPL v3. المصدر متاح في المستودع أعلاه.";
+"YoTweaks is released under the GNU GPL v3. Source is available in the repository above." = "يصدر YoTweaks بموجب رخصة GNU GPL v3. المصدر متاح في المستودع أعلاه.";
 "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "respring عبر NeoSpring تقنية تعتمد على WebKit. ليست جيلبريك ولا تعدّل ملفات النظام الثنائية.";
 "Silence recording tones" = "إسكات نغمات التسجيل";
 "Original tones backed up" = "نُسخت النغمات الأصلية احتياطيًا";
@@ -222,7 +221,7 @@
 "Themed Icons" = "الأيقونات المُنمّقة";
 "Restore All & Original Layout" = "استعادة الكل والتخطيط الأصلي";
 "Restore all custom icons?" = "استعادة كل الأيقونات المخصّصة؟";
-"This removes all Facet WebClips and restores your original Home Screen layout." = "يزيل هذا كل WebClips الخاصة بـ Facet ويستعيد تخطيط شاشتك الرئيسية الأصلي.";
+"This removes all YoTweaks WebClips and restores your original Home Screen layout." = "يزيل هذا كل WebClips الخاصة بـ YoTweaks ويستعيد تخطيط شاشتك الرئيسية الأصلي.";
 "Target App" = "التطبيق الهدف";
 "Choose from Home Screen" = "اختر من الشاشة الرئيسية";
 "Bundle ID (e.g. com.tencent.xin)" = "معرّف الحزمة (مثال: com.tencent.xin)";
@@ -329,7 +328,7 @@
 "Test Access" = "اختبار الوصول";
 "Pick any folder under On My iPhone" = "اختر أي مجلد ضمن «على الآيفون»";
 "Check the exploit against system folders" = "افحص الثغرة على مجلدات النظام";
-"Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read." = "اختر أي مجلد ضمن «على الآيفون». يستخدم Facet معرّف FileProvider الخاص به فقط؛ ولا يُقرأ محتواه أبدًا.";
+"Pick any folder under On My iPhone. YoTweaks only uses its FileProvider identifier; its contents are never read." = "اختر أي مجلد ضمن «على الآيفون». يستخدم YoTweaks معرّف FileProvider الخاص به فقط؛ ولا يُقرأ محتواه أبدًا.";
 "That folder is not a Files provider folder. Pick a folder under On My iPhone." = "هذا المجلد ليس مجلد موفّر «الملفات». اختر مجلدًا ضمن «على الآيفون».";
 "Set up a carrier folder under On My iPhone in Tools → Access." = "أعدّ مجلد مشغّل ضمن «على الآيفون» من الأدوات ← الوصول.";
 "The carrier folder could not be saved: " = "تعذّر حفظ مجلد المشغّل: ";
@@ -459,10 +458,6 @@
 "Enables the floating bubble interaction style for AssistiveTouch." = "يُفعّل نمط التفاعل بالفقاعة العائمة لـ AssistiveTouch.";
 "No modifiable disclosure tone files were found." = "لم يُعثر على ملفات نغمات إفصاح قابلة للتعديل.";
 "Support" = "الدعم";
-"Donate via PayPal" = "تبرّع عبر PayPal";
-"Report an issue on GitHub" = "الإبلاغ عن مشكلة على GitHub";
-"Join the Discord" = "انضمّ إلى Discord";
-"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "التبرّع اختياري ومُقدَّر دائمًا. استخدم GitHub للإبلاغ عن الأخطاء، أو Discord للمساعدة والتحديثات.";
 "Icon Themes" = "ثيمات الأيقونات";
 "Browse icon themes" = "تصفّح ثيمات الأيقونات";
 "Online themes and your saved ones, in one place" = "ثيمات الإنترنت والمحفوظة لديك، في مكان واحد";
@@ -593,14 +588,7 @@
 "Passcode Themes" = "ثيمات رمز المرور";
 "No saved passcode themes. Create one in Passcode Theme first." = "لا توجد ثيمات رمز مرور محفوظة. أنشئ واحدًا في «ثيم رمز المرور» أولًا.";
 
-/* Update notification */
-"Update available: %@" = "يتوفّر تحديث: %@";
-"You have %@. Tap to view the release." = "لديك %@. انقر لعرض الإصدار.";
-"Get update" = "الحصول على التحديث";
 "Dismiss" = "تجاهل";
-"Check for updates" = "التحقّق من التحديثات";
-"You’re up to date." = "أنت على أحدث إصدار.";
-"Current version: %@" = "الإصدار الحالي: %@";
 
 /* Solarium / explicit-bool tweaks */
 
@@ -624,7 +612,7 @@
 "Clear Imported Tokens" = "مسح التوكِنات المستوردة";
 "Imported tokens cleared." = "تم مسح التوكِنات المستوردة.";
 "Activation Helper" = "مساعد التفعيل";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "الصق توكِن ساندبوكس منسوخًا من مساعد blobswap hotd0g كي يعمل Samae بأي Bundle ID دون الحاجة إلى App ID المطابق في ملف التعريف.";
+"Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID." = "الصق توكِن ساندبوكس منسوخًا من مساعد blobswap hotd0g كي يعمل YoTweaks بأي Bundle ID دون الحاجة إلى App ID المطابق في ملف التعريف.";
 "Active Token Paths" = "مسارات التوكِن المفعّلة";
 "Sandbox Token (blobswap)" = "توكِن الساندبوكس (blobswap)";
 "Clipboard is empty." = "الحافظة فارغة.";

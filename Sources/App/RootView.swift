@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  RootView.swift
-//  Samae root: Tools / Backups / Settings tabs, first-run welcome.
+//  YoTweaks root: Tools / Backups / Settings tabs, first-run welcome.
 //
 
 import SwiftUI
 
 struct RootView: View {
+    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var model: AppModel
-    @EnvironmentObject private var updates: UpdateModel
     @AppStorage("Facet.acceptedWelcome.v2") private var acceptedWelcome = false
     @State private var tab = 0
 
@@ -24,9 +24,11 @@ struct RootView: View {
                 .tabItem { Label(L("Settings"), systemImage: "gearshape") }
                 .tag(2)
         }
-        .tint(.blue)
+        .tint(YoTweaksTheme.accent(for: colorScheme))
+        .background(YoTweaksBackdrop())
+        .toolbarBackground(.visible, for: .tabBar)
+        .toolbarBackground(YoTweaksTheme.surface(for: colorScheme), for: .tabBar)
         .task { await model.bootstrap() }
-        .task { await updates.checkIfDue() }
         .sheet(isPresented: Binding(get: { !acceptedWelcome }, set: { _ in })) {
             WelcomeView { acceptedWelcome = true }
         }

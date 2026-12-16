@@ -437,7 +437,7 @@ final class SpringBoardModel: ObservableObject {
         textValues = texts
         baselineText = texts
         loaded = true
-        SamaeLog.shared.append("[springboard] loaded \(snapshot.count) toggles from system plists")
+        YoTweaksLog.shared.append("[springboard] loaded \(snapshot.count) toggles from system plists")
     }
 
     func apply(domains: Set<PlistDomain> = Set(PlistDomain.allCases)) async {

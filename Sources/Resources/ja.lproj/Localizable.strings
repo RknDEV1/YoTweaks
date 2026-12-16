@@ -125,10 +125,6 @@
 
 /* Support links */
 "Support" = "サポート";
-"Donate via PayPal" = "PayPal で寄付";
-"Report an issue on GitHub" = "GitHub で問題を報告";
-"Join the Discord" = "Discord に参加";
-"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "寄付は任意で、いつでも感謝します。不具合の報告は GitHub、ヘルプや更新情報は Discord をご利用ください。";
 
 /* Icon Themes redesign */
 "Icon Themes" = "アイコンテーマ";
@@ -283,14 +279,7 @@
 "Passcode Themes" = "パスコードテーマ";
 "No saved passcode themes. Create one in Passcode Theme first." = "保存済みのパスコードテーマがありません。先にパスコードテーマで作成してください。";
 
-/* Update notification */
-"Update available: %@" = "アップデートがあります：%@";
-"You have %@. Tap to view the release." = "現在のバージョンは %@ です。タップしてリリースを表示。";
-"Get update" = "アップデートを入手";
 "Dismiss" = "閉じる";
-"Check for updates" = "アップデートを確認";
-"You’re up to date." = "最新の状態です。";
-"Current version: %@" = "現在のバージョン：%@";
 
 /* Solarium / explicit-bool tweaks */
 
@@ -314,7 +303,7 @@
 "Clear Imported Tokens" = "インポートしたトークンを消去";
 "Imported tokens cleared." = "インポートしたトークンを消去しました。";
 "Activation Helper" = "アクティベーション補助";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g ヘルパーからコピーしたサンドボックストークンを貼り付けると、正確なプロファイル App ID がなくても任意の Bundle ID で Samae を実行できます。";
+"Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g ヘルパーからコピーしたサンドボックストークンを貼り付けると、正確なプロファイル App ID がなくても任意の Bundle ID で YoTweaks を実行できます。";
 "Active Token Paths" = "有効なトークンのパス";
 "Sandbox Token (blobswap)" = "サンドボックストークン（blobswap）";
 "Clipboard is empty." = "クリップボードが空です。";

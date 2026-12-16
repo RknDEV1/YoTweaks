@@ -32,7 +32,7 @@ struct SandboxTokenView: View {
             } header: {
                 Text(L("Activation Helper"))
             } footer: {
-                Text(L("Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID."))
+                Text(L("Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID."))
             }
 
             if !paths.isEmpty {

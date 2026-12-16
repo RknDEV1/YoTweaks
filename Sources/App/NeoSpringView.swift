@@ -4,7 +4,7 @@
 // NeoSpring project: https://github.com/rooootdev/neospring
 // GestaltX changes (2026): corrected raw-string HTML escaping and random-data
 // request size; added cancellation, timeout and Simulator exclusion.
-// Facet: imported unchanged from GestaltX (same GPL-3.0 authors).
+// YoTweaks respring integration (same GPL-3.0 authors).
 import SwiftUI
 import WebKit
 import QuartzCore
@@ -44,13 +44,13 @@ struct NeoSpringView: View {
             } catch { /* A ready WebView restarts the timeout task. */ }
             #endif
         }
-        .onAppear { SamaeLog.shared.append("[springboard] NeoSpring started") }
+        .onAppear { YoTweaksLog.shared.append("[springboard] NeoSpring started") }
         .onChange(of: timedOut) { _, didTimeOut in
-            if didTimeOut { SamaeLog.shared.append("[springboard] NeoSpring timed out; the OS build may not support it") }
+            if didTimeOut { YoTweaksLog.shared.append("[springboard] NeoSpring timed out; the OS build may not support it") }
         }
         .onDisappear {
             running = false
-            SamaeLog.shared.append("[springboard] NeoSpring closed")
+            YoTweaksLog.shared.append("[springboard] NeoSpring closed")
         }
     }
 }

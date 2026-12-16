@@ -52,21 +52,21 @@ jobs:
           VERSION="${VERSION:-0.1.0}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-          xcodebuild -project Samae.xcodeproj -scheme Samae \
+          xcodebuild -project YoTweaks.xcodeproj -scheme YoTweaks \
             -configuration Release -sdk iphoneos ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO \
             CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/build" build
 
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R "$RUNNER_TEMP/build/Samae.app" "$RUNNER_TEMP/ipa/Payload/"
-          IPA_PATH="$RUNNER_TEMP/Samae_${VERSION}.ipa"
+          cp -R "$RUNNER_TEMP/build/YoTweaks.app" "$RUNNER_TEMP/ipa/Payload/"
+          IPA_PATH="$RUNNER_TEMP/YoTweaks_${VERSION}.ipa"
           (cd "$RUNNER_TEMP/ipa" && zip -qr "$IPA_PATH" Payload)
           echo "ipa=$IPA_PATH" >> "$GITHUB_OUTPUT"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Samae-${{ steps.build.outputs.version }}
+          name: YoTweaks-${{ steps.build.outputs.version }}
           path: ${{ steps.build.outputs.ipa }}
           if-no-files-found: error
           retention-days: 14
@@ -78,6 +78,6 @@ jobs:
           IPA: ${{ steps.build.outputs.ipa }}
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --verify-tag --title "Samae $TAG" --generate-notes
+            gh release create "$TAG" --verify-tag --title "YoTweaks $TAG" --generate-notes
           fi
           gh release upload "$TAG" "$IPA" --clobber

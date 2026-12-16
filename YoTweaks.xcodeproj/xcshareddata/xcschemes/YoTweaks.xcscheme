@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "DE8AEEF0371A698636A6E1B2"
-               BuildableName = "Samae.app"
-               BlueprintName = "Samae"
-               ReferencedContainer = "container:Samae.xcodeproj">
+               BuildableName = "YoTweaks.app"
+               BlueprintName = "YoTweaks"
+               ReferencedContainer = "container:YoTweaks.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,9 +30,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "F92008BD9A502CAD192782C9"
-               BuildableName = "SamaeWidgets.appex"
-               BlueprintName = "SamaeWidgets"
-               ReferencedContainer = "container:Samae.xcodeproj">
+               BuildableName = "YoTweaksWidgets.appex"
+               BlueprintName = "YoTweaksWidgets"
+               ReferencedContainer = "container:YoTweaks.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -47,9 +47,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DE8AEEF0371A698636A6E1B2"
-            BuildableName = "Samae.app"
-            BlueprintName = "Samae"
-            ReferencedContainer = "container:Samae.xcodeproj">
+            BuildableName = "YoTweaks.app"
+            BlueprintName = "YoTweaks"
+            ReferencedContainer = "container:YoTweaks.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -70,9 +70,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DE8AEEF0371A698636A6E1B2"
-            BuildableName = "Samae.app"
-            BlueprintName = "Samae"
-            ReferencedContainer = "container:Samae.xcodeproj">
+            BuildableName = "YoTweaks.app"
+            BlueprintName = "YoTweaks"
+            ReferencedContainer = "container:YoTweaks.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -87,9 +87,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DE8AEEF0371A698636A6E1B2"
-            BuildableName = "Samae.app"
-            BlueprintName = "Samae"
-            ReferencedContainer = "container:Samae.xcodeproj">
+            BuildableName = "YoTweaks.app"
+            BlueprintName = "YoTweaks"
+            ReferencedContainer = "container:YoTweaks.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

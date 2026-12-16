@@ -14,10 +14,10 @@ func L(_ key: String) -> String {
     NSLocalizedString(key, comment: "")
 }
 
-final class SamaeLog {
-    static let shared = SamaeLog()
+final class YoTweaksLog {
+    static let shared = YoTweaksLog()
     func append(_ line: String) {
-        NSLog("[SamaeWidgets] %@", line)
+        NSLog("[YoTweaksWidgets] %@", line)
     }
 }
 
@@ -93,7 +93,7 @@ struct RefreshSpringBoardControl: ControlWidget {
 }
 
 @main
-struct SamaeWidgetBundle: WidgetBundle {
+struct YoTweaksWidgetBundle: WidgetBundle {
     var body: some Widget {
         if #available(iOS 18.0, *) {
             ClearBadgesAndRespringControl()

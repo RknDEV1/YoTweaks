@@ -83,10 +83,10 @@ final class CardStore {
             cardsRoot = root
             passesRoot = (root as NSString).deletingLastPathComponent
             accessMethod = "hotd0g · AirBeep shim"
-            SamaeLog.shared.append("[wallet] grant \(root) via \(accessMethod)")
+            YoTweaksLog.shared.append("[wallet] grant \(root) via \(accessMethod)")
             return root
         }
-        SamaeLog.shared.append("[wallet] lease failed: " + failures.joined(separator: " | "))
+        YoTweaksLog.shared.append("[wallet] lease failed: " + failures.joined(separator: " | "))
         throw CardStoreError.lease(failures.joined(separator: " | "))
     }
 
@@ -122,9 +122,9 @@ final class CardStore {
             ))
         }
         if cards.isEmpty { throw CardStoreError.noCards }
-        SamaeLog.shared.append("[wallet] scan: \(cards.count) pass(es) in \(root)")
+        YoTweaksLog.shared.append("[wallet] scan: \(cards.count) pass(es) in \(root)")
         for card in cards {
-            SamaeLog.shared.append("[wallet] \(card.displayName) · \(card.id.prefix(10)) · art=\(card.artworkHash.prefix(10))")
+            YoTweaksLog.shared.append("[wallet] \(card.displayName) · \(card.id.prefix(10)) · art=\(card.artworkHash.prefix(10))")
         }
         return cards
     }
@@ -153,7 +153,7 @@ final class CardStore {
         }
         var skins: [String: Data] = [:]
         for item in plan { skins[item.name] = item.data }
-        SamaeLog.shared.append("[wallet] apply → \(card.displayName)")
+        YoTweaksLog.shared.append("[wallet] apply → \(card.displayName)")
         log("按卡内现有文件生成 \(skins.count) 个卡面：\(skins.keys.sorted().joined(separator: ", "))")
 
         let stamp = Self.stamp()

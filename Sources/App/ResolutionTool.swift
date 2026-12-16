@@ -149,7 +149,7 @@ struct ResolutionTool: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try ResolutionStore.setResolution(width: w, height: h) { SamaeLog.shared.append("[res] \($0)") }
+                do { try ResolutionStore.setResolution(width: w, height: h) { YoTweaksLog.shared.append("[res] \($0)") }
                     return .success(()) }
                 catch { return .failure(error) }
             }.value
@@ -169,7 +169,7 @@ struct ResolutionTool: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try ResolutionStore.restore { SamaeLog.shared.append("[res] \($0)") }; return .success(()) }
+                do { try ResolutionStore.restore { YoTweaksLog.shared.append("[res] \($0)") }; return .success(()) }
                 catch { return .failure(error) }
             }.value
             busy = false

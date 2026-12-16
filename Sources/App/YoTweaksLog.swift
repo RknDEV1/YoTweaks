@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
-//  SamaeLog.swift
+//  YoTweaksLog.swift
 //  App-wide, timestamped session log — same shape as GestaltX's:
 //  "[HH:mm:ss] [tag] message" plain lines, monospaced text, share + clear.
 //
@@ -9,8 +9,8 @@ import SwiftUI
 import UIKit
 
 @MainActor
-final class SamaeLog: ObservableObject {
-    nonisolated(unsafe) static let shared = SamaeLog()
+final class YoTweaksLog: ObservableObject {
+    nonisolated(unsafe) static let shared = YoTweaksLog()
 
     @Published private(set) var lines: [String] = []
     private let capacity = 1200
@@ -21,12 +21,12 @@ final class SamaeLog: ObservableObject {
         // (connected / bootstrap / carrier / grant / lease …), so the session
         // log reads like GestaltX's [worse_query] lines.
         observer = NotificationCenter.default.addObserver(
-            forName: Notification.Name("CardFace.access.log"),
+            forName: Notification.Name("YoTweaks.access.log"),
             object: nil,
             queue: nil
         ) { note in
             guard let message = note.userInfo?["message"] as? String else { return }
-            SamaeLog.shared.append("[hotd0g] \(message)")
+            YoTweaksLog.shared.append("[hotd0g] \(message)")
         }
     }
 
@@ -64,12 +64,12 @@ struct ShareSheet: UIViewControllerRepresentable {
 }
 
 struct LogView: View {
-    @ObservedObject private var log = SamaeLog.shared
+    @ObservedObject private var log = YoTweaksLog.shared
     @State private var export: TemporaryExport?
 
     private func shareLog() {
         guard !log.lines.isEmpty else { return }
-        let name = "Facet-session-\(Int(Date.now.timeIntervalSince1970)).log"
+        let name = "YoTweaks-session-\(Int(Date.now.timeIntervalSince1970)).log"
         export = try? TemporaryExport(data: Data(log.text.utf8), name: name)
     }
 

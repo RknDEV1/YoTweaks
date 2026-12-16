@@ -178,7 +178,7 @@ struct DialerThemeTool: View {
         loadError = nil
         if reset { pending = [:] }
         let result: Result<DialerThemeStore.Snapshot, Error> = await Task.detached(priority: .userInitiated) {
-            do { return .success(try DialerThemeStore.load { SamaeLog.shared.append("[dialer] \($0)") }) }
+            do { return .success(try DialerThemeStore.load { YoTweaksLog.shared.append("[dialer] \($0)") }) }
             catch { return .failure(error) }
         }.value
         hasBackup = DialerThemeStore.hasBackup
@@ -198,7 +198,7 @@ struct DialerThemeTool: View {
         let images = pending
         Task {
             let result: Result<Int, Error> = await Task.detached(priority: .userInitiated) {
-                do { return .success(try DialerThemeStore.apply(images: images) { SamaeLog.shared.append("[dialer] \($0)") }) }
+                do { return .success(try DialerThemeStore.apply(images: images) { YoTweaksLog.shared.append("[dialer] \($0)") }) }
                 catch { return .failure(error) }
             }.value
             busy = false
@@ -219,7 +219,7 @@ struct DialerThemeTool: View {
         busy = true
         Task {
             let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-                do { try DialerThemeStore.restore { SamaeLog.shared.append("[dialer] \($0)") }; return .success(()) }
+                do { try DialerThemeStore.restore { YoTweaksLog.shared.append("[dialer] \($0)") }; return .success(()) }
                 catch { return .failure(error) }
             }.value
             busy = false

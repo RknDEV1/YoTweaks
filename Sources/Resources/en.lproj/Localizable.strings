@@ -1,4 +1,4 @@
-// Facet localization
+// YoTweaks localization
 "%d files" = "%d files";
 "A toolbox for your iPhone" = "A toolbox for your iPhone";
 "About" = "About";
@@ -32,7 +32,6 @@
 "Failed: " = "Failed: ";
 "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots.";
 "For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk.";
-"GitHub Repository" = "GitHub Repository";
 "Hidden SpringBoard preferences" = "Hidden SpringBoard preferences";
 "Lock tone files" = "Lock tone files";
 "Locking files…" = "Locking files…";
@@ -96,7 +95,7 @@
 "Wallet" = "Wallet";
 "Wallet Card Face" = "Wallet Card Face";
 "Welcome" = "Welcome";
-"Welcome to Facet" = "Welcome to Facet";
+"Welcome to YoTweaks" = "Welcome to YoTweaks";
 "What it does" = "What it does";
 "Write" = "Write";
 "Writing" = "Writing";
@@ -155,7 +154,7 @@
 "Filter by level" = "Filter by level";
 "No entries match this filter." = "No entries match this filter.";
 "Share Log" = "Share Log";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "Facet is released under the GNU GPL v3. Source is available in the repository above.";
+"YoTweaks is released under the GNU GPL v3. Source is available in the repository above." = "YoTweaks is released under the GNU GPL v3. Source is available in the repository above.";
 "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries.";
 "Silence recording tones" = "Silence recording tones";
 "Original tones backed up" = "Original tones backed up";
@@ -224,7 +223,7 @@
 "Themed Icons" = "Themed Icons";
 "Restore All & Original Layout" = "Restore All & Original Layout";
 "Restore all custom icons?" = "Restore all custom icons?";
-"This removes all Facet WebClips and restores your original Home Screen layout." = "This removes all Facet WebClips and restores your original Home Screen layout.";
+"This removes all YoTweaks WebClips and restores your original Home Screen layout." = "This removes all YoTweaks WebClips and restores your original Home Screen layout.";
 "Target App" = "Target App";
 "Choose from Home Screen" = "Choose from Home Screen";
 "Bundle ID (e.g. com.tencent.xin)" = "Bundle ID (e.g. com.tencent.xin)";
@@ -332,7 +331,7 @@
 "Test Access" = "Test Access";
 "Pick any folder under On My iPhone" = "Pick any folder under On My iPhone";
 "Check the exploit against system folders" = "Check the exploit against system folders";
-"Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read." = "Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read.";
+"Pick any folder under On My iPhone. YoTweaks only uses its FileProvider identifier; its contents are never read." = "Pick any folder under On My iPhone. YoTweaks only uses its FileProvider identifier; its contents are never read.";
 "That folder is not a Files provider folder. Pick a folder under On My iPhone." = "That folder is not a Files provider folder. Pick a folder under On My iPhone.";
 "Set up a carrier folder under On My iPhone in Tools → Access." = "Set up a carrier folder under On My iPhone in Tools → Access.";
 "The carrier folder could not be saved: " = "The carrier folder could not be saved: ";
@@ -501,10 +500,6 @@
 
 /* Support links */
 "Support" = "Support";
-"Donate via PayPal" = "Donate via PayPal";
-"Report an issue on GitHub" = "Report an issue on GitHub";
-"Join the Discord" = "Join the Discord";
-"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates.";
 
 /* Icon Themes redesign */
 "Icon Themes" = "Icon Themes";
@@ -645,14 +640,7 @@
 "Passcode Themes" = "Passcode Themes";
 "No saved passcode themes. Create one in Passcode Theme first." = "No saved passcode themes. Create one in Passcode Theme first.";
 
-/* Update notification */
-"Update available: %@" = "Update available: %@";
-"You have %@. Tap to view the release." = "You have %@. Tap to view the release.";
-"Get update" = "Get update";
 "Dismiss" = "Dismiss";
-"Check for updates" = "Check for updates";
-"You’re up to date." = "You’re up to date.";
-"Current version: %@" = "Current version: %@";
 
 /* Solarium / explicit-bool tweaks */
 
@@ -676,7 +664,7 @@
 "Clear Imported Tokens" = "Clear Imported Tokens";
 "Imported tokens cleared." = "Imported tokens cleared.";
 "Activation Helper" = "Activation Helper";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID.";
+"Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID." = "Paste a sandbox token copied from the blobswap hotd0g helper so YoTweaks can run with any Bundle ID without needing the exact profile App ID.";
 "Active Token Paths" = "Active Token Paths";
 "Sandbox Token (blobswap)" = "Sandbox Token (blobswap)";
 "Clipboard is empty." = "Clipboard is empty.";
@@ -762,3 +750,6 @@
 "Scanning…" = "Scanning…";
 "Cleaning…" = "Cleaning…";
 "Freed %@." = "Freed %@.";
+"A modern toolbox for your iPhone" = "A modern toolbox for your iPhone";
+"Your iPhone, your rules." = "Your iPhone, your rules.";
+"Source code and required legal notices are included in the repository." = "Source code and required legal notices are included in the repository.";

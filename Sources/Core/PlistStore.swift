@@ -127,7 +127,7 @@ final class PlistStore {
     func write(_ domain: PlistDomain, changes: [String: Any?], log: (String) -> Void) throws -> Bool {
         guard !changes.isEmpty else { return false }
         for (key, value) in changes {
-            SamaeLog.shared.append("[prefs] set \(key) = \(value.map { "\($0)" } ?? "<remove>") in \(domain.fileName)")
+            YoTweaksLog.shared.append("[prefs] set \(key) = \(value.map { "\($0)" } ?? "<remove>") in \(domain.fileName)")
         }
         try writeFileFallback(domain, changes: changes, captureOriginals: true, log: log)
         return true
@@ -166,7 +166,7 @@ final class PlistStore {
         guard try Data(contentsOf: url) == data else {
             throw PlistStoreError.io("verification failed: \(domain.fileName)")
         }
-        SamaeLog.shared.append("[prefs] wrote \(changes.count) key(s) directly to \(domain.fileName) — reboot required")
+        YoTweaksLog.shared.append("[prefs] wrote \(changes.count) key(s) directly to \(domain.fileName) — reboot required")
         log("wrote \(changes.count) key(s) directly to \(domain.fileName) (reboot required)")
     }
 

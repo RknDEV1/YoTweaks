@@ -388,7 +388,7 @@ enum Hotd0g {
                 // holds transportLock. Keep logging independent of that lock;
                 // append enqueues its UI update without waiting for the main actor.
                 guard let message else { return }
-                SamaeLog.shared.append("[hotd0g] " + String(cString: message))
+                YoTweaksLog.shared.append("[hotd0g] " + String(cString: message))
             }
         }
     }
