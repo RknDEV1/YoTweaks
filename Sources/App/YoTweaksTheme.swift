@@ -168,6 +168,7 @@ struct YoTweaksBackdrop: View {
         #endif
         ZStack {
             YoTweaksTheme.background(for: colorScheme, palette: palette)
+            YoTweaksAnimatedAtmosphere(palette: palette, isDark: colorScheme == .dark)
             RadialGradient(
                 colors: [YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(colorScheme == .dark ? 0.18 : 0.12), .clear],
                 center: .topTrailing,
@@ -181,5 +182,93 @@ struct YoTweaksBackdrop: View {
             )
         }
         .ignoresSafeArea()
+    }
+}
+
+private struct YoTweaksAnimatedAtmosphere: View {
+    let palette: YoTweaksPalette
+    let isDark: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
+            Canvas { context, size in
+                let time = timeline.date.timeIntervalSinceReferenceDate
+                let glowOpacity = isDark ? 0.24 : 0.12
+                let speed: Double
+                let orbit: CGFloat
+
+                switch palette {
+                case .graphite: speed = 0.22; orbit = 0.16
+                case .ocean: speed = 0.42; orbit = 0.24
+                case .violet: speed = 0.34; orbit = 0.20
+                case .emerald: speed = 0.28; orbit = 0.19
+                case .sunset: speed = 0.25; orbit = 0.22
+                case .rose: speed = 0.38; orbit = 0.21
+                }
+
+                var glow = context
+                glow.addFilter(.blur(radius: 34))
+                for index in 0..<4 {
+                    let seed = Double(index) * 1.77
+                    let angle = time * speed + seed
+                    let x = size.width * (0.18 + CGFloat(index % 2) * 0.62) + cos(angle) * size.width * orbit
+                    let y = size.height * (0.18 + CGFloat(index / 2) * 0.58) + sin(angle * 0.83) * size.height * orbit
+                    let diameter = size.width * (0.34 - CGFloat(index) * 0.035)
+                    let rect = CGRect(x: x - diameter / 2, y: y - diameter / 2, width: diameter, height: diameter)
+                    glow.fill(Path(ellipseIn: rect), with: .color(palette.swatch.opacity(glowOpacity - Double(index) * 0.025)))
+                }
+
+                switch palette {
+                case .ocean:
+                    for row in 0..<3 {
+                        var wave = Path()
+                        let baseline = size.height * (0.34 + CGFloat(row) * 0.22)
+                        for step in 0...24 {
+                            let x = size.width * CGFloat(step) / 24
+                            let y = baseline + sin(time * 0.8 + Double(step) * 0.48 + Double(row)) * 9
+                            if step == 0 { wave.move(to: CGPoint(x: x, y: y)) } else { wave.addLine(to: CGPoint(x: x, y: y)) }
+                        }
+                        context.stroke(wave, with: .color(palette.swatch.opacity(isDark ? 0.18 : 0.12)), lineWidth: 1.2)
+                    }
+                case .violet, .rose:
+                    for index in 0..<12 {
+                        let seed = Double(index) * 2.41
+                        let x = (sin(time * 0.18 + seed) * 0.5 + 0.5) * size.width
+                        let y = (cos(time * 0.15 + seed * 0.7) * 0.5 + 0.5) * size.height
+                        let radius = CGFloat(1.2 + (index % 3))
+                        context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: radius, height: radius)), with: .color(palette.swatch.opacity(isDark ? 0.58 : 0.30)))
+                    }
+                case .emerald:
+                    for index in 0..<7 {
+                        let seed = Double(index) * 1.93
+                        let x = (sin(time * 0.12 + seed) * 0.5 + 0.5) * size.width
+                        let y = (cos(time * 0.10 + seed) * 0.5 + 0.5) * size.height
+                        var leaf = Path()
+                        leaf.move(to: CGPoint(x: x, y: y))
+                        leaf.addQuadCurve(to: CGPoint(x: x + 15, y: y - 8), control: CGPoint(x: x + 11, y: y + 4))
+                        context.stroke(leaf, with: .color(palette.swatch.opacity(isDark ? 0.22 : 0.16)), lineWidth: 1.4)
+                    }
+                case .sunset:
+                    var horizon = Path()
+                    horizon.move(to: CGPoint(x: 0, y: size.height * 0.72))
+                    for step in 0...20 {
+                        let x = size.width * CGFloat(step) / 20
+                        let y = size.height * 0.72 + sin(time * 0.28 + Double(step) * 0.38) * 7
+                        horizon.addLine(to: CGPoint(x: x, y: y))
+                    }
+                    context.stroke(horizon, with: .color(palette.swatch.opacity(isDark ? 0.20 : 0.14)), lineWidth: 1.5)
+                case .graphite:
+                    for index in 0..<3 {
+                        let y = size.height * (0.24 + CGFloat(index) * 0.25) + sin(time * 0.30 + Double(index)) * 12
+                        var reflection = Path()
+                        reflection.move(to: CGPoint(x: -20, y: y))
+                        reflection.addLine(to: CGPoint(x: size.width + 20, y: y + size.width * 0.16))
+                        context.stroke(reflection, with: .color(palette.swatch.opacity(isDark ? 0.11 : 0.08)), lineWidth: 1.0)
+                    }
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
     }
 }
