@@ -71,7 +71,9 @@ enum ResolutionStore {
     /// The device's native resolution in pixels.
     @MainActor
     static var nativePreset: DisplayPreset {
-        let b = UIScreen.main.nativeBounds
+        let b = (UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first?.screen.nativeBounds) ?? .zero
         let w = Int(min(b.width, b.height)), h = Int(max(b.width, b.height))
         if let known = DisplayPreset.catalog.first(where: { $0.width == w && $0.height == h }) { return known }
         return DisplayPreset(width: w, height: h, models: [])
@@ -143,5 +145,19 @@ enum ResolutionStore {
         } else {
             throw ResolutionError.io(L("No resolution backup is available."))
         }
+    }
+
+    /// Remove completamente o override para que o iOS volte à resolução nativa.
+    static func resetResolution(log: (String) -> Void = { _ in }) throws {
+        try Hotd0g.grant(libraryRoot)
+        if fm.fileExists(atPath: plistPath) {
+            if (try? fm.removeItem(atPath: plistPath)) == nil { try Hotd0g.remove(plistPath) }
+        }
+        log("deleted resolution plist")
+        guard !fm.fileExists(atPath: plistPath) else {
+            throw ResolutionError.io(L("Could not delete the resolution plist."))
+        }
+        try? fm.removeItem(at: backupFile)
+        try? fm.removeItem(at: absentMarker)
     }
 }

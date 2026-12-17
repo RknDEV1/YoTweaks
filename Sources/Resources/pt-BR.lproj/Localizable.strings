@@ -756,3 +756,10 @@
 "Source code and required legal notices are included in the repository." = "O código-fonte e os avisos legais necessários estão incluídos no repositório.";
 
 "Working…" = "Trabalhando…";
+
+"Reset resolution" = "Redefinir resolução";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "A redefinição exclui o plist de resolução para que o iOS volte à resolução nativa do dispositivo.";
+"Reset resolution?" = "Redefinir resolução?";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Isso exclui completamente o plist de resolução e o backup. Reinicie o SpringBoard ou o dispositivo para aplicar.";
+"Could not delete the resolution plist." = "Não foi possível excluir o plist de resolução.";
+"Resolution plist deleted. Respring or reboot to apply." = "Plist de resolução excluído. Reinicie o SpringBoard ou o dispositivo para aplicar.";

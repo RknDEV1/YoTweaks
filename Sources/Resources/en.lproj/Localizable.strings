@@ -755,3 +755,10 @@
 "Source code and required legal notices are included in the repository." = "Source code and required legal notices are included in the repository.";
 
 "Working…" = "Working…";
+
+"Reset resolution" = "Reset resolution";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "Reset fully deletes the resolution plist so iOS falls back to the device's native resolution.";
+"Reset resolution?" = "Reset resolution?";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply.";
+"Could not delete the resolution plist." = "Could not delete the resolution plist.";
+"Resolution plist deleted. Respring or reboot to apply." = "Resolution plist deleted. Respring or reboot to apply.";
