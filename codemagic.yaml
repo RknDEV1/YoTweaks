@@ -58,11 +58,3 @@ workflows:
     artifacts:
       - $CM_BUILD_DIR/YoTweaks_*.ipa
       - $CM_BUILD_DIR/build/YoTweaks.app/**
-
-    publishing:
-      email:
-        recipients:
-          - $CM_EMAIL
-        notify:
-          success: true
-          failure: true
