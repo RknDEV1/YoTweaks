@@ -4,7 +4,6 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-		<string>pt-BR</string>
 	<key>CFBundleDisplayName</key>
 	<string>YoTweaks</string>
 	<key>CFBundleExecutable</key>
