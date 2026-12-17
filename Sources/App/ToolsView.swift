@@ -275,13 +275,14 @@ private struct CarrierFolderPicker: UIViewControllerRepresentable {
 
 private struct YoTweaksHero: View {
     @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @State private var highlightOffset: CGFloat = -1.2
 
     var body: some View {
         HStack(spacing: 14) {
             BrandMark(size: 64)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .shadow(color: YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), radius: 12, y: 6)
+                .shadow(color: YoTweaksTheme.primaryMetal(for: colorScheme, palette: theme.palette).opacity(0.28), radius: 12, y: 6)
             VStack(alignment: .leading, spacing: 4) {
                 Text(Brand.name)
                     .font(.title2.weight(.bold))
@@ -294,10 +295,10 @@ private struct YoTweaksHero: View {
         }
         .padding(18)
         .background {
-            YoTweaksTheme.heroGradient(for: colorScheme)
+            YoTweaksTheme.heroGradient(for: colorScheme, palette: theme.palette)
                 .overlay {
                     LinearGradient(
-                        colors: [.clear, YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.16), .clear],
+                        colors: [.clear, YoTweaksTheme.primaryMetal(for: colorScheme, palette: theme.palette).opacity(0.20), .clear],
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -311,7 +312,7 @@ private struct YoTweaksHero: View {
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), lineWidth: 1)
+                .stroke(YoTweaksTheme.primaryMetal(for: colorScheme, palette: theme.palette).opacity(0.34), lineWidth: 1)
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 3.2).repeatForever(autoreverses: false)) {

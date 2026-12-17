@@ -119,7 +119,24 @@ enum YoTweaksTheme {
     static func surface(for scheme: ColorScheme) -> Color { surface(for: scheme, palette: .graphite) }
 
     static func surface(for scheme: ColorScheme, palette: YoTweaksPalette) -> Color {
-        scheme == .dark ? Color.white.opacity(0.085) : Color.white.opacity(0.72)
+        if scheme == .dark {
+            switch palette {
+            case .graphite: return Color(red: 0.12, green: 0.13, blue: 0.15).opacity(0.94)
+            case .ocean: return Color(red: 0.06, green: 0.16, blue: 0.23).opacity(0.92)
+            case .violet: return Color(red: 0.15, green: 0.09, blue: 0.23).opacity(0.92)
+            case .emerald: return Color(red: 0.06, green: 0.18, blue: 0.15).opacity(0.92)
+            case .sunset: return Color(red: 0.22, green: 0.11, blue: 0.07).opacity(0.92)
+            case .rose: return Color(red: 0.22, green: 0.07, blue: 0.14).opacity(0.92)
+            }
+        }
+        switch palette {
+        case .graphite: return Color(red: 0.985, green: 0.98, blue: 0.965)
+        case .ocean: return Color(red: 0.91, green: 0.965, blue: 0.995)
+        case .violet: return Color(red: 0.965, green: 0.93, blue: 0.995)
+        case .emerald: return Color(red: 0.90, green: 0.975, blue: 0.935)
+        case .sunset: return Color(red: 1.0, green: 0.935, blue: 0.89)
+        case .rose: return Color(red: 1.0, green: 0.91, blue: 0.95)
+        }
     }
 
     static func primaryMetal(for scheme: ColorScheme) -> Color { primaryMetal(for: scheme, palette: .graphite) }
@@ -139,7 +156,7 @@ enum YoTweaksTheme {
     static func heroGradient(for scheme: ColorScheme, palette: YoTweaksPalette) -> LinearGradient {
         let base = background(for: scheme, palette: palette)
         return LinearGradient(
-            colors: [palette.swatch.opacity(scheme == .dark ? 0.30 : 0.18), base, palette.swatch.opacity(scheme == .dark ? 0.18 : 0.10)],
+            colors: [palette.swatch.opacity(scheme == .dark ? 0.42 : 0.28), base, palette.swatch.opacity(scheme == .dark ? 0.24 : 0.16)],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
@@ -170,10 +187,16 @@ struct YoTweaksBackdrop: View {
             YoTweaksTheme.background(for: colorScheme, palette: palette)
             YoTweaksAnimatedAtmosphere(palette: palette, isDark: colorScheme == .dark)
             RadialGradient(
-                colors: [YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(colorScheme == .dark ? 0.18 : 0.12), .clear],
+                colors: [YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(colorScheme == .dark ? 0.28 : 0.22), .clear],
                 center: .topTrailing,
                 startRadius: 10,
                 endRadius: 430
+            )
+            RadialGradient(
+                colors: [.clear, YoTweaksTheme.accent(for: colorScheme, palette: palette).opacity(colorScheme == .dark ? 0.10 : 0.14)],
+                center: .bottomLeading,
+                startRadius: 30,
+                endRadius: 560
             )
             LinearGradient(
                 colors: [.clear, YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(colorScheme == .dark ? 0.06 : 0.08)],
@@ -193,7 +216,7 @@ private struct YoTweaksAnimatedAtmosphere: View {
         TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { (timeline: TimelineViewDefaultContext) in
             Canvas { context, size in
                 let time = timeline.date.timeIntervalSinceReferenceDate
-                let glowOpacity = isDark ? 0.24 : 0.12
+                let glowOpacity = isDark ? 0.24 : 0.19
                 let speed: Double
                 let orbit: CGFloat
 
