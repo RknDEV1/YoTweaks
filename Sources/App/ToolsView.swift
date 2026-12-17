@@ -320,3 +320,284 @@ private struct YoTweaksHero: View {
         }
     }
 }
+
+// MARK: - YoTweaks redesigned category navigation
+
+private struct YoTweaksHubBackground<Content: View>: View {
+    let content: Content
+    init(@ViewBuilder content: () -> Content) { self.content = content() }
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 20) { content }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 14)
+        }
+        .background(YoTweaksBackdrop())
+        .scrollBounceBehavior(.basedOnSize)
+    }
+}
+
+private struct YoTweaksFeatureCard: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
+    let icon: String
+    let title: String
+    let detail: String
+    var tint: Color? = nil
+    var badge: String? = nil
+
+    private var color: Color { tint ?? YoTweaksTheme.accent(for: colorScheme, palette: theme.palette) }
+
+    var body: some View {
+        HStack(spacing: 13) {
+            Image(systemName: icon)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(color)
+                .frame(width: 43, height: 43)
+                .background(color.opacity(0.15), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+                    if let badge { Text(badge).font(.caption2.weight(.bold)).foregroundStyle(color) }
+                }
+                Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
+        .background(YoTweaksTheme.surface(for: colorScheme, palette: theme.palette), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(color.opacity(0.16), lineWidth: 1))
+        .shadow(color: .black.opacity(colorScheme == .dark ? 0.16 : 0.06), radius: 12, y: 6)
+    }
+}
+
+private struct YoTweaksSectionTitle: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
+    let eyebrow: String
+    let title: String
+    let detail: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(eyebrow.uppercased()).font(.caption.weight(.bold)).tracking(1.4)
+                .foregroundStyle(YoTweaksTheme.accent(for: colorScheme, palette: theme.palette))
+            Text(title).font(.largeTitle.weight(.bold)).foregroundStyle(.primary)
+            Text(detail).font(.subheadline).foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct YoTweaksDashboardView: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
+    @Binding var selectedTab: Int
+    @State private var showThemes = false
+
+    var body: some View {
+        YoTweaksHubBackground {
+            HStack {
+                BrandMark(size: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("YoTweaks").font(.title3.weight(.bold))
+                    Text("Seu iPhone. Suas regras.").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button { showThemes = true } label: {
+                    Image(systemName: theme.palette.icon)
+                        .font(.headline.weight(.bold))
+                        .foregroundStyle(theme.palette.swatch)
+                        .frame(width: 42, height: 42)
+                        .background(theme.palette.swatch.opacity(0.16), in: Circle())
+                }
+                .accessibilityLabel("Trocar tema")
+            }
+
+            YoTweaksSectionTitle(eyebrow: "Painel", title: "Tudo no seu lugar.", detail: "Escolha uma área para começar uma ação.")
+
+            HStack(spacing: 12) {
+                YoTweaksDashboardTile(icon: "lock.shield.fill", title: "Acesso", color: .blue) { selectedTab = 1 }
+                YoTweaksDashboardTile(icon: "paintpalette.fill", title: "Visual", color: theme.palette.swatch) { selectedTab = 2 }
+                YoTweaksDashboardTile(icon: "slider.horizontal.3", title: "Sistema", color: .orange) { selectedTab = 3 }
+            }
+
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Ações rápidas").font(.headline)
+                NavigationLink { ResolutionTool() } label: {
+                    YoTweaksFeatureCard(icon: "rectangle.ratio.3.to.4", title: "Resolução", detail: "Ajuste a renderização do dispositivo")
+                }
+                NavigationLink { IconThemeTool() } label: {
+                    YoTweaksFeatureCard(icon: "app.badge.checkmark", title: "Ícones personalizados", detail: "Aplique uma identidade visual aos apps")
+                }
+                NavigationLink { SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd], titleKey: "System Tweaks") } label: {
+                    YoTweaksFeatureCard(icon: "switch.2", title: "Ajustes do sistema", detail: "Controles avançados do SpringBoard")
+                }
+            }
+        }
+        .navigationTitle("Início")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showThemes) { YoTweaksThemePickerView() }
+    }
+}
+
+private struct YoTweaksDashboardTile: View {
+    let icon: String
+    let title: String
+    let color: Color
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                Image(systemName: icon).font(.title3.weight(.bold)).foregroundStyle(color)
+                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.primary)
+            }
+            .frame(maxWidth: .infinity).frame(height: 82)
+            .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(color.opacity(0.22), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+struct YoTweaksAccessView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
+    @State private var showCarrierPicker = false
+    var body: some View {
+        YoTweaksHubBackground {
+            YoTweaksSectionTitle(eyebrow: "Acesso", title: "Conecte o YoTweaks.", detail: "Prepare o acesso seguro às pastas do sistema.")
+            Button { showCarrierPicker = true } label: {
+                YoTweaksFeatureCard(icon: model.hasCarrier ? "checkmark.shield.fill" : "folder.badge.plus", title: model.hasCarrier ? "Acesso configurado" : "Configurar acesso", detail: model.carrierDetail, tint: model.hasCarrier ? .green : .orange)
+            }
+            Button { model.testAccess() } label: {
+                YoTweaksFeatureCard(icon: "stethoscope", title: "Testar acesso", detail: "Verifique o acesso às pastas do sistema")
+            }
+            NavigationLink { SandboxTokenView() } label: {
+                YoTweaksFeatureCard(icon: "key.horizontal.fill", title: "Token Sandbox", detail: "Execute com qualquer Bundle ID")
+            }
+            Text("O YoTweaks usa apenas o identificador FileProvider da pasta escolhida; o conteúdo dela nunca é lido.")
+                .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+        }
+        .navigationTitle("Acesso")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showCarrierPicker) { CarrierFolderPicker { url in model.setCarrier(url) }.ignoresSafeArea() }
+        .alert(L("Access"), isPresented: Binding(get: { model.accessTestResult != nil || model.carrierError != nil }, set: { if !$0 { model.accessTestResult = nil; model.carrierError = nil } })) {
+            Button(L("OK")) { model.accessTestResult = nil; model.carrierError = nil }
+        } message: { Text(model.accessTestResult ?? model.carrierError ?? "") }
+    }
+}
+
+struct YoTweaksCustomizeView: View {
+    var body: some View {
+        YoTweaksHubBackground {
+            YoTweaksSectionTitle(eyebrow: "Visual", title: "Personalize tudo.", detail: "Ícones, telas, sons e aparência em uma única área.")
+            NavigationLink { IconThemeTool() } label: { YoTweaksFeatureCard(icon: "app.badge.checkmark", title: "Ícones personalizados", detail: "Substitua ícones e oculte os originais") }
+            NavigationLink { LockScreenTool(refreshSpringBoard: {}) } label: { YoTweaksFeatureCard(icon: "circle.grid.3x3.fill", title: "Tela de bloqueio", detail: "Personalize as teclas do código") }
+            NavigationLink { DialerThemeTool() } label: { YoTweaksFeatureCard(icon: "circle.grid.cross.fill", title: "Discador", detail: "Troque a arte das teclas do telefone") }
+            NavigationLink { WalletCardTool() } label: { YoTweaksFeatureCard(icon: "creditcard.fill", title: "Wallet", detail: "Atualize a aparência dos cartões") }
+            NavigationLink { BadgeTool() } label: { YoTweaksFeatureCard(icon: "app.badge.fill", title: "Emblemas", detail: "Personalize ou limpe os badges") }
+            NavigationLink { CallToneTool() } label: { YoTweaksFeatureCard(icon: "phone.badge.waveform.fill", title: "Sons de chamada", detail: "Controle os bipes de aviso") }
+        }
+        .navigationTitle("Visual")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct YoTweaksSystemView: View {
+    @EnvironmentObject private var model: AppModel
+    var body: some View {
+        YoTweaksHubBackground {
+            YoTweaksSectionTitle(eyebrow: "Sistema", title: "Ajustes avançados.", detail: "Ferramentas organizadas para cada parte do iOS.")
+            NavigationLink { StatusBarTool() } label: { YoTweaksFeatureCard(icon: "cellularbars", title: "Barra de status", detail: "Operadora, bateria e sinal") }
+            NavigationLink { PosterTool() } label: { YoTweaksFeatureCard(icon: "photo.on.rectangle.angled", title: "Papéis de parede", detail: "Aplique pacotes PosterBoard") }
+            NavigationLink { SpringBoardTool(domains: [.camera], titleKey: "Camera") } label: { YoTweaksFeatureCard(icon: "camera.aperture", title: "Câmera", detail: "Controles ocultos da câmera") }
+            NavigationLink { ResolutionTool() } label: { YoTweaksFeatureCard(icon: "rectangle.ratio.3.to.4", title: "Resolução", detail: "Defina uma resolução personalizada") }
+            NavigationLink { SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd], titleKey: "System Tweaks") } label: { YoTweaksFeatureCard(icon: "switch.2", title: "Ajustes ocultos", detail: "Alterne preferências avançadas") }
+            NavigationLink { SystemActionsView() } label: { YoTweaksFeatureCard(icon: "wrench.and.screwdriver.fill", title: "Ações do sistema", detail: "Screen Time e compatibilidade watchOS") }
+            NavigationLink { CleanerView() } label: { YoTweaksFeatureCard(icon: "sparkles", title: "Limpeza", detail: "Libere caches e logs") }
+            NavigationLink { ProfilesTool() } label: { YoTweaksFeatureCard(icon: "checklist", title: "Perfis", detail: "Edite restrições e supervisão") }
+            Button { model.respring() } label: { YoTweaksFeatureCard(icon: "arrow.triangle.2.circlepath", title: "Atualizar SpringBoard", detail: "Recarregue a tela inicial") }
+        }
+        .navigationTitle("Sistema")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct YoTweaksMoreView: View {
+    @State private var showThemes = false
+    var body: some View {
+        YoTweaksHubBackground {
+            YoTweaksSectionTitle(eyebrow: "Mais", title: "Controle do app.", detail: "Backups, aparência, logs e informações.")
+            Button { showThemes = true } label: { YoTweaksFeatureCard(icon: "paintbrush.pointed.fill", title: "Temas e aparência", detail: "Escolha cores e modo claro/escuro") }
+            NavigationLink { BackupsView() } label: { YoTweaksFeatureCard(icon: "clock.arrow.circlepath", title: "Backups", detail: "Restaure configurações anteriores") }
+            NavigationLink { SettingsView() } label: { YoTweaksFeatureCard(icon: "gearshape.fill", title: "Configurações", detail: "Preferências do YoTweaks") }
+            NavigationLink { SettingsTransfer() } label: { YoTweaksFeatureCard(icon: "arrow.left.arrow.right", title: "Transferir configurações", detail: "Importe ou exporte presets") }
+            NavigationLink { LogView() } label: { YoTweaksFeatureCard(icon: "text.alignleft", title: "Log da sessão", detail: "Veja todas as operações executadas") }
+            NavigationLink { AboutView() } label: { YoTweaksFeatureCard(icon: "info.circle.fill", title: "Sobre o YoTweaks", detail: "Versão, licença e diagnósticos") }
+        }
+        .navigationTitle("Mais")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showThemes) { YoTweaksThemePickerView() }
+    }
+}
+
+struct YoTweaksThemePickerView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
+
+    var body: some View {
+        NavigationStack {
+            YoTweaksHubBackground {
+                YoTweaksSectionTitle(eyebrow: "Aparência", title: "Escolha sua atmosfera.", detail: "As preferências ficam salvas neste dispositivo.")
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Paleta de cores").font(.headline)
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                        ForEach(YoTweaksPalette.allCases) { palette in
+                            Button { withAnimation(.easeInOut(duration: 0.2)) { theme.palette = palette } } label: {
+                                HStack(spacing: 10) {
+                                    Circle().fill(palette.swatch).frame(width: 24, height: 24)
+                                    Text(palette.title).font(.subheadline.weight(.semibold))
+                                    Spacer()
+                                    if theme.palette == palette { Image(systemName: "checkmark.circle.fill") }
+                                }
+                                .foregroundStyle(.primary)
+                                .padding(12)
+                                .background(palette.swatch.opacity(theme.palette == palette ? 0.22 : 0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(palette.swatch.opacity(0.30), lineWidth: 1))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Modo de aparência").font(.headline)
+                    HStack(spacing: 8) {
+                        ForEach(["system", "light", "dark"], id: \.self) { mode in
+                            let item: (title: String, icon: String) = {
+                                switch mode {
+                                case "light": return ("Claro", "sun.max.fill")
+                                case "dark": return ("Escuro", "moon.fill")
+                                default: return ("Sistema", "circle.lefthalf.filled")
+                                }
+                            }()
+                            Button { withAnimation { theme.appearance = mode } } label: {
+                                Label(item.title, systemImage: item.icon).font(.caption.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 11)
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(theme.appearance == mode ? .white : .primary)
+                            .background(theme.appearance == mode ? theme.palette.swatch : YoTweaksTheme.surface(for: colorScheme, palette: theme.palette), in: Capsule())
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Temas")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("OK") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}

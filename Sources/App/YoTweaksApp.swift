@@ -15,6 +15,7 @@ struct YoTweaksApp: App {
     @StateObject private var tones = ToneModel()
     @StateObject private var iconTheme = IconThemeModel()
     @StateObject private var badges = BadgeModel()
+    @StateObject private var theme = YoTweaksThemeStore()
 
     init() {
         StorageMigration.run()
@@ -31,6 +32,7 @@ struct YoTweaksApp: App {
                 .environmentObject(tones)
                 .environmentObject(iconTheme)
                 .environmentObject(badges)
+                .environmentObject(theme)
         }
     }
 }
