@@ -1,0 +1,68 @@
+workflows:
+  yotweaks-ipa:
+    name: YoTweaks IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+      vars:
+        XCODE_PROJECT: YoTweaks.xcodeproj
+        XCODE_SCHEME: YoTweaks
+        CONFIGURATION: Release
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          set -euo pipefail
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        script: |
+          set -euo pipefail
+          xcodegen generate
+
+      - name: Resolve Swift packages
+        script: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME"
+
+      - name: Build unsigned app
+        script: |
+          set -euo pipefail
+          VERSION=$(grep -m1 'MARKETING_VERSION:' project.yml | awk '{print $2}' | tr -d '"')
+          VERSION="${VERSION:-0.1.0}"
+          BUILD_DIR="$CM_BUILD_DIR/build"
+          IPA_ROOT="$CM_BUILD_DIR/ipa"
+          IPA_PATH="$CM_BUILD_DIR/YoTweaks_${VERSION}.ipa"
+
+          rm -rf "$BUILD_DIR" "$IPA_ROOT" "$IPA_PATH"
+          mkdir -p "$IPA_ROOT/Payload"
+
+          xcodebuild \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration "$CONFIGURATION" \
+            -sdk iphoneos \
+            -arch arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$BUILD_DIR" \
+            build
+
+          ditto "$BUILD_DIR/YoTweaks.app" "$IPA_ROOT/Payload/YoTweaks.app"
+          (cd "$IPA_ROOT" && zip -qry "$IPA_PATH" Payload)
+          echo "Created $IPA_PATH"
+
+    artifacts:
+      - $CM_BUILD_DIR/YoTweaks_*.ipa
+      - $CM_BUILD_DIR/build/YoTweaks.app/**
+
+    publishing:
+      email:
+        recipients:
+          - $CM_EMAIL
+        notify:
+          success: true
+          failure: true

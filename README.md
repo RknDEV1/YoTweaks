@@ -34,6 +34,10 @@ Some features depend on the iOS version, device and signing profile. Back up you
 
 The project uses XcodeGen and Swift Package Manager. Generate the project with `xcodegen generate`, then open `YoTweaks.xcodeproj` in Xcode. The GitHub Actions workflow builds an unsigned IPA on macOS runners.
 
+### Codemagic
+
+The repository includes [`codemagic.yaml`](codemagic.yaml). Add the repository to Codemagic, select the `yotweaks-ipa` workflow and start a build. The workflow installs XcodeGen, regenerates the Xcode project, resolves ZIPFoundation, builds the Release app for `iphoneos` arm64 and publishes `YoTweaks_*.ipa` as a build artifact. This workflow intentionally disables code signing, matching the existing project configuration; sign or sideload the resulting IPA with the method appropriate for your device.
+
 ## Legal notices
 
 YoTweaks is distributed under the GNU GPL v3. The complete license is in [`LICENSE`](LICENSE). Required third-party notices are preserved in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
