@@ -190,7 +190,7 @@ private struct YoTweaksAnimatedAtmosphere: View {
     let isDark: Bool
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { (timeline: TimelineViewDefaultContext) in
             Canvas { context, size in
                 let time = timeline.date.timeIntervalSinceReferenceDate
                 let glowOpacity = isDark ? 0.24 : 0.12
