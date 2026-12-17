@@ -235,7 +235,7 @@ private struct YoTweaksAnimatedAtmosphere: View {
                         let seed = Double(index) * 2.41
                         let x = (sin(time * 0.18 + seed) * 0.5 + 0.5) * size.width
                         let y = (cos(time * 0.15 + seed * 0.7) * 0.5 + 0.5) * size.height
-                        let radius = CGFloat(1.2 + (index % 3))
+                        let radius = CGFloat(1.2 + Double(index % 3))
                         context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: radius, height: radius)), with: .color(palette.swatch.opacity(isDark ? 0.58 : 0.30)))
                     }
                 case .emerald:
