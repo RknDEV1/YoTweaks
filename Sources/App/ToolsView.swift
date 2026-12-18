@@ -519,6 +519,10 @@ struct YoTweaksSystemView: View {
             NavigationLink { SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd], titleKey: "System Tweaks") } label: { YoTweaksFeatureCard(icon: "switch.2", title: "Ajustes ocultos", detail: "Alterne preferências avançadas") }
             NavigationLink { SystemActionsView() } label: { YoTweaksFeatureCard(icon: "wrench.and.screwdriver.fill", title: "Ações do sistema", detail: "Screen Time e compatibilidade watchOS") }
             NavigationLink { CleanerView() } label: { YoTweaksFeatureCard(icon: "sparkles", title: "Limpeza", detail: "Libere caches e logs") }
+            NavigationLink { FilesAndPatchesView() } label: {
+                YoTweaksFeatureCard(icon: "folder.badge.gearshape", title: "Arquivos e patches",
+                                    detail: "App Containers, App Groups, arquivos e pacotes .3105/.3106")
+            }
             NavigationLink { ProfilesTool() } label: { YoTweaksFeatureCard(icon: "checklist", title: "Perfis", detail: "Edite restrições e supervisão") }
             Button { model.respring() } label: { YoTweaksFeatureCard(icon: "arrow.triangle.2.circlepath", title: "Atualizar SpringBoard", detail: "Recarregue a tela inicial") }
         }

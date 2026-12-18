@@ -63,13 +63,39 @@
 			<key>UTTypeIdentifier</key>
 			<string>com.rkndev1.yotweaks.passthm</string>
 			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>passthm</string>
-				</array>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>passthm</string>
+					</array>
+				</dict>
 			</dict>
-		</dict>
-	</array>
+			<dict>
+				<key>UTTypeConformsTo</key>
+				<array><string>public.data</string></array>
+				<key>UTTypeDescription</key>
+				<string>3105 Patch Package</string>
+				<key>UTTypeIdentifier</key>
+				<string>com.rkndev1.yotweaks.patch.3105</string>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array><string>3105</string></array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeConformsTo</key>
+				<array><string>public.data</string></array>
+				<key>UTTypeDescription</key>
+				<string>3106 Patch Package</string>
+				<key>UTTypeIdentifier</key>
+				<string>com.rkndev1.yotweaks.patch.3106</string>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array><string>3106</string></array>
+				</dict>
+			</dict>
+		</array>
 </dict>
 </plist>

@@ -85,6 +85,10 @@
 		F12F6EC04DDF74322D12AAD8 /* NeoSpringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886DC1D65772F84DFC72FAE1 /* NeoSpringView.swift */; };
 		F66290BCB0D6B81F126C95C6 /* BadgeTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A8366182C2C40FA0CBC654 /* BadgeTool.swift */; };
 		F81660BB3F0F61A38458A006 /* BadgeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0404C39E563FB695C458FA99 /* BadgeStore.swift */; };
+		1CAF8F0FE2AA43DD8F81638A /* PatchProjectModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF31D0192B44EC1B2C2CBF4 /* PatchProjectModels.swift */; };
+		F75639AEA003438AA154057E /* PatchPackageCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFEF90006D14765BEA03803 /* PatchPackageCodec.swift */; };
+		4FB4D93C007246D9A02EA1C4 /* PatchFilesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE9BAFBF78CB4523B96C2273 /* PatchFilesStore.swift */; };
+		E1EC118363AE47FEBB9CBFAF /* FilesAndPatchesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C75A93937A410883FBA414 /* FilesAndPatchesView.swift */; };
 		FFD8D134DA0B9E0C058015D5 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195B1B6E1B8FB5D444A18487 /* AboutView.swift */; };
 /* End PBXBuildFile section */
 
@@ -198,7 +202,11 @@
 		FA48B5D39D3F2734F34DF29C /* Skins.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skins.swift; sourceTree = "<group>"; };
 		FC8CAFD2CFD2BFE4F69188AF /* StatusBar.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StatusBar.m; sourceTree = "<group>"; };
 		FEE6A27F60EE1A52F6985D63 /* Hotd0gShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Hotd0gShim.h; sourceTree = "<group>"; };
-/* End PBXFileReference section */
+		EFF31D0192B44EC1B2C2CBF4 /* PatchProjectModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchProjectModels.swift; sourceTree = "<group>"; };
+		5EFEF90006D14765BEA03803 /* PatchPackageCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchPackageCodec.swift; sourceTree = "<group>"; };
+		CE9BAFBF78CB4523B96C2273 /* PatchFilesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchFilesStore.swift; sourceTree = "<group>"; };
+		52C75A93937A410883FBA414 /* FilesAndPatchesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesAndPatchesView.swift; sourceTree = "<group>"; };
+	/* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		876522CA1F87EDE20F3E2F35 /* Frameworks */ = {
@@ -245,8 +253,11 @@
 				ADDEB108DB584DB0674ACAF8 /* LockScreenDesign.swift */,
 				377E6AB222E88234EC3CD00A /* PasscodeThemeErrorText.swift */,
 				B2D088A56E88A7F72380AB7F /* PlistStore.swift */,
-				8DBB0DCEB1DBB6E9C50617F9 /* PortableSettings.swift */,
-				BC86B84CF142D47855427A03 /* PosterStore.swift */,
+					8DBB0DCEB1DBB6E9C50617F9 /* PortableSettings.swift */,
+					5EFEF90006D14765BEA03803 /* PatchPackageCodec.swift */,
+					EFF31D0192B44EC1B2C2CBF4 /* PatchProjectModels.swift */,
+					CE9BAFBF78CB4523B96C2273 /* PatchFilesStore.swift */,
+					BC86B84CF142D47855427A03 /* PosterStore.swift */,
 				1B263DEC8473507451A3BA10 /* ProfileStore.swift */,
 				06BCAEAE2F4A31389213DF1B /* ResolutionStore.swift */,
 				FA48B5D39D3F2734F34DF29C /* Skins.swift */,
@@ -314,8 +325,9 @@
 				195B1B6E1B8FB5D444A18487 /* AboutView.swift */,
 				68245A619C7201EFBA7B6CE4 /* AnimatedImageView.swift */,
 				3C159041E4C8AB69A6D7FF38 /* AppModel.swift */,
-				D2E244F532513C452E019AC3 /* BackupsView.swift */,
-				74770ED0539BE1DB4833C190 /* BadgeIntents.swift */,
+					D2E244F532513C452E019AC3 /* BackupsView.swift */,
+					52C75A93937A410883FBA414 /* FilesAndPatchesView.swift */,
+					74770ED0539BE1DB4833C190 /* BadgeIntents.swift */,
 				83A8366182C2C40FA0CBC654 /* BadgeTool.swift */,
 				0DC974B4E07A11771F2ADF37 /* Brand.swift */,
 				59A1197B9DDFCE11AEC8498E /* CallToneTool.swift */,
@@ -501,9 +513,10 @@
 			files = (
 				FFD8D134DA0B9E0C058015D5 /* AboutView.swift in Sources */,
 				51EF6811D55D86877B16DFF6 /* AnimatedImageView.swift in Sources */,
-				DAA9B6D401EF008CD434E5E3 /* AppModel.swift in Sources */,
-				E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */,
-				9F6E3CCE6DB9FF0CE16A4179 /* BadgeIntents.swift in Sources */,
+					DAA9B6D401EF008CD434E5E3 /* AppModel.swift in Sources */,
+					E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */,
+					E1EC118363AE47FEBB9CBFAF /* FilesAndPatchesView.swift in Sources */,
+					9F6E3CCE6DB9FF0CE16A4179 /* BadgeIntents.swift in Sources */,
 				F81660BB3F0F61A38458A006 /* BadgeStore.swift in Sources */,
 				F66290BCB0D6B81F126C95C6 /* BadgeTool.swift in Sources */,
 				9A3BC7FCF04D99116F3907A7 /* BinaryPlist.swift in Sources */,
@@ -539,8 +552,11 @@
 				ED200EC3823D8C13B5B2A3DA /* ResolutionTool.swift in Sources */,
 				CBDF84345CF31E4D576D3A46 /* RootView.swift in Sources */,
 				0EE1BBA6017F7C111F21A7ED /* YoTweaksLog.swift in Sources */,
-				D04239A801B364CAFABC6636 /* SandboxTokenView.swift in Sources */,
-				D93898CBDE23F159B54519EC /* SettingsTransfer.swift in Sources */,
+					D04239A801B364CAFABC6636 /* SandboxTokenView.swift in Sources */,
+					1CAF8F0FE2AA43DD8F81638A /* PatchProjectModels.swift in Sources */,
+					F75639AEA003438AA154057E /* PatchPackageCodec.swift in Sources */,
+					4FB4D93C007246D9A02EA1C4 /* PatchFilesStore.swift in Sources */,
+					D93898CBDE23F159B54519EC /* SettingsTransfer.swift in Sources */,
 				03137EFBF57890D0D3A2E203 /* SettingsView.swift in Sources */,
 				30DB17B4C6A2C7ABCD2C8E19 /* Skins.swift in Sources */,
 				23BDE4C40D77255B05AF4D87 /* SpringBoard.swift in Sources */,

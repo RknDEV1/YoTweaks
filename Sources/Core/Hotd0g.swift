@@ -257,7 +257,7 @@ enum Hotd0g {
     /// covers the path, reads directly with a syscall instead of going over XPC.
     static func readOptional(_ path: String) throws -> Data? {
         if hasTokenCoverage(for: path) {
-            let fd = open(path, O_RDONLY)
+            let fd = open(path, O_RDONLY | O_NOFOLLOW)
             if fd < 0 {
                 if errno == ENOENT { return nil }
                 throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
@@ -286,7 +286,7 @@ enum Hotd0g {
     /// When a consumed token covers the path, writes directly with a syscall.
     static func write(_ path: String, _ data: Data) throws {
         if hasTokenCoverage(for: path) {
-            let fd = open(path, O_WRONLY | O_TRUNC)
+            let fd = open(path, O_WRONLY | O_TRUNC | O_NOFOLLOW)
             guard fd >= 0 else {
                 throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
             }
@@ -326,10 +326,10 @@ enum Hotd0g {
     }
 
     private static func openWriteCreate(_ path: String, _ data: Data, regrantDir dir: String) throws {
-        var fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
+        var fd = open(path, O_CREAT | O_WRONLY | O_TRUNC | O_NOFOLLOW, 0o644)
         if fd < 0, errno == EACCES || errno == EPERM {
             try grant(dir)
-            fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
+            fd = open(path, O_CREAT | O_WRONLY | O_TRUNC | O_NOFOLLOW, 0o644)
         }
         guard fd >= 0 else {
             throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")

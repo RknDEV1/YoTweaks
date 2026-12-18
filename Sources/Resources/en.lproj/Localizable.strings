@@ -762,3 +762,54 @@
 "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply.";
 "Could not delete the resolution plist." = "Could not delete the resolution plist.";
 "Resolution plist deleted. Respring or reboot to apply." = "Resolution plist deleted. Respring or reboot to apply.";
+
+// Patch package and transaction errors
+"patch.error.unsupported_format" = "Unsupported patch package format.";
+"patch.error.unsupported_version" = "This patch package version is not supported.";
+"patch.error.password_or_corrupt" = "The password is incorrect or the package is corrupted.";
+"patch.error.invalid_bundle" = "Invalid app or group identifier.";
+"patch.error.unsafe_path" = "The package contains an unsafe target path.";
+"patch.error.size_limit" = "The package exceeds the allowed size limit.";
+"patch.error.duplicate_target" = "The package contains duplicate targets or a target already managed by another patch.";
+"patch.error.invalid_project" = "The patch project data is invalid.";
+"patch.error.keychain" = "The Keychain could not be accessed.";
+"patch.error.app_unavailable" = "No container was found for target %@.";
+"patch.error.target_occupied" = "The target is already occupied: %@";
+"patch.error.already_applied" = "This patch is already applied.";
+"patch.error.restore_targets_changed" = "Some files changed after the patch was applied:\n%@";
+"patch.error.active_delete" = "An applied patch cannot be deleted.";
+"patch.error.symlink" = "Symbolic links are not accepted as targets.";
+"patch.error.private_password" = "A private patch requires password protection.";
+"patch.error.private_operation" = "The private patch operation could not be completed.";
+"patch.error.apply" = "The patch could not be applied; automatic restoration was attempted.";
+"patch.error.restore" = "The patch could not be restored. Its journal was kept for recovery.";
+"patch.error.reset" = "The patch data could not be applied again.";
+"patch.error.invalid_import_link" = "The patch import link is invalid.";
+"patch.error.remote_import" = "The remote patch could not be imported.";
+"Packages use the shared 3105PATCH envelope; schemas 1–3 are supported. .3105 and .3106 extensions are accepted, but newer 3106 schemas are not yet supported." = "Packages use the shared 3105PATCH envelope; schemas 1–3 are supported. .3105 and .3106 extensions are accepted, but newer 3106 schemas are not yet supported.";
+
+// File-operation backups
+"File" = "File";
+"File backup recovery" = "File backup recovery";
+"File operation backups" = "File operation backups";
+"Folder" = "Folder";
+"Move" = "Move";
+"Before restore" = "Before restore";
+"Replace current item" = "Replace current item";
+"Replace the current item with this backup?" = "Replace the current item with this backup?";
+"Restore file backup" = "Restore file backup";
+"Snapshots are created before rename, move, and delete operations. They remain in app storage until removed with the app data." = "Snapshots are created before rename, move, and delete operations. They remain in app storage until removed with the app data.";
+"The current item will first be saved as another backup, then replaced with this snapshot." = "The current item will first be saved as another backup, then replaced with this snapshot.";
+"Confirm" = "Confirm";
+"files.error.access" = "Access to the container was denied: %@";
+"files.error.invalid_path" = "Invalid path or path is outside the permitted container.";
+"files.error.unsafe_link" = "Symbolic links and special files are not supported.";
+"files.error.not_found" = "This item no longer exists.";
+"files.error.not_directory" = "The selected destination is not a folder.";
+"files.error.not_file" = "The selected item is not a regular file.";
+"files.error.already_exists" = "An item with this name already exists.";
+"files.error.name_invalid" = "Invalid name. Use a simple name without slashes or control characters.";
+"files.error.too_large" = "The item exceeds the safe size limit.";
+"files.error.operation_failed" = "The operation failed: %@";
+"files.error.container_missing" = "Container not found: %@";
+"files.error.recovery_required" = "Recovery was incomplete. The backup and journal were preserved.";

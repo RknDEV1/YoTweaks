@@ -38,3 +38,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## 3105 / 3106 patch package compatibility
+
+The patch-package model and codec in `Sources/Core/PatchProjectModels.swift` and `Sources/Core/PatchPackageCodec.swift` are adapted from QuinnTangO/3106:
+
+- Repository: https://github.com/QuinnTangO/3106
+- Source files: `ThreeOneOSSix/helpers/PatchProjectModels.swift` and `ThreeOneOSSix/helpers/PatchPackageCodec.swift`
+- License: GNU General Public License, version 3 (GPL-3.0)
+
+The package magic, AES-GCM envelope, PBKDF2 derivation, and key-fingerprint behavior are retained. The codec in the referenced 3106 revision accepts schemas v1–v3; it reads/writes `.3105` and `.3106` files that use this shared `3105PATCH` envelope and preserves the filename extension. Later 3106 schemas are not claimed as compatible until verified and implemented.
+
+The `.3105` compatibility behavior was cross-checked against YangJiiii/3105:
+
+- Repository: https://github.com/YangJiiii/3105
+- Patch guide: https://github.com/YangJiiii/3105/blob/main/docs/PATCH_GUIDE.md
+- License: GNU General Public License, version 3 (GPL-3.0)
+
+The container discovery, App Group validation, file operations, Hotd0g adapter, transaction journal, backup snapshots, and SwiftUI interface are YoTweaks-specific adaptations. They use the existing `Hotd0g` bridge instead of importing 3106's separate sandbox-grant/exploit backend. App Groups are accepted only when a UUID container under `Containers/Shared/AppGroup` has metadata identifying it with a `group.` identifier.
