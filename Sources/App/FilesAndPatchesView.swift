@@ -403,6 +403,11 @@ private struct PatchLibraryView: View {
     @State private var errorMessage: String?
     @State private var busy = false
 
+    private var packageContentTypes: [UTType] {
+        let types = ["3105", "3106"].compactMap { UTType(filenameExtension: $0, conformingTo: .data) }
+        return types.isEmpty ? [.data] : types
+    }
+
     var body: some View {
         List {
             Section {
@@ -433,7 +438,7 @@ private struct PatchLibraryView: View {
         }
         .scrollContentBackground(.hidden)
         .task { loadPackages() }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.data]) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: packageContentTypes) { result in
             Task {
                 do {
                     let url = try result.get()
