@@ -110,7 +110,11 @@ struct PosterTool: View {
             TendiesBrowser(imports: imports)
         }
         .fileImporter(isPresented: $showImporter,
-                      allowedContentTypes: [.data],
+                      // .tendies is a custom archive extension and some Files
+                      // providers do not advertise it as public.data. Pick
+                      // any item here and validate the ZIP signature and
+                      // PosterBoard descriptors in PosterStore.
+                      allowedContentTypes: [.item],
                       allowsMultipleSelection: true) { result in
             if case .success(let urls) = result {
                 urls.forEach { imports.append($0) }

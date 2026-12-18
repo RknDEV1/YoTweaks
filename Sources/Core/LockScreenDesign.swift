@@ -92,7 +92,6 @@ enum ThemeImages {
     // The caller holds the provider's security scope while staging these bytes.
     // Decoding can then continue independently of the document picker and URL.
     static func readArchive(from url: URL) throws -> Data {
-        guard ["passthm", "zip"].contains(url.pathExtension.lowercased()) else { throw DesignError.theme }
         var coordinationError: NSError?
         var result: Result<Data, Error>?
         NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: .withoutChanges,
