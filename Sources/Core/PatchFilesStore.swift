@@ -249,7 +249,7 @@ enum ContainerFileStore {
         guard statPath(dest.path) == nil else { throw PatchFilesError.alreadyExists }
         try FileOperationBackupStore.createSnapshot(container: current, relativePath: relativePath, operation: "Rename")
         do { try Hotd0g.grant(parent.path) } catch { throw PatchFilesError.access(error.localizedDescription) }
-        guard renameatx_np(AT_FDCWD, source.path, AT_FDCWD, dest.path, RENAME_EXCL) == 0 else {
+        guard renameatx_np(AT_FDCWD, source.path, AT_FDCWD, dest.path, UInt32(RENAME_EXCL)) == 0 else {
             throw PatchFilesError.operationFailed(String(cString: strerror(errno)))
         }
         let parentRelative = (relativePath as NSString).deletingLastPathComponent
@@ -358,7 +358,7 @@ enum ContainerFileStore {
             throw PatchFilesError.operationFailed(String(cString: strerror(errno)))
         }
         var completed = true
-        var writeError = 0
+        var writeError: Int32 = 0
         data.withUnsafeBytes { buffer in
             var remaining = buffer.count
             var address = buffer.baseAddress
@@ -848,7 +848,7 @@ enum PatchTransactionStore {
 
         let recoveryDirectory = directory.appendingPathComponent("recovery-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: recoveryDirectory, withIntermediateDirectories: false)
-        for (index, _, _, data) in current.enumerated() {
+        for (index, (_, _, _, data)) in current.enumerated() {
             if let data { try data.write(to: recoveryDirectory.appendingPathComponent("\(index).current"), options: .atomic) }
         }
         do {
@@ -864,12 +864,11 @@ enum PatchTransactionStore {
             YoTweaksLog.shared.append("[patch] restored tx=\(id.uuidString)")
         } catch {
             var rollbackFailed = false
-            for (index, _, target, data) in current.enumerated() {
+            for (_, (_, _, target, data)) in current.enumerated() {
                 do {
                     if let data { try ContainerFileStore.writeExistingOrCreate(data, to: target.path) }
                     else if statPath(target.path) != nil { try Hotd0g.remove(target.path) }
                 } catch { rollbackFailed = true }
-                _ = index
             }
             var updated = record
             updated.status = .recoveryNeeded

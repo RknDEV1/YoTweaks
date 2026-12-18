@@ -497,7 +497,7 @@ private struct NewPatchPackageView: View {
                     if isPrivate { Text(L("Private packages require a password and keep payload content encrypted." )).font(.footnote).foregroundStyle(.secondary) }
                     SecureField(L("Password (optional; required for private patches)"), text: $password)
                 }
-                Section(L("Target")) {
+                Section {
                     Picker(L("Container"), selection: $selectedIdentifier) {
                         ForEach(containers) { container in
                             Text("\(container.kind == .appGroup ? "[Group] " : "")\(container.displayName) · \(container.identifier)")
@@ -515,6 +515,8 @@ private struct NewPatchPackageView: View {
                         Text(ByteCountFormatter.string(fromByteCount: Int64(replacementData.count), countStyle: .file))
                             .font(.caption).foregroundStyle(.secondary)
                     }
+                } header: {
+                    Text(L("Target"))
                 } footer: {
                     Text(L("The destination must be relative to the container root. Parent folders must already exist; symbolic links are rejected."))
                 }
@@ -648,12 +650,13 @@ private struct PatchPackageDetailView: View {
 
     private func unlock() {
         isBusy = true
+        let packagePassword = password
         Task {
             do {
                 let url = packageURL
                 let value = try await Task.detached(priority: .userInitiated) {
                     let bytes = try PatchPackageLibrary.read(url)
-                    return try PatchPackageCodec.decode(bytes, password: password).project
+                    return try PatchPackageCodec.decode(bytes, password: packagePassword).project
                 }.value
                 project = value
                 errorMessage = nil

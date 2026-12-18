@@ -86,7 +86,7 @@ struct BackupsView: View {
             }
 
             if !fileOperationBackups.isEmpty {
-                Section(L("File operation backups")) {
+                Section {
                     ForEach(fileOperationBackups) { backup in
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
@@ -106,13 +106,15 @@ struct BackupsView: View {
                         }
                         .padding(.vertical, 4)
                     }
+                } header: {
+                    Text(L("File operation backups"))
                 } footer: {
                     Text(L("Snapshots are created before rename, move, and delete operations. They remain in app storage until removed with the app data."))
                 }
             }
 
             if !patchTransactions.isEmpty {
-                Section(L("File and patch backups")) {
+                Section {
                     ForEach(patchTransactions) { transaction in
                         VStack(alignment: .leading, spacing: 7) {
                             HStack {
@@ -143,6 +145,8 @@ struct BackupsView: View {
                         }
                         .padding(.vertical, 4)
                     }
+                } header: {
+                    Text(L("File and patch backups"))
                 } footer: {
                     Text(L("Patch journals and original file snapshots remain in YoTweaks storage until you remove the app data. If a restore fails, the journal is kept for another recovery attempt."))
                 }
