@@ -167,6 +167,23 @@ enum ContainerFileStore {
     static let maximumTreeBytes: Int64 = 512 * 1_024 * 1_024
     private static let maximumNameBytes = 255
 
+    /// Reads a Files/provider URL without trusting its reported size or
+    /// allowing an unbounded Data(contentsOf:) allocation.
+    static func readExternal(_ url: URL, limit: Int) throws -> Data {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        let values = try url.resourceValues(forKeys: [.isDirectoryKey])
+        guard values.isDirectory != true else { throw PatchFilesError.notFile }
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var output = Data()
+        while let chunk = try handle.read(upToCount: min(1_048_576, limit - output.count + 1)), !chunk.isEmpty {
+            output.append(chunk)
+            if output.count > limit { throw PatchFilesError.tooLarge }
+        }
+        return output
+    }
+
     static func list(_ descriptor: ManagedContainerDescriptor, relativeDirectory: String) throws -> [ManagedFileEntry] {
         let current = try PatchContainerStore.verifyCurrent(descriptor)
         let directory = try resolve(relativeDirectory, in: current, allowRoot: true)
@@ -630,9 +647,7 @@ enum PatchPackageLibrary {
     }
 
     static func read(_ url: URL) throws -> Data {
-        let values = try url.resourceValues(forKeys: [.fileSizeKey])
-        guard (values.fileSize ?? 0) <= maximumPackageBytes else { throw PatchFilesError.tooLarge }
-        return try Data(contentsOf: url, options: [.mappedIfSafe])
+        try ContainerFileStore.readExternal(url, limit: maximumPackageBytes)
     }
 }
 
@@ -669,6 +684,8 @@ struct PatchTransactionRecord: Codable, Identifiable {
 }
 
 enum PatchTransactionStore {
+    private static let transactionLock = NSLock()
+
     static var root: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("YoTweaks/PatchBackups", isDirectory: true)
@@ -687,6 +704,8 @@ enum PatchTransactionStore {
     }
 
     static func apply(_ project: PatchProject) throws -> PatchTransactionRecord {
+        transactionLock.lock()
+        defer { transactionLock.unlock() }
         try PatchPackageCodec.validate(project)
         // Never silently apply a schema outside the verified replacement model.
         guard project.sourceSchemaVersion.map({
@@ -810,7 +829,8 @@ enum PatchTransactionStore {
                 record.inProgressIndex = nil
             }
             record.status = rollbackFailed ? .recoveryNeeded : .rolledBack
-            try? save(record, to: transactionDirectory)
+            do { try save(record, to: transactionDirectory) }
+            catch { throw PatchFilesError.recoveryRequired }
             YoTweaksLog.shared.append("[patch] apply failed; rollback=\(rollbackFailed ? "incomplete" : "complete") tx=\(transactionID.uuidString)")
             if rollbackFailed { throw PatchFilesError.recoveryRequired }
             if let patchError = error as? PatchPackageError { throw patchError }
@@ -819,6 +839,8 @@ enum PatchTransactionStore {
     }
 
     static func restore(_ id: UUID, allowChangedTargets: Bool = false) throws {
+        transactionLock.lock()
+        defer { transactionLock.unlock() }
         let (record, directory) = try load(id)
         guard record.status == .applied || record.status == .prepared || record.status == .recoveryNeeded else {
             throw PatchPackageError.restoreFailed
@@ -878,7 +900,8 @@ enum PatchTransactionStore {
             }
             var updated = record
             updated.status = .recoveryNeeded
-            try? save(updated, to: directory)
+            do { try save(updated, to: directory) }
+            catch { throw PatchFilesError.recoveryRequired }
             if rollbackFailed { throw PatchFilesError.recoveryRequired }
             throw PatchPackageError.restoreFailed
         }

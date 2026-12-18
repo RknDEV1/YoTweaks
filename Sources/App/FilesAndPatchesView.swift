@@ -178,13 +178,7 @@ struct ContainerFileBrowserView: View {
                 do {
                     let url = try result.get()
                     let data = try await Task.detached(priority: .userInitiated) {
-                        let access = url.startAccessingSecurityScopedResource()
-                        defer { if access { url.stopAccessingSecurityScopedResource() } }
-                        let values = try url.resourceValues(forKeys: [.fileSizeKey, .isDirectoryKey])
-                        guard values.isDirectory != true, (values.fileSize ?? 0) <= ContainerFileStore.maximumImportBytes else {
-                            throw PatchFilesError.tooLarge
-                        }
-                        return try Data(contentsOf: url, options: [.mappedIfSafe])
+                        try ContainerFileStore.readExternal(url, limit: ContainerFileStore.maximumImportBytes)
                     }.value
                     try await runStore { try ContainerFileStore.importData(data, named: url.lastPathComponent, into: relativeDirectory, descriptor: container) }
                     refresh()
@@ -315,7 +309,11 @@ private struct FilePreviewView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { if let data { export = try? TemporaryExport(data: data, name: entry.name) } } label: { Image(systemName: "square.and.arrow.up") }
+                Button {
+                    guard let data else { return }
+                    do { export = try TemporaryExport(data: data, name: entry.name) }
+                    catch { errorMessage = error.localizedDescription }
+                } label: { Image(systemName: "square.and.arrow.up") }
             }
         }
         .task {
@@ -350,7 +348,10 @@ private struct FileTransferDestinationPicker: View {
             .navigationTitle(request.move ? L("Move to…") : L("Copy to…"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("Cancel")) { dismiss() } } }
-            .task { containers = (try? await Task.detached { try PatchContainerStore.discover() }.value) ?? [] }
+            .task {
+                do { containers = try await Task.detached { try PatchContainerStore.discover() }.value }
+                catch { errorMessage = error.localizedDescription }
+            }
         }
     }
 
@@ -448,11 +449,7 @@ private struct PatchLibraryView: View {
                 do {
                     let url = try result.get()
                     let data = try await Task.detached(priority: .userInitiated) {
-                        let access = url.startAccessingSecurityScopedResource()
-                        defer { if access { url.stopAccessingSecurityScopedResource() } }
-                        let values = try url.resourceValues(forKeys: [.fileSizeKey, .isDirectoryKey])
-                        guard values.isDirectory != true, (values.fileSize ?? 0) <= PatchPackageLibrary.maximumPackageBytes else { throw PatchFilesError.tooLarge }
-                        return try Data(contentsOf: url, options: [.mappedIfSafe])
+                        try ContainerFileStore.readExternal(url, limit: PatchPackageLibrary.maximumPackageBytes)
                     }.value
                     _ = try PatchPackageLibrary.importPackage(data: data, filename: url.lastPathComponent)
                     loadPackages()
@@ -470,7 +467,8 @@ private struct PatchLibraryView: View {
     private func loadPackages() { packageURLs = PatchPackageLibrary.packages() }
     private func deletePackages(at offsets: IndexSet) {
         for index in offsets where packageURLs.indices.contains(index) {
-            try? FileManager.default.removeItem(at: packageURLs[index])
+            do { try FileManager.default.removeItem(at: packageURLs[index]) }
+            catch { errorMessage = error.localizedDescription }
         }
         loadPackages()
     }
@@ -544,11 +542,7 @@ private struct NewPatchPackageView: View {
                     do {
                         let url = try result.get()
                         replacementData = try await Task.detached(priority: .userInitiated) {
-                            let access = url.startAccessingSecurityScopedResource()
-                            defer { if access { url.stopAccessingSecurityScopedResource() } }
-                            let v = try url.resourceValues(forKeys: [.fileSizeKey, .isDirectoryKey])
-                            guard v.isDirectory != true, (v.fileSize ?? 0) <= ContainerFileStore.maximumImportBytes else { throw PatchFilesError.tooLarge }
-                            return try Data(contentsOf: url, options: [.mappedIfSafe])
+                            try ContainerFileStore.readExternal(url, limit: ContainerFileStore.maximumImportBytes)
                         }.value
                         replacementName = url.lastPathComponent
                     } catch { errorMessage = error.localizedDescription }

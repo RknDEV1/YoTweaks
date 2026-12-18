@@ -51,8 +51,19 @@ workflows:
             CONFIGURATION_BUILD_DIR="$BUILD_DIR" \
             build
 
+          APP="$BUILD_DIR/YoTweaks.app"
+          WIDGET="$APP/PlugIns/YoTweaksWidgets.appex"
+          test -d "$APP"
+          test -x "$APP/YoTweaks"
+          test -f "$APP/Info.plist"
+          test -d "$WIDGET"
+          test -x "$WIDGET/YoTweaksWidgets"
+          test -f "$WIDGET/Info.plist"
+
           ditto "$BUILD_DIR/YoTweaks.app" "$IPA_ROOT/Payload/YoTweaks.app"
           (cd "$IPA_ROOT" && zip -qry "$IPA_PATH" Payload)
+          unzip -tq "$IPA_PATH"
+          unzip -l "$IPA_PATH" | grep -q 'Payload/YoTweaks.app/PlugIns/YoTweaksWidgets.appex/Info.plist'
           echo "Created $IPA_PATH"
 
     artifacts:

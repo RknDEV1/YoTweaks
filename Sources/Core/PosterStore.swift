@@ -42,6 +42,9 @@ enum PosterStore {
     struct Report { let written: Int }
 
     private static let fm = FileManager.default
+    private static let maximumArchiveBytes: Int64 = 128 * 1_024 * 1_024
+    private static let maximumExtractedBytes: Int64 = 512 * 1_024 * 1_024
+    private static let maximumArchiveEntries = 10_000
 
     // PosterBoard provider extensions.
     static let collectionsExt = "com.apple.WallpaperKit.CollectionsPoster"
@@ -110,7 +113,7 @@ enum PosterStore {
 
             for (ext, folders) in descriptors {
                 for folder in folders where !isJunk(folder) && isDirectory(folder) {
-                    if ext != mercuryExt { randomizeID(in: folder) }
+                    if ext != mercuryExt { try randomizeID(in: folder) }
                     try writeDescriptor(at: folder, container: container, ext: ext)
                     written += 1
                     log("wrote descriptor from \(folder.lastPathComponent) → \(ext)")
@@ -141,18 +144,47 @@ enum PosterStore {
     // MARK: - Archive handling (app-sandbox temp dir — no Hotd0g needed)
 
     private static func unzip(_ url: URL, log: (String) -> Void) throws -> URL {
-        guard let data = try? Data(contentsOf: url), data.count >= 4,
-              data[0] == 0x50, data[1] == 0x4B else {
+        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+        guard values.isRegularFile == true,
+              let archiveSize = values.fileSize,
+              archiveSize <= maximumArchiveBytes else {
             throw PosterError.notArchive(url)
         }
+        let handle = try FileHandle(forReadingFrom: url)
+        let header = try handle.read(upToCount: 4) ?? Data()
+        try handle.close()
+        guard header.count >= 4, header[0] == 0x50, header[1] == 0x4B else { throw PosterError.notArchive(url) }
         let dest = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try fm.createDirectory(at: dest, withIntermediateDirectories: true)
-        do { try fm.unzipItem(at: url, to: dest) }
-        catch { throw PosterError.invalidArchive(url, String(describing: error)) }
+        do {
+            try fm.unzipItem(at: url, to: dest)
+            try validateExtractedTree(dest, source: url)
+        } catch {
+            try? fm.removeItem(at: dest)
+            if let posterError = error as? PosterError { throw posterError }
+            throw PosterError.invalidArchive(url, String(describing: error))
+        }
         let removed = purgeJunk(in: dest)
-        log("unpacked \(url.lastPathComponent) (\(data.count) bytes)"
+        log("unpacked \(url.lastPathComponent) (\(archiveSize) bytes)"
             + (removed > 0 ? ", removed \(removed) junk file(s)" : ""))
         return dest
+    }
+
+    private static func validateExtractedTree(_ root: URL, source: URL) throws {
+        guard let enumerator = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey, .fileSizeKey], options: []) else { return }
+        var entries = 0
+        var bytes: Int64 = 0
+        for case let item as URL in enumerator {
+            entries += 1
+            guard entries <= maximumArchiveEntries else {
+                throw PosterError.invalidArchive(source, L("archive has too many entries"))
+            }
+            let values = try item.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+            if values.isRegularFile == true { bytes += values.fileSize ?? 0 }
+            guard bytes <= maximumExtractedBytes else {
+                throw PosterError.invalidArchive(source, L("archive expands beyond the allowed size"))
+            }
+        }
     }
 
     /// Files that archivers on macOS/Windows add and that are never part of a
@@ -341,31 +373,35 @@ enum PosterStore {
     }
 
     /// Re-randomizes the descriptor identifier so re-imports don't collide.
-    private static func randomizeID(in url: URL) {
+    private static func randomizeID(in url: URL) throws {
         let id = Int.random(in: 9999...99999)
         guard let enumerator = fm.enumerator(at: url, includingPropertiesForKeys: [.isRegularFileKey],
-                                             options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { return }
+                                             options: [.skipsHiddenFiles, .skipsPackageDescendants]) else {
+            throw PosterError.invalidArchive(url, L("could not inspect descriptor files"))
+        }
+        var foundIdentifier = false
         for case let file as URL in enumerator {
             switch file.lastPathComponent {
             case "com.apple.posterkit.provider.descriptor.identifier":
-                try? String(id).data(using: .utf8)?.write(to: file)
+                try Data(String(id).utf8).write(to: file, options: .atomic)
+                foundIdentifier = true
             case "com.apple.posterkit.provider.contents.userInfo":
-                setPlistValue(key: "wallpaperRepresentingIdentifier", value: id, at: file)
+                try setPlistValue(key: "wallpaperRepresentingIdentifier", value: id, at: file)
             case "Wallpaper.plist":
-                setPlistValue(key: "identifier", value: id, at: file)
+                try setPlistValue(key: "identifier", value: id, at: file)
             default:
                 break
             }
         }
+        guard foundIdentifier else { throw PosterError.invalidArchive(url, L("descriptor identifier is missing")) }
     }
 
-    private static func setPlistValue(key: String, value: Any, at file: URL) {
+    private static func setPlistValue(key: String, value: Any, at file: URL) throws {
         guard let data = fm.contents(atPath: file.path),
-              var plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
-        else { return }
+              var plist = try PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
+        else { throw PosterError.invalidArchive(file, L("descriptor plist is invalid")) }
         plist[key] = value
-        guard let updated = try? PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
-        else { return }
-        try? updated.write(to: file)
+        let updated = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+        try updated.write(to: file, options: .atomic)
     }
 }
