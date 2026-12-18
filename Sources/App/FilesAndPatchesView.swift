@@ -602,13 +602,15 @@ private struct PatchPackageDetailView: View {
                 Section(L("Package info")) {
                     LabeledContent(L("Format version"), value: "v\(summary.schemaVersion)")
                     LabeledContent(L("Password protected"), value: summary.isPasswordProtected ? L("Yes") : L("No"))
-                    if summary.schemaVersion > 3 {
-                        Text(verbatim: "Schema \(summary.schemaVersion) is recognized. A password is required to authenticate the payload; applying remains disabled until its container, merge-operation, and settings semantics are fully mapped.")
+                    if !PatchPackageCodec.supportsReplacementApplication(schemaVersion: summary.schemaVersion) {
+                        Text(String(format: L("Schema %d is recognized at the envelope level, but its payload semantics have no verified decoder in YoTweaks. The app will not interpret it as legacy file replacements or apply it. All package filenames ending in .3105 or .3106 are accepted; only verified schemas can be opened and applied."), summary.schemaVersion))
                             .font(.footnote).foregroundStyle(.orange)
                     }
                 }
             }
-            if project == nil {
+            if project == nil,
+               let summary,
+               PatchPackageCodec.supportsReplacementApplication(schemaVersion: summary.schemaVersion) {
                 Section(L("Unlock")) {
                     SecureField(L("Package password"), text: $password)
                     Button(L("Unlock package")) { unlock() }.disabled(isBusy)
@@ -634,7 +636,9 @@ private struct PatchPackageDetailView: View {
                     } label: {
                         if isBusy { ProgressView() } else { Label(L("Apply patch"), systemImage: "checkmark.shield") }
                     }
-                    .disabled(isBusy || (project.sourceSchemaVersion.map { $0 > 3 } ?? false))
+                    .disabled(isBusy || (project.sourceSchemaVersion.map {
+                        !PatchPackageCodec.supportsReplacementApplication(schemaVersion: $0)
+                    } ?? false))
                 }
             }
             if let transaction {
@@ -656,7 +660,8 @@ private struct PatchPackageDetailView: View {
             let bytes = try PatchPackageLibrary.read(packageURL)
             let result = try PatchPackageCodec.inspect(bytes)
             summary = result
-            if !result.isPasswordProtected {
+            if !result.isPasswordProtected,
+               PatchPackageCodec.supportsReplacementApplication(schemaVersion: result.schemaVersion) {
                 project = try PatchPackageCodec.decode(bytes, password: nil).project
             }
         } catch { errorMessage = error.localizedDescription }

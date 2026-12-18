@@ -786,7 +786,8 @@
 "patch.error.reset" = "The patch data could not be applied again.";
 "patch.error.invalid_import_link" = "The patch import link is invalid.";
 "patch.error.remote_import" = "The remote patch could not be imported.";
-"Packages use the shared 3105PATCH envelope; schemas 1–3 are supported. .3105 and .3106 extensions are accepted, but newer 3106 schemas are not yet supported." = "Packages use the shared 3105PATCH envelope; schemas 1–3 are supported. .3105 and .3106 extensions are accepted, but newer 3106 schemas are not yet supported.";
+"Packages use the shared 3105PATCH envelope; schemas 1–3 are supported. .3105 and .3106 extensions are accepted, but newer schemas are not yet supported." = "Packages use the shared 3105PATCH envelope; schemas 1–3 are supported. .3105 and .3106 extensions are accepted, but newer schemas are not yet supported.";
+"Schema %d is recognized at the envelope level, but its payload semantics have no verified decoder in YoTweaks. The app will not interpret it as legacy file replacements or apply it. All package filenames ending in .3105 or .3106 are accepted; only verified schemas can be opened and applied." = "Schema %d is recognized at the envelope level, but its payload semantics have no verified decoder in YoTweaks. The app will not interpret it as legacy file replacements or apply it. All package filenames ending in .3105 or .3106 are accepted; only verified schemas can be opened and applied.";
 
 // File-operation backups
 "File" = "File";

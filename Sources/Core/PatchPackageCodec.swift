@@ -11,11 +11,15 @@ enum PatchPackageCodec {
     // the on-disk package format. Renaming them would make every existing
     // .3105/.3106 package undecryptable, so only the app identity changes.
     private static let magic = Data("3105PATCH\0".utf8)
-    // New packages stay on upstream v3. Schema 9 is read-only until a decryptable
-    // fixture confirms its payload and round-trip semantics.
+    // New packages stay on upstream v3. Envelopes v1-v9 can be inspected, but
+    // payload decoding/application stays limited to the verified v1-v3 model.
     static let latestSchemaVersion = 3
-    private static let readableSchemaVersions: Set<Int> = [1, 2, 3, 9]
+    private static let readableSchemaVersions = Set(1...9)
     private static let writableSchemaVersions: Set<Int> = [1, 2, 3]
+
+    static func supportsReplacementApplication(schemaVersion: Int) -> Bool {
+        writableSchemaVersions.contains(schemaVersion)
+    }
 
     private struct Envelope: Codable {
         let schemaVersion: Int
@@ -147,6 +151,9 @@ enum PatchPackageCodec {
     static func decode(_ data: Data, password: String?) throws -> DecodedPatchPackage {
         do {
             let envelope = try parseEnvelope(data)
+            guard supportsReplacementApplication(schemaVersion: envelope.schemaVersion) else {
+                throw PatchPackageError.unsupportedVersion
+            }
             let contentKey: Data
             if envelope.isPasswordProtected {
                 guard let password,
@@ -189,6 +196,9 @@ enum PatchPackageCodec {
     static func decode(_ data: Data, contentKey: Data) throws -> DecodedPatchPackage {
         do {
             let envelope = try parseEnvelope(data)
+            guard supportsReplacementApplication(schemaVersion: envelope.schemaVersion) else {
+                throw PatchPackageError.unsupportedVersion
+            }
             return try decode(envelope: envelope, contentKey: contentKey)
         } catch let error as PatchPackageError {
             switch error {
