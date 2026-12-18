@@ -180,7 +180,7 @@ enum PosterStore {
                 throw PosterError.invalidArchive(source, L("archive has too many entries"))
             }
             let values = try item.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
-            if values.isRegularFile == true { bytes += values.fileSize ?? 0 }
+            if values.isRegularFile == true { bytes += Int64(values.fileSize ?? 0) }
             guard bytes <= maximumExtractedBytes else {
                 throw PosterError.invalidArchive(source, L("archive expands beyond the allowed size"))
             }

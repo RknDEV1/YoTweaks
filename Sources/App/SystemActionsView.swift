@@ -76,9 +76,10 @@ struct SystemActionsView: View {
     private func run(_ success: String, _ work: @escaping () throws -> Void, after: @escaping () -> Void) {
         busy = true
         Task.detached(priority: .userInitiated) {
-            var result: String
-            do { try work(); result = success }
-            catch { result = error.localizedDescription }
+            let result: String = {
+                do { try work(); return success }
+                catch { return error.localizedDescription }
+            }()
             await MainActor.run {
                 busy = false
                 message = result
