@@ -180,6 +180,8 @@ struct PosterTool: View {
 struct TendiesBrowser: View {
     @ObservedObject var imports: PosterImports
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @StateObject private var vm = TendiesVM()
     @AppStorage("Samae.wallpaperCategory") private var categoryRaw = WallpaperCategory.all.rawValue
     @AppStorage("Samae.wallpaperSort") private var sortRaw = WallpaperSort.featured.rawValue
@@ -345,7 +347,7 @@ struct TendiesBrowser: View {
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(added ? Color.accentColor : Color.primary.opacity(0.08),
+                            .strokeBorder(added ? YoTweaksTheme.accent(for: colorScheme, palette: theme.palette) : Color.primary.opacity(0.08),
                                           lineWidth: added ? 3 : 1)
                     }
                     .overlay(alignment: .topLeading) {
@@ -417,7 +419,7 @@ struct TendiesBrowser: View {
         .frame(width: 30, height: 30)
         .background {
             if added && !busy {
-                Circle().fill(Color.accentColor)
+                Circle().fill(YoTweaksTheme.accent(for: colorScheme, palette: theme.palette))
             } else {
                 Circle().fill(.ultraThinMaterial)
             }

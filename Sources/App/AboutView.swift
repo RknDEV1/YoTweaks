@@ -7,12 +7,13 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     var body: some View {
         List {
             Section {
                 VStack(spacing: 10) {
                     BrandMark(size: 96)
-                        .shadow(color: YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.28), radius: 16, y: 8)
+                        .shadow(color: YoTweaksTheme.primaryMetal(for: colorScheme, palette: theme.palette).opacity(0.28), radius: 16, y: 8)
                     Text(Brand.name).font(.largeTitle.weight(.bold))
                     Text(L("A modern toolbox for your iPhone"))
                         .font(.subheadline).foregroundStyle(.secondary)

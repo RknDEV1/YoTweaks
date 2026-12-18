@@ -8,6 +8,8 @@ import SwiftUI
 import PhotosUI
 
 struct DialerThemeTool: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @State private var snapshot: DialerThemeStore.Snapshot?
     @State private var current: [String: Data] = [:]   // current/applied preview per key
     @State private var pending: [String: Data] = [:]    // user-picked, not yet applied
@@ -156,11 +158,11 @@ struct DialerThemeTool: View {
                     }
                 }
                 .frame(width: 84, height: 84)
-                .overlay(Circle().strokeBorder(changed ? Color.accentColor : .clear, lineWidth: 3))
+                .overlay(Circle().strokeBorder(changed ? YoTweaksTheme.accent(for: colorScheme, palette: theme.palette) : .clear, lineWidth: 3))
 
                 if changed {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(YoTweaksTheme.accent(for: colorScheme, palette: theme.palette))
                         .background(Circle().fill(.background))
                 }
             }

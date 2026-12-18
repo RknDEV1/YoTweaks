@@ -11,8 +11,11 @@ enum PatchPackageCodec {
     // the on-disk package format. Renaming them would make every existing
     // .3105/.3106 package undecryptable, so only the app identity changes.
     private static let magic = Data("3105PATCH\0".utf8)
+    // New packages stay on upstream v3. Schema 9 is read-only until a decryptable
+    // fixture confirms its payload and round-trip semantics.
     static let latestSchemaVersion = 3
-    private static let minimumSchemaVersion = 1
+    private static let readableSchemaVersions: Set<Int> = [1, 2, 3, 9]
+    private static let writableSchemaVersions: Set<Int> = [1, 2, 3]
 
     private struct Envelope: Codable {
         let schemaVersion: Int
@@ -78,7 +81,7 @@ enum PatchPackageCodec {
         kdfIterations: Int
     ) throws -> EncodedPatchPackage {
         try validate(project)
-        guard (minimumSchemaVersion...latestSchemaVersion).contains(schemaVersion) else {
+        guard writableSchemaVersions.contains(schemaVersion) else {
             throw PatchPackageError.unsupportedVersion
         }
         let contentKey = try randomData(count: 32)
@@ -213,7 +216,7 @@ enum PatchPackageCodec {
         }
         try validate(project)
         let schemaVersion = requestedSchemaVersion ?? oldEnvelope.schemaVersion
-        guard (minimumSchemaVersion...latestSchemaVersion).contains(schemaVersion) else {
+        guard writableSchemaVersions.contains(schemaVersion) else {
             throw PatchPackageError.unsupportedVersion
         }
         guard !project.isPrivate || oldEnvelope.isPasswordProtected else {
@@ -306,7 +309,9 @@ enum PatchPackageCodec {
                 throw PatchPackageError.invalidPasswordOrCorruptedPackage
             }
         }
-        return DecodedPatchPackage(project: payload.project, contentKey: contentKey)
+        var project = payload.project
+        project.sourceSchemaVersion = envelope.schemaVersion
+        return DecodedPatchPackage(project: project, contentKey: contentKey)
     }
 
     static func validate(_ project: PatchProject) throws {
@@ -385,7 +390,7 @@ enum PatchPackageCodec {
         } catch {
             throw PatchPackageError.invalidPasswordOrCorruptedPackage
         }
-        guard (minimumSchemaVersion...latestSchemaVersion).contains(envelope.schemaVersion) else {
+        guard readableSchemaVersions.contains(envelope.schemaVersion) else {
             throw PatchPackageError.unsupportedVersion
         }
         guard envelope.keyFingerprint.count == 32,
@@ -395,9 +400,7 @@ enum PatchPackageCodec {
         }
         if envelope.isPasswordProtected {
             guard envelope.publicContentKey == nil,
-                  (minimumSchemaVersion...latestSchemaVersion).contains(
-                    envelope.keyAADVersion ?? envelope.schemaVersion
-                  ),
+                  readableSchemaVersions.contains(envelope.keyAADVersion ?? envelope.schemaVersion),
                   envelope.kdfSalt?.count == 16,
                   let iterations = envelope.kdfIterations,
                   iterations >= PatchPackageLimits.minimumKDFIterations,

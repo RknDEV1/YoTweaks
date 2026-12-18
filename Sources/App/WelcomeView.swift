@@ -19,13 +19,13 @@ struct WelcomeView: View {
         ZStack {
             YoTweaksBackdrop()
             TabView(selection: $page) {
-                YoTweaksIntroPage(page: 0, icon: "wand.and.stars", title: "Bem-vindo ao YoTweaks", detail: "Uma nova forma de personalizar seu iPhone com segurança, controle e estilo.", accent: .purple)
+                YoTweaksIntroPage(page: 0, icon: "wand.and.stars", title: "Bem-vindo ao YoTweaks", detail: "Uma nova forma de personalizar seu iPhone com segurança, controle e estilo.", accent: theme.palette.swatch)
                     .tag(0)
-                YoTweaksIntroPage(page: 1, icon: "lock.shield.fill", title: "Comece pelo acesso", detail: "Escolha uma pasta em On My iPhone e acompanhe cada operação com transparência.", accent: .blue)
+                YoTweaksIntroPage(page: 1, icon: "lock.shield.fill", title: "Comece pelo acesso", detail: "Escolha uma pasta em On My iPhone e acompanhe cada operação com transparência.", accent: theme.palette.swatch)
                     .tag(1)
                 YoTweaksIntroPage(page: 2, icon: "paintpalette.fill", title: "Crie sua identidade", detail: "Personalize ícones, tela de bloqueio, discador, Wallet, badges e sons.", accent: theme.palette.swatch)
                     .tag(2)
-                YoTweaksIntroPage(page: 3, icon: "slider.horizontal.3", title: "Explore o sistema", detail: "Ajuste resolução, barra de status, wallpapers, SpringBoard e muito mais.", accent: .orange)
+                YoTweaksIntroPage(page: 3, icon: "slider.horizontal.3", title: "Explore o sistema", detail: "Ajuste resolução, barra de status, wallpapers, SpringBoard e muito mais.", accent: theme.palette.swatch)
                     .tag(3)
                 YoTweaksDisclaimerPage()
                     .tag(4)

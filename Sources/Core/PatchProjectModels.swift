@@ -57,6 +57,8 @@ struct PatchProject: Codable, Identifiable, Hashable {
     var bundleIdentifiers: [String]
     var directories: [PatchDirectory]
     var rules: [PatchRule]
+    // Runtime-only provenance; deliberately excluded from the package payload.
+    var sourceSchemaVersion: Int?
 
     init(
         id: UUID = UUID(),
@@ -78,6 +80,7 @@ struct PatchProject: Codable, Identifiable, Hashable {
         self.bundleIdentifiers = bundleIdentifiers
         self.directories = directories
         self.rules = rules
+        self.sourceSchemaVersion = nil
     }
 
     var allBundleIdentifiers: [String] {
@@ -106,6 +109,7 @@ struct PatchProject: Codable, Identifiable, Hashable {
         isPrivate = try container.decodeIfPresent(Bool.self, forKey: .isPrivate) ?? false
         createdAt = try container.decode(Date.self, forKey: .createdAt)
         updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        sourceSchemaVersion = nil
         bundleIdentifiers = try container.decodeIfPresent(
             [String].self,
             forKey: .bundleIdentifiers

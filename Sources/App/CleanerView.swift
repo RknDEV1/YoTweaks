@@ -11,6 +11,8 @@ private func formatBytes(_ bytes: Int64) -> String {
 }
 
 struct CleanerView: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @StateObject private var model = CleanerModel()
 
     var body: some View {
@@ -19,7 +21,7 @@ struct CleanerView: View {
                 NavigationLink {
                     AppCachesView(model: model)
                 } label: {
-                    ToolRow(icon: "app.badge", tint: .teal,
+                    ToolRow(icon: "app.badge", tint: YoTweaksTheme.accent(for: colorScheme, palette: theme.palette),
                             title: L("App Caches"),
                             detail: L("Free cached data per app"))
                 }

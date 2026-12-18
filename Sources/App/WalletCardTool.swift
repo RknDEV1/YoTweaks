@@ -69,7 +69,9 @@ struct WalletCardTool: View {
 struct CardDetailView: View {
     let cardID: String
 
+    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @State private var pickerItem: PhotosPickerItem?
     @State private var showPicker = false
     @State private var pickedImage: IdentifiableImage?
@@ -167,7 +169,7 @@ struct CardDetailView: View {
                                     Spacer()
                                     Text(L("Restore"))
                                         .font(.subheadline)
-                                        .foregroundStyle(.blue)
+                                        .foregroundStyle(YoTweaksTheme.accent(for: colorScheme, palette: theme.palette))
                                 }
                             }
                             .disabled(model.busy)
@@ -501,6 +503,7 @@ struct BusyOverlay: View {
     let title: String
     let log: [String]
     @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @State private var rotation: Double = 0
     @State private var breathing = false
     @State private var shimmer = false
@@ -517,7 +520,7 @@ struct BusyOverlay: View {
 
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 14) {
-                    YoTweaksActivitySpinner(rotation: rotation, breathing: breathing)
+                    YoTweaksActivitySpinner(rotation: rotation, breathing: breathing, palette: theme.palette)
                         .frame(width: 52, height: 52)
 
                     VStack(alignment: .leading, spacing: 4) {
@@ -525,7 +528,7 @@ struct BusyOverlay: View {
                             .font(.caption.weight(.semibold))
                             .textCase(.uppercase)
                             .tracking(1.1)
-                            .foregroundStyle(YoTweaksTheme.primaryMetal(for: colorScheme))
+                            .foregroundStyle(YoTweaksTheme.primaryMetal(for: colorScheme, palette: theme.palette))
                         Text(title)
                             .font(.headline.weight(.semibold))
                             .foregroundStyle(.primary)
@@ -534,7 +537,7 @@ struct BusyOverlay: View {
                     Spacer(minLength: 0)
                 }
 
-                YoTweaksShimmerBar(isAnimating: shimmer)
+                YoTweaksShimmerBar(isAnimating: shimmer, palette: theme.palette)
                     .frame(height: 4)
 
                 if let latestMessage, !latestMessage.isEmpty {
@@ -564,13 +567,13 @@ struct BusyOverlay: View {
             .padding(20)
             .frame(maxWidth: 340, alignment: .leading)
             .background {
-                YoTweaksTheme.heroGradient(for: colorScheme)
+                YoTweaksTheme.heroGradient(for: colorScheme, palette: theme.palette)
                     .opacity(colorScheme == .dark ? 0.98 : 0.96)
             }
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.34), lineWidth: 1)
+                    .stroke(YoTweaksTheme.primaryMetal(for: colorScheme, palette: theme.palette).opacity(0.34), lineWidth: 1)
             }
             .shadow(color: .black.opacity(colorScheme == .dark ? 0.42 : 0.20), radius: 30, y: 14)
             .padding(.horizontal, 24)
@@ -596,25 +599,26 @@ struct BusyOverlay: View {
 private struct YoTweaksActivitySpinner: View {
     let rotation: Double
     let breathing: Bool
+    let palette: YoTweaksPalette
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {
             Circle()
-                .stroke(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.18), lineWidth: 5)
+                .stroke(YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(0.18), lineWidth: 5)
             Circle()
                 .trim(from: 0.08, to: 0.78)
                 .stroke(
-                    AngularGradient(colors: [YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.18), YoTweaksTheme.primaryMetal(for: colorScheme), YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.30)], center: .center),
+                    AngularGradient(colors: [YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(0.18), YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette), YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(0.30)], center: .center),
                     style: StrokeStyle(lineWidth: 5, lineCap: .round)
                 )
                 .rotationEffect(.degrees(rotation))
             ProgressView()
                 .controlSize(.mini)
-                .tint(YoTweaksTheme.primaryMetal(for: colorScheme))
+                .tint(YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette))
             Image(systemName: "wand.and.stars")
                 .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(YoTweaksTheme.primaryMetal(for: colorScheme))
+                .foregroundStyle(YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette))
                 .scaleEffect(breathing ? 1.04 : 0.90)
         }
     }
@@ -622,15 +626,16 @@ private struct YoTweaksActivitySpinner: View {
 
 private struct YoTweaksShimmerBar: View {
     let isAnimating: Bool
+    let palette: YoTweaksPalette
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.16))
+                    .fill(YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(0.16))
                 Capsule()
-                    .fill(YoTweaksTheme.primaryMetal(for: colorScheme).opacity(0.85))
+                    .fill(YoTweaksTheme.primaryMetal(for: colorScheme, palette: palette).opacity(0.85))
                     .frame(width: geometry.size.width * 0.34)
                     .offset(x: isAnimating ? geometry.size.width : -geometry.size.width * 0.36)
                     .blur(radius: 0.2)

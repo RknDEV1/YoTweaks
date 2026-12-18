@@ -91,10 +91,6 @@ final class YoTweaksThemeStore: ObservableObject {
 #endif
 
 enum YoTweaksTheme {
-    static func background(for scheme: ColorScheme) -> Color {
-        background(for: scheme, palette: .graphite)
-    }
-
     static func background(for scheme: ColorScheme, palette: YoTweaksPalette) -> Color {
         if scheme == .dark {
             switch palette {
@@ -115,8 +111,6 @@ enum YoTweaksTheme {
         case .rose: return Color(red: 1.0, green: 0.93, blue: 0.96)
         }
     }
-
-    static func surface(for scheme: ColorScheme) -> Color { surface(for: scheme, palette: .graphite) }
 
     static func surface(for scheme: ColorScheme, palette: YoTweaksPalette) -> Color {
         if scheme == .dark {
@@ -139,19 +133,13 @@ enum YoTweaksTheme {
         }
     }
 
-    static func primaryMetal(for scheme: ColorScheme) -> Color { primaryMetal(for: scheme, palette: .graphite) }
-
     static func primaryMetal(for scheme: ColorScheme, palette: YoTweaksPalette) -> Color {
         scheme == .dark ? palette.swatch : palette.swatch.opacity(0.82)
     }
 
-    static func accent(for scheme: ColorScheme) -> Color { accent(for: scheme, palette: .graphite) }
-
     static func accent(for scheme: ColorScheme, palette: YoTweaksPalette) -> Color {
         scheme == .dark ? palette.swatch : palette.swatch.opacity(0.88)
     }
-
-    static func heroGradient(for scheme: ColorScheme) -> LinearGradient { heroGradient(for: scheme, palette: .graphite) }
 
     static func heroGradient(for scheme: ColorScheme, palette: YoTweaksPalette) -> LinearGradient {
         let base = background(for: scheme, palette: palette)

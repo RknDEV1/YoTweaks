@@ -688,6 +688,11 @@ enum PatchTransactionStore {
 
     static func apply(_ project: PatchProject) throws -> PatchTransactionRecord {
         try PatchPackageCodec.validate(project)
+        // Schema 9 adds container/operation/settings semantics not represented by
+        // the v1-v3 model. Never silently apply merge rules as file replacement.
+        guard project.sourceSchemaVersion.map({ $0 <= 3 }) ?? true else {
+            throw PatchPackageError.unsupportedVersion
+        }
         guard !project.rules.isEmpty else { throw PatchPackageError.invalidProject }
         let descriptors = try PatchContainerStore.discover()
         let byID = Dictionary(uniqueKeysWithValues: descriptors.map { ($0.identifier, $0) })

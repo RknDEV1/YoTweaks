@@ -101,12 +101,15 @@ struct FilesAndPatchesView: View {
 
 private struct ContainerRow: View {
     let container: ManagedContainerDescriptor
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     var body: some View {
+        let accent = YoTweaksTheme.accent(for: colorScheme, palette: theme.palette)
         HStack(spacing: 12) {
             Image(systemName: container.kind == .appGroup ? "person.3.fill" : "shippingbox.fill")
-                .foregroundStyle(container.kind == .appGroup ? .purple : .blue)
+                .foregroundStyle(accent)
                 .frame(width: 34, height: 34)
-                .background((container.kind == .appGroup ? Color.purple : Color.blue).opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
+                .background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
             VStack(alignment: .leading, spacing: 2) {
                 Text(container.displayName).lineLimit(1)
                 Text(container.identifier).font(.caption.monospaced()).foregroundStyle(.secondary).lineLimit(1)
@@ -128,6 +131,8 @@ private struct TransferRequest: Identifiable {
 struct ContainerFileBrowserView: View {
     let container: ManagedContainerDescriptor
     var relativeDirectory = ""
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
 
     @State private var entries: [ManagedFileEntry] = []
     @State private var loading = false
@@ -228,7 +233,7 @@ struct ContainerFileBrowserView: View {
     private func row(_ entry: ManagedFileEntry) -> some View {
         let label = HStack(spacing: 10) {
             Image(systemName: entry.isSymbolicLink ? "link" : (entry.isDirectory ? "folder.fill" : "doc"))
-                .foregroundStyle(entry.isSymbolicLink ? .orange : (entry.isDirectory ? .blue : .secondary))
+                .foregroundStyle(entry.isSymbolicLink ? Color.orange : (entry.isDirectory ? YoTweaksTheme.accent(for: colorScheme, palette: theme.palette) : Color.secondary))
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.name).lineLimit(1)
@@ -597,6 +602,10 @@ private struct PatchPackageDetailView: View {
                 Section(L("Package info")) {
                     LabeledContent(L("Format version"), value: "v\(summary.schemaVersion)")
                     LabeledContent(L("Password protected"), value: summary.isPasswordProtected ? L("Yes") : L("No"))
+                    if summary.schemaVersion > 3 {
+                        Text(verbatim: "Schema \(summary.schemaVersion) is recognized. A password is required to authenticate the payload; applying remains disabled until its container, merge-operation, and settings semantics are fully mapped.")
+                            .font(.footnote).foregroundStyle(.orange)
+                    }
                 }
             }
             if project == nil {
@@ -625,7 +634,7 @@ private struct PatchPackageDetailView: View {
                     } label: {
                         if isBusy { ProgressView() } else { Label(L("Apply patch"), systemImage: "checkmark.shield") }
                     }
-                    .disabled(isBusy)
+                    .disabled(isBusy || (project.sourceSchemaVersion.map { $0 > 3 } ?? false))
                 }
             }
             if let transaction {

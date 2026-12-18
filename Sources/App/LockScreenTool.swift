@@ -5,6 +5,8 @@ import UIKit
 
 @MainActor
 struct LockScreenTool: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var theme: YoTweaksThemeStore
     @State private var design = LockScreenDesign()
     @StateObject private var themeImport = KeypadThemeImportSession(log: { message in
         YoTweaksLog.shared.append("[KeypadImport] \(message)")
@@ -62,7 +64,6 @@ struct LockScreenTool: View {
             collection
             restoreSection
         }
-        .tint(.blue)
         .disabled(busy || themeImport.isWorking)
         .navigationTitle(Text(verbatim: "Passcode Theme"))
         .navigationBarTitleDisplayMode(.inline)
@@ -556,7 +557,7 @@ struct LockScreenTool: View {
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "square.stack.fill")
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(YoTweaksTheme.accent(for: colorScheme, palette: theme.palette))
                             .accessibilityHidden(true)
                         Text(verbatim: item.name)
                             .foregroundStyle(.primary)
