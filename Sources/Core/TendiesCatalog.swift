@@ -187,15 +187,39 @@ final class PosterImports: ObservableObject {
         files = urls.sorted { $0.lastPathComponent.localizedCaseInsensitiveCompare($1.lastPathComponent) == .orderedAscending }
     }
 
-    /// Copies a user-picked file into the imports folder (security-scoped safe).
-    func append(_ url: URL) {
+    /// Copies a user-picked file into the imports folder while coordinating
+    /// with Files providers. Some providers return a placeholder URL until
+    /// the resource is coordinated and read, so a plain `try? copyItem` can
+    /// fail silently and leave the import list empty.
+    func append(_ url: URL) throws {
         let needsStop = url.startAccessingSecurityScopedResource()
         defer { if needsStop { url.stopAccessingSecurityScopedResource() } }
         let dest = PosterPaths.importsDir.appendingPathComponent(url.lastPathComponent)
-        if url.standardizedFileURL != dest.standardizedFileURL {
-            try? FileManager.default.removeItem(at: dest)
-            try? FileManager.default.copyItem(at: url, to: dest)
+        guard url.standardizedFileURL != dest.standardizedFileURL else {
+            reload()
+            return
         }
+        var coordinationError: NSError?
+        var copyError: Error?
+        NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: .withoutChanges, error: &coordinationError) { readableURL in
+            do {
+                guard (try readableURL.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else {
+                    throw PosterError.notArchive(url)
+                }
+                let header = try Data(contentsOf: readableURL).prefix(2)
+                guard header.count == 2, header[0] == 0x50, header[1] == 0x4B else {
+                    throw PosterError.notArchive(url)
+                }
+                if FileManager.default.fileExists(atPath: dest.path) {
+                    try FileManager.default.removeItem(at: dest)
+                }
+                try FileManager.default.copyItem(at: readableURL, to: dest)
+            } catch {
+                copyError = error
+            }
+        }
+        if let coordinationError { throw coordinationError }
+        if let copyError { throw copyError }
         reload()
     }
 

@@ -117,7 +117,18 @@ struct PosterTool: View {
                       allowedContentTypes: [.item],
                       allowsMultipleSelection: true) { result in
             if case .success(let urls) = result {
-                urls.forEach { imports.append($0) }
+                for url in urls {
+                    do {
+                        try imports.append(url)
+                    } catch {
+                        feedback = Feedback(message: L("Import failed: ") + error.localizedDescription,
+                                            offersOpen: false)
+                        break
+                    }
+                }
+            } else if case .failure(let error) = result {
+                feedback = Feedback(message: L("Import failed: ") + error.localizedDescription,
+                                    offersOpen: false)
             }
         }
         .background(
